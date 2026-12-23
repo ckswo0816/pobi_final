@@ -73,9 +73,7 @@ details.fold>summary{cursor:pointer;font-size:15px;font-weight:700;color:var(--i
 .perks .item{align-items:flex-start}
 #wiki .kv{margin-top:10px}#wiki .kv>b{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--sub);margin:0 0 4px}#wiki .kv>b img{width:16px;height:16px}
 #wiki .ent .chips{gap:5px;margin-top:0}
-#wiki .chip.go,#wiki button.chip.go{background:color-mix(in srgb,var(--leaf) 12%,#fff);color:var(--leaf);border:1px solid color-mix(in srgb,var(--leaf) 25%,#fff);box-shadow:none;font-weight:600;min-height:28px;padding:1px 10px;font-size:13px}
-#wiki .chip.go::after{content:'›';margin-left:4px;opacity:.6}
-#wiki .chips span.chip{min-height:28px;padding:1px 10px;background:#fff;color:var(--sub);font-size:13px}
+#wiki .fdesc{margin:2px 0 0;font-size:14px;line-height:1.5;color:var(--ink)}
 #wiki .chip.kmore{min-height:28px;padding:1px 10px;font-size:13px;background:none;border:1px dashed var(--line);color:var(--sub);cursor:pointer;font-weight:600}
 #wiki .krest{display:none!important}#wiki .ent:has(details.more[open]) .krest{display:inline-flex!important}#wiki .ent:has(details.more[open]) .kmore{display:none}
 #wiki .more{margin-top:10px}#wiki .more summary{font-size:13px}
@@ -1964,12 +1962,13 @@ function entPlant(p){const ins=split(p.ins),both=ins.some(isBf)&&ins.some(isBee)
 const SHOWN=4;
 function kvCut(lab,s){if(!has(s))return ['',''];const a=split(s),rest=a.slice(SHOWN);
  return [`<div class='kv'><b>${lab}</b><span class='chips'>${a.map((t,k)=>k<SHOWN?tok(t):tok(t).replace(/^<(\w+) class='/,"<$1 class='krest ")).join('')}${rest.length?`<button type='button' class='chip kmore' data-kopen aria-label='${rest.length}개 더 보기'>+${rest.length}</button>`:''}</span></div>`,'']}
-function entBf(x){const [h1,h2]=kvCut('🐛 기주식물',x.host),[n1,n2]=kvCut('🦋 흡밀식물',x.nectar);
+const fdesc=x=>x.f?`<p class='fdesc'>${esc(x.f)}</p>`:'';
+function entBf(x){const [h1]=kvCut('🐛 기주식물',x.host),[n1]=kvCut('🦋 흡밀식물',x.nectar);
  return `<div class='ent' data-key='n:${esc(x.n)}'>${photo(x.n,x.n+' 사진')}<div><h3>${esc(x.n)}</h3>
- ${h1}${n1}
- ${more(`${feat(x)}${h2}${n2}${cite(x.s)}`)}</div></div>`}
+ ${fdesc(x)}${h1}${n1}
+ ${more(cite(x.s))}</div></div>`}
 function entBee(x){return `<div class='ent' data-key='b:${esc(base(x.n))}'>${photo(x.n,base(x.n)+' 사진')}<div><h3>${esc(base(x.n))}${x.n!==base(x.n)?`<span class='${unk(x.n)?'unk':'sub'}' style='font-size:13px;font-weight:400'>${esc(x.n.slice(base(x.n).length).trim())}</span>`:''}</h3>
- ${(([f1,f2])=>`${f1}${more(`${feat(x)}${f2}${cite(x.s)}`)}`)(kvCut('🍯 밀원식물',x.fl))}</div></div>`}
+ ${fdesc(x)}${kvCut('🍯 밀원식물',x.fl)[0]}${more(cite(x.s))}</div></div>`}
 // 검색: 이름뿐 아니라 연결된 꽃, 곤충 이름으로도 찾음 (양방향)
 let WQ='';
 const norm=s=>s.toLowerCase().replace(/\s+/g,'');
