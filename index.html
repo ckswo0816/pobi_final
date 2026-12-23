@@ -71,12 +71,6 @@ details.fold>summary{cursor:pointer;font-size:15px;font-weight:700;color:var(--i
 .opt em small.mo{display:block;font-size:12px;font-style:normal;color:var(--sub);text-align:right;font-weight:400}
 .opt em{text-align:right}
 .perks .item{align-items:flex-start}
-#wiki .kv{margin-top:10px}#wiki .kv>b{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--sub);margin:0 0 4px}#wiki .kv>b img{width:16px;height:16px}
-#wiki .ent .chips{gap:5px;margin-top:0}
-#wiki .fdesc{margin:2px 0 0;font-size:14px;line-height:1.5;color:var(--ink)}
-#wiki .chip.kmore{min-height:28px;padding:1px 10px;font-size:13px;background:none;border:1px dashed var(--line);color:var(--sub);cursor:pointer;font-weight:600}
-#wiki .krest{display:none!important}#wiki .ent:has(details.more[open]) .krest{display:inline-flex!important}#wiki .ent:has(details.more[open]) .kmore{display:none}
-#wiki .more{margin-top:10px}#wiki .more summary{font-size:13px}
 .terms2{border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:grid;gap:2px}.terms2 .all{font-weight:700;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:4px}.tline{display:flex;align-items:center;gap:8px;justify-content:space-between}.tline .chk{flex:1;min-width:0}.tview{flex:none;min-height:30px;padding:2px 10px;font-size:13px;background:none;color:var(--sub);border:1px solid var(--line);text-decoration:none}
 #termsBox .sheetbox{max-width:440px}#termsBox .tbody{max-height:58vh;overflow:auto;font-size:14px;line-height:1.6;margin:8px 0 12px;padding-right:4px}#termsBox h4{font-size:14px;margin:12px 0 4px}#termsBox p,#termsBox ul{margin:0}#termsBox ul{padding-left:18px}
 [data-tab=wiki] .seg button{min-height:40px;padding:6px 8px;font-size:15px}
@@ -1658,7 +1652,6 @@ document.addEventListener('click',async e=>{const t=e.target;if(!(t instanceof E
   else Object.assign(S.sub,up);
   ADDR_EDIT=false;save();render();toast('배송지를 바꿨어요. 다음 배송부터 새 주소로 보내 드려요.')}});
 document.addEventListener('keydown',e=>{if(e.target.id==='maPw'&&e.key==='Enter')$('#maPwGo').click()});
-document.addEventListener('click',e=>{const b=e.target instanceof Element&&e.target.closest('[data-kopen]');if(!b)return;const d=b.closest('.ent')?.querySelector('details.more');if(d){d.open=true;d.scrollIntoView({block:'nearest',behavior:'smooth'})}});
 // 약관 동의: 모두 동의, 보기 팝업
 const TCK=['#sTerms','#sPriv','#sLoc'];
 $('#sAll').addEventListener('change',e=>{TCK.forEach(i=>$(i).checked=e.target.checked);if(e.target.checked)setErr('#eTerms','')});
@@ -1958,17 +1951,11 @@ function entPlant(p){const ins=split(p.ins),both=ins.some(isBf)&&ins.some(isBee)
  return `<div class='ent' data-key='p:${esc(p.n)}'>${photo(p.n,p.n+' 사진')}<div><h3>${esc(p.n)}${both?`<span class='badge'>🦋🐝 함께 찾는 꽃</span>`:''}${p.o.startsWith('자생')?`<span class='badge nat'>🌿 자생종</span>`:''}</h3>
  <div class='kv'><b>🌸 개화</b>${val(p.bl.replace(/^개화\s+/,''))}</div>${blM(p.bl)?mbar(blM(p.bl)):''}
  ${more(`<div class='kv'><b>구분</b>${esc(p.o)}</div>${feat(p)}${GROW[p.n]?`<div class='kv'><b>키우기</b>${growTxt(p.n)}</div>`:''}<div class='kv'><b>🐝 찾는 곤충</b>${toks(p.ins)}</div>${cite(p.s)}`)}</div></div>`}
-// 목록이 길면 앞의 몇 개만 카드에, 나머지는 '자세히 보기' 안에
-const SHOWN=4;
-function kvCut(lab,s){if(!has(s))return ['',''];const a=split(s),rest=a.slice(SHOWN);
- return [`<div class='kv'><b>${lab}</b><span class='chips'>${a.map((t,k)=>k<SHOWN?tok(t):tok(t).replace(/^<(\w+) class='/,"<$1 class='krest ")).join('')}${rest.length?`<button type='button' class='chip kmore' data-kopen aria-label='${rest.length}개 더 보기'>+${rest.length}</button>`:''}</span></div>`,'']}
-const fdesc=x=>x.f?`<p class='fdesc'>${esc(x.f)}</p>`:'';
-function entBf(x){const [h1]=kvCut('🐛 기주식물',x.host),[n1]=kvCut('🦋 흡밀식물',x.nectar);
- return `<div class='ent' data-key='n:${esc(x.n)}'>${photo(x.n,x.n+' 사진')}<div><h3>${esc(x.n)}</h3>
- ${fdesc(x)}${h1}${n1}
- ${more(cite(x.s))}</div></div>`}
+function entBf(x){return `<div class='ent' data-key='n:${esc(x.n)}'>${photo(x.n,x.n+' 사진')}<div><h3>${esc(x.n)}</h3>
+ ${has(x.host)?`<div class='kv'><b>🐛 기주식물</b>${toks(x.host)}</div>`:''}
+ ${more(`${feat(x)}${has(x.nectar)?`<div class='kv'><b>🦋 흡밀식물</b>${toks(x.nectar)}</div>`:''}${cite(x.s)}`)}</div></div>`}
 function entBee(x){return `<div class='ent' data-key='b:${esc(base(x.n))}'>${photo(x.n,base(x.n)+' 사진')}<div><h3>${esc(base(x.n))}${x.n!==base(x.n)?`<span class='${unk(x.n)?'unk':'sub'}' style='font-size:13px;font-weight:400'>${esc(x.n.slice(base(x.n).length).trim())}</span>`:''}</h3>
- ${fdesc(x)}${kvCut('🍯 밀원식물',x.fl)[0]}${more(cite(x.s))}</div></div>`}
+ ${more(`${feat(x)}<div class='kv'><b>🍯 밀원식물</b>${toks(x.fl)}</div>${cite(x.s)}`)}</div></div>`}
 // 검색: 이름뿐 아니라 연결된 꽃, 곤충 이름으로도 찾음 (양방향)
 let WQ='';
 const norm=s=>s.toLowerCase().replace(/\s+/g,'');
