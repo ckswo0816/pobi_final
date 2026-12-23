@@ -14,7 +14,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 :root[data-theme="dark"]{--bg:#0F1B17;--card:#17261F;--ink:#E6F0EA;--sub:#9DB3A9;--line:#2A3E35;--leaf:#5CC49A;--leaf-ink:#0F1B17;--pollen:#F2B705;--warn:#F0A25C;--bar:#3FA77F;--gap:#4A3F10}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{word-break:keep-all;overflow-wrap:break-word;line-break:strict;margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Mabinogi Classic","Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+body{word-break:keep-all;overflow-wrap:break-word;line-break:strict;margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 main{max-width:760px;margin:0 auto;padding:20px 16px 56px}
 h1{font-size:26px;margin:8px 0 2px}
 h2{font-size:19px;margin:0 0 4px}
@@ -71,6 +71,15 @@ details.fold>summary{cursor:pointer;font-size:15px;font-weight:700;color:var(--i
 .opt em small.mo{display:block;font-size:12px;font-style:normal;color:var(--sub);text-align:right;font-weight:400}
 .opt em{text-align:right}
 .perks .item{align-items:flex-start}
+#tut{position:fixed;inset:0;z-index:3000}#tut[hidden]{display:none}
+#tutHole{position:fixed;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.62);outline:3px solid #F2B705;pointer-events:none;transition:all .2s}
+#tut::before{content:'';position:fixed;inset:0}
+#tutBox{position:fixed;left:50%;transform:translateX(-50%);width:min(360px,calc(100% - 32px));background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:4px}
+#tutBox.mid{top:50%;transform:translate(-50%,-50%)}#tutBox b{font-size:18px}#tutBox p{margin:2px 0 10px;line-height:1.55}
+body.tutoring{overflow:hidden}
+.more{margin-top:6px}.more summary{cursor:pointer;color:var(--leaf);font-size:14px;font-weight:700;list-style:none;display:inline-block;padding:2px 0}.more summary::-webkit-details-marker{display:none}.more summary::after{content:' ▾'}.more[open] summary::after{content:' ▴'}
+.guide{display:grid;gap:8px;margin-top:10px}.guide details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff}.guide summary{cursor:pointer;font-weight:700;font-size:16px}.guide p{margin:8px 0;line-height:1.55}
+h1,h2,h3,#tabs button,.menu button,.pts,.hero h2,#tutBox b{font-family:"Mabinogi Classic","Gowun Dodum",sans-serif}
 .trial{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;margin:6px 0 12px;border-radius:12px;background:var(--bg);border:1px dashed var(--leaf)}.trial>div{display:flex;flex-direction:column;gap:2px}.trial button{flex:none}
 .mysub{display:flex;align-items:center;gap:10px;margin-bottom:8px}.mysubic{width:44px;height:44px}
 .lockwrap{position:relative}.lockwrap.locked .lockbody{filter:blur(6px);pointer-events:none;user-select:none;max-height:900px;overflow:hidden}
@@ -983,7 +992,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <button data-go='shop'><span aria-hidden='true' data-ic='ic_gift'></span>리워드샵</button>
 <button data-go='todo'><span aria-hidden='true' data-ic='ic_todo'></span>오늘 할 일</button>
 <button data-go='att'><span aria-hidden='true' data-ic='ic_att'></span>출석 체크</button>
-<button data-go='soon:FAQ'><span aria-hidden='true' data-ic='ic_faq'></span>FAQ</button>
+<button data-go='guide'><span aria-hidden='true' data-ic='ic_faq'></span>사용설명서</button>
 </div>
 </section>
 
@@ -999,14 +1008,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
 <section>
 <h2>징검다리 지도</h2>
-<p class="sub">서울 노원구 예시 지도예요. 지도를 눌러 내 화분 위치를 표시하면 400m 안의 화분, 녹지와 선으로 이어집니다.<br>이웃 화분과 녹지 위치는 가짜 데이터(가정)입니다.</p>
+<p class="sub">지도를 눌러 내 화분 위치를 표시하면 400m 안의 화분, 녹지와 이어져요. 이웃 화분과 녹지는 예시예요.</p>
 <div class='row' style='align-items:flex-end'>
 <label style='flex:3;min-width:180px'><span>개화 달: <b id='monL' style='color:var(--ink)'></b></span><input type='range' id='mon' min='1' max='12' step='1' aria-label='개화 달 선택'></label>
 <button class='ghost' id='vis' aria-pressed='false' style='flex:1;min-width:140px'></button>
 </div>
 <div id="lmap"></div>
 <p class="leg" id="mapLeg"></p>
-<div class='row'><label style='flex-direction:row;align-items:center;gap:6px;min-width:0;flex:0 0 auto'><input type='checkbox' id='lyF' checked style='min-height:auto'>식물 조사 구역(초록 점선)</label><label style='flex-direction:row;align-items:center;gap:6px;min-width:0;flex:0 0 auto'><input type='checkbox' id='lyI' checked style='min-height:auto'>곤충 조사 구역(노랑 점선)</label></div><div id="mapNote" class="note"></div><p class='leg'>조사 구역과 종 목록은 예시(가정)입니다. 실제로는 국립생태원 EcoBank 생태계정밀조사(식물상, 곤충, 연 1회 갱신)를 연동해 교체합니다. 지도 © OpenStreetMap 기여자</p>
+<div class='row'><label style='flex-direction:row;align-items:center;gap:6px;min-width:0;flex:0 0 auto'><input type='checkbox' id='lyF' checked style='min-height:auto'>식물 조사 구역(초록 점선)</label><label style='flex-direction:row;align-items:center;gap:6px;min-width:0;flex:0 0 auto'><input type='checkbox' id='lyI' checked style='min-height:auto'>곤충 조사 구역(노랑 점선)</label></div><div id="mapNote" class="note"></div><p class='leg'>조사 구역과 종 목록은 예시예요. 지도 © OpenStreetMap 기여자</p>
 </section>
 
 <section>
@@ -1028,7 +1037,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
 <section>
 <h2>수분 곤충이 찾아오면 생기는 일</h2>
-<p class='sub' style='margin-top:4px'>벌과 나비는 꽃을 옮겨 다니며 꽃가루를 날라 줘요. 이 꽃가루받이 덕분에 식물이 열매와 씨앗을 맺고, 다음 해에도 꽃이 다시 피어요. 들꽃이 이어지면 곤충이 늘고, 곤충을 먹는 새와 다른 동물도 함께 찾아와요.</p>
+<p class='sub' style='margin-top:4px'>벌과 나비가 꽃가루를 옮겨야 식물이 열매와 씨앗을 맺어요. 꽃이 이어지면 곤충과 새도 함께 찾아와요.</p>
 <div class='terms'>
 <div><span class='ti' aria-hidden='true' data-ic='rank_cat'></span><div><b>기주식물</b> <span class='sub'>나비가 알을 낳고, 애벌레가 먹고 자라는 식물</span><p>나비가 알을 낳고 애벌레가 자랄 곳이 생겨 나비가 도시 안에서 한살이를 마칠 수 있어요. 꽃만 있으면 잠깐 들르는 곳이지만, 기주식물이 있으면 머물러 사는 곳이 돼요.</p></div></div>
 <div><span class='ti' aria-hidden='true' data-ic='ic_bftab'></span><div><b>흡밀식물</b> <span class='sub'>나비 성충이 꿀을 빠는 식물</span><p>꿀로 힘을 얻은 나비가 멀리 날아다니며 짝을 찾고, 그 과정에서 이 꽃 저 꽃의 꽃가루받이를 도와요.</p></div></div>
@@ -1049,14 +1058,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <section>
 <h2>출처</h2>
 <div id='srcList' class='srcs'></div>
-<p class='leg' style='margin-top:10px'>사진: 위키미디어 공용(Wikimedia Commons). 각 사진 아래에 작가와 라이선스를 적었고, 누르면 원본 페이지로 이동해요. ‘대표 사진’은 그 종을 찍은 사진이 아니라 같은 무리의 다른 종 사진이에요.</p>
+<p class='leg' style='margin-top:10px'>사진: 위키미디어 공용. 사진을 누르면 원본과 라이선스를 볼 수 있어요. ‘대표 사진’은 같은 무리의 다른 종이에요.</p>
 </section>
 </div>
 
 <div data-tab='find'>
 <section>
 <h2>내 재배 환경에 맞는 식물 찾기</h2>
-<p class="sub">회원가입 때 저장한 재배 환경으로 백과사전 식물을 걸러 보여줘요. AI 추천이 아니라 조건 필터예요.</p>
+<p class="sub">내 재배 환경에 맞는 식물을 골라 보여 줘요.</p>
 <div class='note' id='envNow'></div>
 <details style='margin-top:8px'><summary class='sub' style='cursor:pointer'>재배 환경 바꾸기</summary>
 <div class="row">
@@ -1108,7 +1117,27 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <h2>오늘 할 일</h2>
 <p class='sub' id='todoDate'></p>
 <div id='todoList' style='margin-top:8px'></div>
-<p class='leg'>매일 고정 3개와 오늘의 랜덤 2개가 나와요. 하나 끝낼 때마다 10점.<br>직접 체크하는 게 아니라, 앱에서 해당 활동을 하면 자동으로 체크돼요.</p>
+<p class='leg'>매일 5개(고정 3, 랜덤 2), 하나에 10점.<br>활동하면 자동으로 체크돼요.</p>
+</section>
+</div>
+
+<div data-tab='guide'>
+<section>
+<h2>사용설명서</h2>
+<p class='sub'>궁금한 기능을 눌러 보세요.</p>
+<div class='guide'>
+<details><summary>🌱 식물 찾기</summary><p>내 공간, 층수, 햇빛, 지역에 맞는 식물을 골라 줘요. 카드의 ‘백과사전에서 보기’로 자세한 정보를 볼 수 있어요.</p><button class='sm ghost' data-go='find'>바로 가기</button></details>
+<details><summary>🪴 내 화분과 물주기</summary><p>구독하면 받은 식물을 화분으로 등록할 수 있어요. 물을 주면 버튼을 눌러 기록하고, 다음 물 줄 날에 버튼이 다시 켜져요.</p><button class='sm ghost' data-go='pots'>바로 가기</button></details>
+<details><summary>🗺️ 징검다리 지도</summary><p>내 화분 위치를 지도에 표시하면 400m 안의 화분, 녹지와 선으로 이어져요. 꽃이 피어 있는 달에는 노란 선으로 연결돼요.</p><button class='sm ghost' data-go='pots'>바로 가기</button></details>
+<details><summary>📔 화분 일지</summary><p>찾아온 곤충, 물주기, 꽃, 새잎 같은 기록을 날짜별로 남겨요.</p><button class='sm ghost' data-go='diary'>바로 가기</button></details>
+<details><summary>✅ 오늘 할 일과 출석</summary><p>매일 할 일 5개가 나와요. 앱에서 그 활동을 하면 자동으로 체크되고 점수가 쌓여요. 출석도 매일 점수를 줘요.</p><button class='sm ghost' data-go='todo'>바로 가기</button></details>
+<details><summary>📖 백과사전</summary><p>식물, 나비, 벌 정보를 찾아봐요. 검색, 정렬, 필터를 쓸 수 있고 ‘자세히 보기’로 특징과 출처를 볼 수 있어요.</p><button class='sm ghost' data-go='wiki'>바로 가기</button></details>
+<details><summary>💬 커뮤니티</summary><p>관찰 기록과 키우는 팁을 나눠요. 회원만 볼 수 있어요.</p><button class='sm ghost' data-go='comm'>바로 가기</button></details>
+<details><summary>🎁 점수, 등급, 리워드샵</summary><p>활동하면 점수가 쌓이고 등급이 올라가요. 모은 점수는 리워드샵에서 상품으로 바꿀 수 있어요.</p><button class='sm ghost' data-go='shop'>바로 가기</button></details>
+<details><summary>📦 식물 구독</summary><p>계절마다 자생 식물 모종과 화분 키트를 보내 드려요. 오래 구독할수록 혜택이 늘어요.</p><button class='sm ghost' data-go='sub'>바로 가기</button></details>
+<details><summary>👤 마이페이지</summary><p>닉네임, 테마, 등급, 구독 정보와 내 기록을 관리해요.</p><button class='sm ghost' data-go='my'>바로 가기</button></details>
+</div>
+<button class='sm' id='guideTut' style='margin-top:14px'>처음 사용 안내 다시 보기</button>
 </section>
 </div>
 
@@ -1154,7 +1183,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 </section>
 <section>
 <h2>어떤 식물이 올까요?</h2>
-<p class='sub'>계절마다 꽃이 이어지도록 자생 식물을 골라 보내드려요. 내 베란다 층수, 햇빛, 지역에 맞는 식물은 식물 찾기에서 확인해 보세요!</p>
+<p class='sub'>계절마다 꽃이 이어지도록 자생 식물을 보내 드려요. 나에게 맞는 식물은 식물 찾기에서 확인해 보세요!</p>
 <button class='sm' data-go='find'>식물 찾기에서 확인하기</button>
 </section>
 <section>
@@ -1338,6 +1367,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
 </main>
 
 <div class='toast' id='toast' role='status' aria-live='polite'></div>
+<div id='tut' hidden role='dialog' aria-modal='true' aria-labelledby='tutT'>
+<div id='tutHole'></div>
+<div id='tutBox' class='mid'><span class='sub' id='tutN'></span><b id='tutT'></b><p id='tutB'></p>
+<div class='row'><button type='button' class='ghost sm' id='tutSkip'>건너뛰기</button><span style='flex:1'></span><button type='button' class='ghost sm' id='tutPrev'>이전</button><button type='button' class='sm' id='tutNext'>다음</button></div></div>
+</div>
 <div id='ask' class='sheet pop' hidden role='dialog' aria-modal='true' aria-labelledby='askT'><div class='sheetbox'>
 <b id='askT' style='font-size:17px'></b><p id='askB' style='margin:8px 0 14px;line-height:1.5'></p>
 <div class='row'><button type='button' class='ghost' id='askNo'>취소</button><button type='button' id='askOk'>확인</button></div>
@@ -1804,13 +1838,17 @@ function photo(n,alt){const ph=POBI_ENC.photos[base(n)];
  const [p,a,l,r]=ph;
  return `<div class='ph'><a href='${phPage(p)}' target='_blank' rel='noopener'><img loading='lazy' src='${phSrc(base(n),p)}' alt='${esc(alt)}' onerror="this.outerHTML='<div class=noimg>사진을 불러오지 못했어요</div>'"></a>${r?`<span class='repn'>대표 사진(${esc(r)})</span>`:''}<small>📷 <a href='${phPage(p)}' target='_blank' rel='noopener'>${esc(a||'작가 표기는 원본 참고')}</a>, ${esc(l)}</small></div>`}
 const isBf=t=>/나비/.test(t),isBee=t=>/벌/.test(t.replace(/애벌레/g,''));
+// 백과사전 카드: 한눈에 볼 것만 보이고, 나머지는 '자세히 보기' 안에
+const more=h=>`<details class='more'><summary>자세히 보기</summary>${h}</details>`;
 function entPlant(p){const ins=split(p.ins),both=ins.some(isBf)&&ins.some(isBee);
  return `<div class='ent' data-key='p:${esc(p.n)}'>${photo(p.n,p.n+' 사진')}<div><h3>${esc(p.n)}${both?`<span class='badge'>🦋🐝 함께 찾는 꽃</span>`:''}${p.o.startsWith('자생')?`<span class='badge nat'>🌿 자생종</span>`:''}</h3>
- <div class='kv'><b>구분</b>${esc(p.o)}</div>${feat(p)}<div class='kv'><b>개화</b>${val(p.bl.replace(/^개화\s+/,''))}</div>${GROW[p.n]?`<div class='kv'><b>키우기</b>${growTxt(p.n)}</div>`:''}<div class='kv'><b>찾는 곤충</b>${toks(p.ins)}</div>${cite(p.s)}</div></div>`}
+ <div class='kv'><b>개화</b>${val(p.bl.replace(/^개화\s+/,''))}</div>
+ ${more(`<div class='kv'><b>구분</b>${esc(p.o)}</div>${feat(p)}${GROW[p.n]?`<div class='kv'><b>키우기</b>${growTxt(p.n)}</div>`:''}<div class='kv'><b>찾는 곤충</b>${toks(p.ins)}</div>${cite(p.s)}`)}</div></div>`}
 function entBf(x){return `<div class='ent' data-key='n:${esc(x.n)}'>${photo(x.n,x.n+' 사진')}<div><h3>${esc(x.n)}</h3>
- ${feat(x)}${has(x.host)?`<div class='kv'><b>기주식물</b>${toks(x.host)}</div>`:''}${has(x.nectar)?`<div class='kv'><b>흡밀식물</b>${toks(x.nectar)}</div>`:''}${cite(x.s)}</div></div>`}
+ ${has(x.host)?`<div class='kv'><b>기주식물</b>${toks(x.host)}</div>`:''}
+ ${more(`${feat(x)}${has(x.nectar)?`<div class='kv'><b>흡밀식물</b>${toks(x.nectar)}</div>`:''}${cite(x.s)}`)}</div></div>`}
 function entBee(x){return `<div class='ent' data-key='b:${esc(base(x.n))}'>${photo(x.n,base(x.n)+' 사진')}<div><h3>${esc(base(x.n))}${x.n!==base(x.n)?`<span class='${unk(x.n)?'unk':'sub'}' style='font-size:13px;font-weight:400'>${esc(x.n.slice(base(x.n).length).trim())}</span>`:''}</h3>
- ${feat(x)}<div class='kv'><b>찾는 꽃(밀원식물)</b>${toks(x.fl)}</div>${cite(x.s)}</div></div>`}
+ ${more(`${feat(x)}<div class='kv'><b>찾는 꽃(밀원식물)</b>${toks(x.fl)}</div>${cite(x.s)}`)}</div></div>`}
 // 검색: 이름뿐 아니라 연결된 꽃, 곤충 이름으로도 찾음 (양방향)
 let WQ='';
 const norm=s=>s.toLowerCase().replace(/\s+/g,'');
@@ -1867,7 +1905,7 @@ function renderWiki(){
  $('#wikiCount').textContent=fOn().length?`${WQ.trim()?`‘${WQ.trim()}’ 검색, `:''}필터 결과 ${label} ${shown.length}건 (전체 ${total})`:H?`‘${WQ.trim()}’ 검색 결과 ${label} ${H.length}건 (전체 ${total})`:WK==='p'?`식물 ${EP.length}종, 🌿 자생종 ${EP.filter(p=>p.o.startsWith('자생')).length}종`:WK==='n'?`나비 ${EB.length}종`:`벌 ${EE.length}개 항목`;
  $('#wiki').innerHTML=h;
  $('#srcList').innerHTML=Object.entries(POBI_ENC.sources).map(([k,v])=>`<div><b>${k}</b>${esc(v)}</div>`).join('');
- if(WF){const el=document.querySelector(`[data-key="${WK}:${CSS.escape(WF)}"]`);if(el){el.classList.add('hl');el.scrollIntoView({block:'center'})}}
+ if(WF){const el=document.querySelector(`[data-key="${WK}:${CSS.escape(WF)}"]`);if(el){el.classList.add('hl');const d=el.querySelector('details.more');if(d)d.open=true;el.scrollIntoView({block:'center'})}}
 }
 // 내 활동: 글, 댓글마다 오른쪽에 수정, 삭제
 let MEDIT=null;
@@ -1963,6 +2001,37 @@ $('#trialGo').onclick=async()=>{
  if(ON()){$('#trialGo').disabled=true;const {data,error}=await SB.rpc('trial_points');if(error){toast(CL.msg(error));$('#trialGo').disabled=false;return}
   toast(data?'+50,000점, 체험하기 포인트':'체험 포인트는 이미 받았어요');await CL.pullMine();render();return}
  addPts(TRIAL,50000);save();render()};
+// 처음 사용자 튜토리얼: 화면을 막고 안내 버튼만 누를 수 있게
+const TUT_KEY='pobi_tutorial_v1';let TUT=null;
+const tutDone=()=>{try{return localStorage.getItem(TUT_KEY)==='1'}catch(e){return true}};
+const TSTEPS=[
+ {t:'징검다리 노트에 오신 걸 환영해요',b:'내 화분이 벌과 나비의 징검다리가 되는 서비스예요. 어떻게 쓰는지 짧게 알려 드릴게요.'},
+ {el:"#tabs [data-go='home']",go:'home',t:'홈',b:'오늘 할 일과 자주 쓰는 메뉴가 모여 있어요.'},
+ {el:".menu [data-go='find']",go:'home',t:'식물 찾기',b:'내 베란다 층수, 햇빛, 지역에 맞는 식물을 추천해 줘요.'},
+ {el:"#tabs [data-go='pots']",go:'pots',t:'내 화분',b:'키우는 화분을 등록하고 물 준 날을 기록해요. 지도에서 주변 녹지와 이어지는지도 볼 수 있어요.'},
+ {el:"#tabs [data-go='wiki']",go:'wiki',t:'백과사전',b:'식물, 나비, 벌 정보를 찾아볼 수 있어요. 카드의 ‘자세히 보기’를 누르면 더 많은 정보가 나와요.'},
+ {el:"#tabs [data-go='comm']",go:'comm',t:'커뮤니티',b:'관찰한 곤충과 키우는 팁을 이웃과 나눠요.'},
+ {el:"#tabs [data-go='my']",go:'my',t:'마이페이지',b:'등급, 구독, 받은 혜택과 내 정보를 확인해요.'},
+ {el:".menu [data-go='guide']",go:'home',t:'사용설명서',b:'헷갈릴 때는 언제든 여기서 기능 설명을 보고, 이 안내도 다시 볼 수 있어요.'}];
+function tutStart(){TUT={i:0};$('#tut').hidden=false;document.body.classList.add('tutoring');tutShow()}
+function tutEnd(){TUT=null;$('#tut').hidden=true;document.body.classList.remove('tutoring');try{localStorage.setItem(TUT_KEY,'1')}catch(e){}go('home')}
+function tutShow(){const st=TSTEPS[TUT.i],last=TUT.i===TSTEPS.length-1;
+ if(st.go&&location.hash.slice(1)!==st.go){location.hash=st.go;route()}
+ $('#tutT').textContent=st.t;$('#tutB').textContent=st.b;$('#tutN').textContent=`${TUT.i+1} / ${TSTEPS.length}`;
+ $('#tutPrev').hidden=TUT.i===0;$('#tutNext').textContent=last?'시작하기':'다음';
+ requestAnimationFrame(()=>{const el=st.el&&document.querySelector(st.el),hole=$('#tutHole'),box=$('#tutBox');
+  if(el){el.scrollIntoView({block:'center'});const r=el.getBoundingClientRect(),pad=6;
+   Object.assign(hole.style,{display:'block',left:r.left-pad+'px',top:r.top-pad+'px',width:r.width+pad*2+'px',height:r.height+pad*2+'px'});
+   const below=r.top<innerHeight/2;box.style.top=below?Math.min(innerHeight-box.offsetHeight-12,r.bottom+16)+'px':'';box.style.bottom=below?'':Math.max(12,innerHeight-r.top+16)+'px';box.classList.remove('mid')}
+  else{hole.style.display='none';box.style.top='';box.style.bottom='';box.classList.add('mid')}
+  $('#tutNext').focus()})}
+$('#tutNext').onclick=()=>{if(TUT.i>=TSTEPS.length-1)return tutEnd();TUT.i++;tutShow()};
+$('#tutPrev').onclick=()=>{if(TUT.i>0){TUT.i--;tutShow()}};
+$('#tutSkip').onclick=tutEnd;
+$('#tut').addEventListener('keydown',e=>{if(e.key==='Tab'){const f=[...$('#tut').querySelectorAll('button:not([hidden])')],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
+addEventListener('resize',()=>{if(TUT)tutShow()});
+$('#guideTut').onclick=()=>tutStart();
+
 // 회원 탈퇴: 맨 아래, '탈퇴' 입력 후 진행
 const quitShut=()=>{$('#quitForm').hidden=true;$('#quitOpen').hidden=false;$('#quitTxt').value='';$('#quitGo').disabled=true;$('#eQuit').textContent=''};
 $('#quitOpen').onclick=()=>{$('#quitForm').hidden=false;$('#quitOpen').hidden=true;$('#quitTxt').focus()};
@@ -2041,7 +2110,7 @@ $('#fNext2').addEventListener('click',()=>{
 $('#subStop').addEventListener('click',e=>{const B=e.currentTarget;if(!B.dataset.sure){B.dataset.sure='1';B.textContent='한 번 더 누르면 해지돼요';setTimeout(()=>{delete B.dataset.sure;B.textContent='구독 해지'},3000);return}delete B.dataset.sure;B.textContent='구독 해지';S.sub=null;save();render();toast('구독을 해지했어요. 언제든 다시 구독할 수 있어요.');sync(()=>SB.from('subscriptions').update({active:false}).eq('user_id',CL.uid))});
 document.querySelectorAll('[data-ic]').forEach(e=>{e.innerHTML=img(e.dataset.ic)});
 document.querySelectorAll('[data-logo]').forEach(i=>{i.src=i.dataset.logo==='v'?LOGO_V:LOGO_H});
-const TABS=['home','pots','wiki','comm','my','soon','find','todo','att','shop','sub','diary'],SUBT=['soon','find','todo','att','shop','sub','diary'];let CUR=null,GREET=false,PREV=null,LAST=null;
+const TABS=['home','pots','wiki','comm','my','soon','find','todo','att','shop','sub','diary','guide'],SUBT=['soon','find','todo','att','shop','sub','diary','guide'];let CUR=null,GREET=false,PREV=null,LAST=null;
 const skin=()=>{const k=skinK();document.documentElement.dataset.skin=k;document.querySelectorAll('[data-set-skin]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.setSkin===k));
  // 테마를 바꾸면 등급 배지, 메뉴 아이콘 등 화면 전체를 바로 다시 그림
  if(VIS&&MAP){setVis(false);setVis(true)}render();renderCard()};
@@ -2054,7 +2123,8 @@ function route(){let h;try{h=decodeURIComponent(location.hash.slice(1))}catch(e)
   $('#soonT').textContent=h[1]||'준비 중';
   if(v==='pots'){initMap();if(MAP){setTimeout(()=>MAP.invalidateSize(),0);renderMap()}}
   if(v!=='sub'&&SF.step){stepTo(0);renderSub()}
-  if(!GREET){GREET=true;const n=todoLeft();setTimeout(()=>toast(n?`오늘 할 일 ${n}개 남음, 눌러서 확인`:'오늘 할 일을 모두 끝냈어요!',n?'todo':null,true),400)}}
+  if(!tutDone()&&!TUT){setTimeout(tutStart,300)}
+  else if(!GREET&&!TUT){GREET=true;const n=todoLeft();setTimeout(()=>toast(n?`오늘 할 일 ${n}개 남음, 눌러서 확인`:'오늘 할 일을 모두 끝냈어요!',n?'todo':null,true),400)}}
  $('#hi').textContent=S.user?`${S.user.nick}님, 오늘도 화분 살펴볼까요?`:'둘러보는 중입니다. 가입하면 리워드가 쌓여요.';
  renderMy();
  $('#out').textContent=S.user?'로그아웃':'처음 화면으로';if(CUR!==location.hash)scrollTo(0,0);CUR=location.hash}
