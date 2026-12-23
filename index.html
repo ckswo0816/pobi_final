@@ -71,6 +71,14 @@ details.fold>summary{cursor:pointer;font-size:15px;font-weight:700;color:var(--i
 .opt em small.mo{display:block;font-size:12px;font-style:normal;color:var(--sub);text-align:right;font-weight:400}
 .opt em{text-align:right}
 .perks .item{align-items:flex-start}
+[data-tab=wiki] .seg button{min-height:40px;padding:6px 8px;font-size:15px}
+.wbar{display:flex;gap:6px;align-items:center;margin:4px 0 6px}.wsrch{position:relative;flex:1;min-width:0}.wsrch input{width:100%;box-sizing:border-box;padding-right:34px;min-height:42px}.xbtn{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:30px;height:30px;min-height:0;padding:0;border:0;background:none;color:var(--sub);font-size:15px}
+.wbar select{flex:none;width:92px;min-height:42px;padding:4px 8px;font-size:14px;margin:0}
+.fbtn{flex:none;min-height:42px;padding:4px 12px;font-size:14px;background:var(--card,#fff);color:var(--ink);border:1px solid var(--line);display:inline-flex;align-items:center;gap:6px}.fbtn[aria-expanded=true]{border-color:var(--leaf);color:var(--leaf)}.fbadge{min-width:18px;height:18px;border-radius:9px;background:var(--leaf);color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+.wfil{padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:6px}.wfil .frow b{min-width:40px;font-size:13px}.wfil .chip{font-size:13px;padding:3px 10px;min-height:30px}
+.wactive{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}.wactive .chip{font-size:13px;min-height:28px;padding:2px 10px}.wactive .clr{background:none;border:0;color:var(--sub);font-size:13px;text-decoration:underline;min-height:28px;padding:0 4px}
+.wmeta{display:flex;align-items:center;gap:6px}.wmeta .sub{margin:0}.ibtn{width:26px;height:26px;min-height:0;padding:0;border-radius:50%;border:1px solid var(--line);background:none;color:var(--sub);font-size:14px;line-height:1}
+.legend{grid-template-columns:1fr}.legend .chip{font-size:12px}
 .hotbox{margin:6px 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card,#fff);overflow:hidden}.hotbox h3{margin:0;padding:10px 14px 6px;font-size:14px;color:var(--sub);font-weight:700;letter-spacing:.02em}.hotbox ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:minmax(0,1fr)}.hotbox li{min-width:0;border-top:1px solid var(--line)}.hotbox li button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:none;border:0;border-radius:0;padding:9px 14px;min-height:42px;color:var(--ink);font-weight:400;font-size:15px}.hotbox li button:hover{background:var(--bg)}.hotbox .rk{flex:none;width:14px;color:var(--leaf);font-weight:700;font-size:15px;text-align:center}.hotbox .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hotbox .lk{flex:none;font-size:13px;color:var(--sub)}.hotbox .empty{margin:0;padding:4px 14px 12px;font-size:14px}
 .mlegd{margin-top:8px}.mlegd summary{cursor:pointer;color:var(--leaf);font-size:14px;font-weight:700}.mlegd .leg{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-top:6px}.mlegd .leg>span{white-space:nowrap}
 .ctools{display:flex;gap:8px;flex-wrap:wrap}.ctools label{flex:1;min-width:140px}
@@ -1050,11 +1058,15 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
 <section>
 <div class='seg'><button data-wk='p'><span class='si' data-ic='ic_flower'></span>식물<span class='cnt'></span></button><button data-wk='n'><span class='si' data-ic='ic_bftab'></span>나비<span class='cnt'></span></button><button data-wk='b'><span class='si' data-ic='ic_beetab'></span>벌<span class='cnt'></span></button></div>
-<div class='srch'><input id='wq' type='search' enterkeyhint='search' autocomplete='off' aria-label='백과사전 검색' placeholder=''><button class='ghost sm' id='wqx' hidden>지우기</button></div>
-<div class='wtools'><label class='wsort'>정렬 <select id='wsort' aria-label='정렬'></select></label><button class='ghost sm' id='wfx' hidden>필터 초기화</button></div>
-<div id='wfil' class='wfil'></div>
-<p class='sub' id='wikiCount'></p>
-<div class='legend'><span><span class='chip go'>초록 이름표</span>누르면 백과사전의 그 식물, 곤충으로 이동해요</span><span><span class='chip'>흰 이름표</span>백과사전에 아직 없는 이름이라 눌러도 이동하지 않아요</span></div>
+<div class='wbar'>
+<div class='wsrch'><input id='wq' type='search' enterkeyhint='search' autocomplete='off' aria-label='백과사전 검색' placeholder=''><button class='xbtn' id='wqx' hidden aria-label='검색어 지우기'>✕</button></div>
+<select id='wsort' aria-label='정렬'></select>
+<button class='fbtn' id='wfbtn' aria-expanded='false' aria-controls='wfil'>필터<span class='fbadge' id='wfn' hidden></span></button>
+</div>
+<div id='wfil' class='wfil' hidden></div>
+<div class='wactive' id='wact' hidden></div>
+<div class='wmeta'><p class='sub' id='wikiCount'></p><button class='ibtn' id='wlegBtn' aria-expanded='false' aria-controls='wleg' aria-label='이름표 안내'>ⓘ</button></div>
+<div class='legend' id='wleg' hidden><span><span class='chip go'>초록 이름표</span>누르면 그 항목으로 이동</span><span><span class='chip'>흰 이름표</span>아직 백과사전에 없는 이름</span></div>
 <div id='wiki'></div>
 </section>
 
@@ -1931,7 +1943,7 @@ function hits(k){const q=WQ.trim().split(/\s+/).filter(Boolean).map(norm);if(!q.
  return LIST[k].map(x=>{const nm=norm(x.n+' '+(x.o||'')+' '+(x.bl||'')+' '+(x.g||'')+' '+(x.f||'')),rel=[...new Set(REL[k](x))];let why=[];
   for(const t of q){if(nm.includes(t))continue;const r=rel.filter(v=>norm(v).includes(t));if(!r.length)return null;why.push(...r)}
   return {x,why:[...new Set(why)]}}).filter(Boolean)}
-const PH={p:'식물, 나비, 벌 이름으로 검색',n:'나비, 식물 이름으로 검색',b:'벌, 꽃 이름으로 검색'};
+const PH={p:'이름으로 검색',n:'나비, 식물 이름 검색',b:'벌, 꽃 이름 검색'};
 // 정렬, 필터
 let WSORT={p:'def',n:'def',b:'def'},WFIL={};
 const blM=t=>{const m=/(\d+)(?:\s*~\s*(\d+))?\s*월/.exec(t||'');if(!m)return null;const a=+m[1],b=+(m[2]||m[1]),o=[];for(let i=a;;i=i%12+1){o.push(i);if(i===b||o.length>12)break}return o};
@@ -1952,7 +1964,10 @@ function applyFS(list){
 function renderWTools(){
  $('#wsort').innerHTML=SDEF[WK].map(([v,t])=>`<option value='${v}'${WSORT[WK]===v?' selected':''}>${t}</option>`).join('');
  $('#wfil').innerHTML=FDEF[WK].map(([k,vs])=>{const set=WFIL[WK+':'+k]||new Set;return `<div class='frow'><b>${k}</b>${vs.map(v=>`<button class='chip' data-wf='${WK}:${k}' data-wv='${esc(v)}' aria-pressed='${set.has(v)}'>${esc(v)}</button>`).join('')}</div>`}).join('');
- $('#wfx').hidden=!fOn().length}
+ const on=fOn(),n=on.reduce((a,[,v])=>a+v.size,0);$('#wfn').hidden=!n;$('#wfn').textContent=n;
+ $('#wfil').hidden=!WFOPEN;$('#wfbtn').setAttribute('aria-expanded',WFOPEN);
+ $('#wact').hidden=!n;$('#wact').innerHTML=n?on.map(([k,set])=>[...set].map(v=>`<button class='chip' data-wf='${k}' data-wv='${esc(v)}' aria-label='${esc(v)} 필터 빼기'>${esc(v)} ✕</button>`).join('')).join('')+`<button class='clr' id='wfx'>모두 지우기</button>`:''}
+let WFOPEN=false;
 function renderWiki(){
  renderWTools();
  document.querySelectorAll('.seg [data-wk]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.wk===WK);const h=hits(b.dataset.wk);b.querySelector('.cnt').textContent=h?h.length:''});
@@ -2140,7 +2155,9 @@ $('#vis').addEventListener('click',()=>setVis(!VIS));
 $('#attGo').addEventListener('click',checkIn);
 $('#wq').addEventListener('input',e=>{WQ=e.target.value;WF=null;renderWiki()});
 $('#wsort').addEventListener('change',e=>{WSORT[WK]=e.target.value;WF=null;renderWiki()});
-$('#wfx').addEventListener('click',()=>{Object.keys(WFIL).forEach(k=>{if(k.startsWith(WK+':'))delete WFIL[k]});WF=null;renderWiki()});
+$('#wact').addEventListener('click',e=>{if(e.target.id==='wfx'){Object.keys(WFIL).forEach(k=>{if(k.startsWith(WK+':'))delete WFIL[k]});WF=null;renderWiki();return}const b=e.target.closest('[data-wf]');if(!b)return;const set=WFIL[b.dataset.wf];if(set)set.delete(b.dataset.wv);WF=null;renderWiki()});
+$('#wfbtn').addEventListener('click',()=>{WFOPEN=!WFOPEN;renderWTools()});
+$('#wlegBtn').addEventListener('click',()=>{const h=$('#wleg').hidden;$('#wleg').hidden=!h;$('#wlegBtn').setAttribute('aria-expanded',h)});
 $('#wfil').addEventListener('click',e=>{const b=e.target.closest('[data-wf]');if(!b)return;const k=b.dataset.wf,v=b.dataset.wv,set=WFIL[k]||(WFIL[k]=new Set);set.has(v)?set.delete(v):set.add(v);WF=null;renderWiki()});
 $('#wqx').addEventListener('click',()=>{WQ='';WF=null;renderWiki();$('#wq').focus()});
 $('#attBack').addEventListener('click',()=>go(PREV&&PREV!=='att'?PREV:'home'));
