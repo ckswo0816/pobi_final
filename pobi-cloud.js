@@ -26,7 +26,7 @@ const CL={
  async pullMine(){
   if(!SB||!CL.uid)return;
   const u=CL.uid;
-  const [pr,po,lg,at,td,le,od,sb,ad,pl,pk,qq]=await Promise.all([
+  let [pr,po,lg,at,td,le,od,sb,ad,pl,pk,qq]=await Promise.all([
    SB.from('profiles').select('*').eq('id',u).maybeSingle(),
    SB.from('pots').select('id,pid,last,name').eq('user_id',u).order('id'),
    SB.from('insect_logs').select('id,d,pn,ins,memo,img').eq('user_id',u).order('id'),
@@ -39,11 +39,13 @@ const CL={
    SB.from('plant_logs').select('id,d,kind,pot_id,pn,memo,img').eq('user_id',u).order('id'),
    SB.from('perks').select('name,status,created_at').eq('user_id',u).order('id'),
    SB.rpc('my_quests')]);
+  // 화분 이름 칸이 아직 DB에 없으면(schema.sql 실행 전) 이름 없이 다시 불러옴
+  if(po.error)po=await SB.from('pots').select('id,pid,last').eq('user_id',u).order('id');
   const p=pr.data;if(!p)return;
   const email=(CL.session&&CL.session.user&&CL.session.user.email)||'';
   S.user={id:u,nick:p.nick,email,dong:p.dong||'',loc:p.loc_ok,joined:p.joined,banned:p.banned};
   S.guest=false;
-  S.env={space:p.space,floor:p.floor,sun:p.sun,lvl:p.lvl};S.skin=p.skin;
+  S.env={space:p.space,floor:p.floor,sun:p.sun,lvl:p.lvl,season:(S.env&&S.env.season)||'전체'};S.skin=p.skin;
   S.pos=p.pos_la!=null?{la:p.pos_la,ln:p.pos_ln}:null;S.posPublic=p.pos_public;
   S.pots=(po.data||[]).filter(o=>plant(o.pid)).map(o=>({id:o.id,pid:o.pid,last:o.last,name:o.name||null}));
   S.logs=(lg.data||[]).map(l=>({id:l.id,date:l.d,pn:l.pn,ins:l.ins,memo:l.memo||'',img:l.img||undefined}));
