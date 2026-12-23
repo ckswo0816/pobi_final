@@ -14,7 +14,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 :root[data-theme="dark"]{--bg:#0F1B17;--card:#17261F;--ink:#E6F0EA;--sub:#9DB3A9;--line:#2A3E35;--leaf:#5CC49A;--leaf-ink:#0F1B17;--pollen:#F2B705;--warn:#F0A25C;--bar:#3FA77F;--gap:#4A3F10}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{word-break:keep-all;overflow-wrap:break-word;line-break:strict;margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+body{word-break:keep-all;overflow-wrap:break-word;line-break:strict;margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Mabinogi Classic","Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 main{max-width:760px;margin:0 auto;padding:20px 16px 56px}
 h1{font-size:26px;margin:8px 0 2px}
 h2{font-size:19px;margin:0 0 4px}
@@ -215,9 +215,10 @@ input[type=range]{accent-color:var(--leaf);min-height:32px;padding:0;border:0;ba
 .intro summary{font-size:13px;color:var(--leaf);cursor:pointer}
 .intro details p{font-size:14px;line-height:1.7;color:var(--sub);margin-top:6px}
 .terms{display:grid;gap:8px;margin-top:12px}
-.terms>div{background:var(--bg);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.terms>details{background:var(--bg);border-radius:12px;padding:10px 14px}.terms summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none}.terms summary::-webkit-details-marker{display:none}.terms summary>span:last-child{display:flex;flex-direction:column;flex:1}.terms summary::after{content:'더보기 ▾';font-size:13px;color:var(--leaf);white-space:nowrap}.terms details[open] summary::after{content:'접기 ▴'}
 .terms .ti{font-size:26px;line-height:1.2}
-.terms p{font-size:14px;margin-top:4px}
+.terms p{font-size:14px;margin:8px 0 2px;line-height:1.6}
+.chain{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:12px;flex-wrap:nowrap}.chain span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;text-align:center;flex:1;min-width:0}.chain i{font-style:normal;font-size:26px;line-height:1;display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center}.chain i img,.chain i svg{width:34px;height:34px}.chain>b{color:var(--leaf);font-size:20px;flex:none}.today .chain>b{color:var(--pollen);font-size:22px;font-weight:700}
 .ent{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line);align-items:start}
 .ent:first-child{border-top:0}
 .ent.hl{box-shadow:none;padding-left:0;background:linear-gradient(90deg,var(--gap),transparent 70%);border-radius:10px}
@@ -1037,17 +1038,21 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <div data-tab='wiki'>
 <section class='today'>
 <h2>징검다리 정원이란?</h2>
-<p>도시의 공원과 하천 녹지는 서로 떨어져 있어서 벌과 나비가 건너다니기 어려워요. 베란다, 옥상, 창가의 화분 하나하나가 그 사이를 잇는 징검다리가 됩니다.</p>
-<p class='sub' style='margin-top:6px'>어떤 꽃에 어떤 곤충이 찾아오는지 알아보고, 내 화분을 골라보세요.</p>
+<p>떨어진 녹지 사이를 화분이 이어 줘요.</p>
+<div class='chain' aria-label='공원, 내 화분, 이웃 화분, 하천이 이어지는 그림'>
+<span><i data-ic='ic_park'></i>공원</span><b aria-hidden='true'>┈</b><span><i data-ic='ic_pot'></i>내 화분</span><b aria-hidden='true'>┈</b><span><i data-ic='ic_pot'></i>이웃 화분</span><b aria-hidden='true'>┈</b><span><i data-ic='ic_river'></i>하천</span>
+</div>
 </section>
 
 <section>
 <h2>수분 곤충이 찾아오면 생기는 일</h2>
-<p class='sub' style='margin-top:4px'>벌과 나비가 꽃가루를 옮겨야 식물이 열매와 씨앗을 맺어요. 꽃이 이어지면 곤충과 새도 함께 찾아와요.</p>
+<div class='chain flow' aria-label='곤충이 꽃가루를 옮기면 열매와 씨앗이 생기고 새도 찾아와요'>
+<span><i>🐝</i>꽃가루 옮김</span><b aria-hidden='true'>→</b><span><i>🌱</i>열매, 씨앗</span><b aria-hidden='true'>→</b><span><i>🐦</i>새도 찾아옴</span>
+</div>
 <div class='terms'>
-<div><span class='ti' aria-hidden='true' data-ic='rank_cat'></span><div><b>기주식물</b> <span class='sub'>나비가 알을 낳고, 애벌레가 먹고 자라는 식물</span><p>나비가 알을 낳고 애벌레가 자랄 곳이 생겨 나비가 도시 안에서 한살이를 마칠 수 있어요. 꽃만 있으면 잠깐 들르는 곳이지만, 기주식물이 있으면 머물러 사는 곳이 돼요.</p></div></div>
-<div><span class='ti' aria-hidden='true' data-ic='ic_bftab'></span><div><b>흡밀식물</b> <span class='sub'>나비 성충이 꿀을 빠는 식물</span><p>꿀로 힘을 얻은 나비가 멀리 날아다니며 짝을 찾고, 그 과정에서 이 꽃 저 꽃의 꽃가루받이를 도와요.</p></div></div>
-<div><span class='ti' aria-hidden='true' data-ic='ic_beetab'></span><div><b>밀원식물</b> <span class='sub'>벌이 꿀과 꽃가루를 모으는 식물</span><p>꿀은 벌의 에너지원, 꽃가루는 애벌레를 키우는 먹이예요. 피는 시기가 다른 꽃을 이어 심으면 봄부터 가을까지 먹이가 끊기지 않아요.</p></div></div>
+<details><summary><span class='ti' aria-hidden='true' data-ic='rank_cat'></span><span><b>기주식물</b><span class='sub'>애벌레가 먹고 자라는 식물</span></span></summary><p>나비가 알을 낳고 애벌레가 자랄 곳이 생겨 나비가 도시 안에서 한살이를 마칠 수 있어요. 꽃만 있으면 잠깐 들르는 곳이지만, 기주식물이 있으면 머물러 사는 곳이 돼요.</p></details>
+<details><summary><span class='ti' aria-hidden='true' data-ic='ic_bftab'></span><span><b>흡밀식물</b><span class='sub'>나비가 꿀을 빠는 식물</span></span></summary><p>꿀로 힘을 얻은 나비가 멀리 날아다니며 짝을 찾고, 그 과정에서 이 꽃 저 꽃의 꽃가루받이를 도와요.</p></details>
+<details><summary><span class='ti' aria-hidden='true' data-ic='ic_beetab'></span><span><b>밀원식물</b><span class='sub'>벌이 꿀과 꽃가루를 모으는 식물</span></span></summary><p>꿀은 벌의 에너지원, 꽃가루는 애벌레를 키우는 먹이예요. 피는 시기가 다른 꽃을 이어 심으면 봄부터 가을까지 먹이가 끊기지 않아요.</p></details>
 </div>
 </section>
 
@@ -1917,13 +1922,13 @@ const isBf=t=>/나비/.test(t),isBee=t=>/벌/.test(t.replace(/애벌레/g,''));
 const more=h=>`<details class='more'><summary>자세히 보기</summary>${h}</details>`;
 function entPlant(p){const ins=split(p.ins),both=ins.some(isBf)&&ins.some(isBee);
  return `<div class='ent' data-key='p:${esc(p.n)}'>${photo(p.n,p.n+' 사진')}<div><h3>${esc(p.n)}${both?`<span class='badge'>🦋🐝 함께 찾는 꽃</span>`:''}${p.o.startsWith('자생')?`<span class='badge nat'>🌿 자생종</span>`:''}</h3>
- <div class='kv'><b>개화</b>${val(p.bl.replace(/^개화\s+/,''))}</div>
- ${more(`<div class='kv'><b>구분</b>${esc(p.o)}</div>${feat(p)}${GROW[p.n]?`<div class='kv'><b>키우기</b>${growTxt(p.n)}</div>`:''}<div class='kv'><b>찾는 곤충</b>${toks(p.ins)}</div>${cite(p.s)}`)}</div></div>`}
+ <div class='kv'><b>🌸 개화</b>${val(p.bl.replace(/^개화\s+/,''))}</div>${blM(p.bl)?mbar(blM(p.bl)):''}
+ ${more(`<div class='kv'><b>구분</b>${esc(p.o)}</div>${feat(p)}${GROW[p.n]?`<div class='kv'><b>키우기</b>${growTxt(p.n)}</div>`:''}<div class='kv'><b>🐝 찾는 곤충</b>${toks(p.ins)}</div>${cite(p.s)}`)}</div></div>`}
 function entBf(x){return `<div class='ent' data-key='n:${esc(x.n)}'>${photo(x.n,x.n+' 사진')}<div><h3>${esc(x.n)}</h3>
- ${has(x.host)?`<div class='kv'><b>기주식물</b>${toks(x.host)}</div>`:''}
- ${more(`${feat(x)}${has(x.nectar)?`<div class='kv'><b>흡밀식물</b>${toks(x.nectar)}</div>`:''}${cite(x.s)}`)}</div></div>`}
+ ${has(x.host)?`<div class='kv'><b>🐛 기주식물</b>${toks(x.host)}</div>`:''}
+ ${more(`${feat(x)}${has(x.nectar)?`<div class='kv'><b>🦋 흡밀식물</b>${toks(x.nectar)}</div>`:''}${cite(x.s)}`)}</div></div>`}
 function entBee(x){return `<div class='ent' data-key='b:${esc(base(x.n))}'>${photo(x.n,base(x.n)+' 사진')}<div><h3>${esc(base(x.n))}${x.n!==base(x.n)?`<span class='${unk(x.n)?'unk':'sub'}' style='font-size:13px;font-weight:400'>${esc(x.n.slice(base(x.n).length).trim())}</span>`:''}</h3>
- ${more(`${feat(x)}<div class='kv'><b>찾는 꽃(밀원식물)</b>${toks(x.fl)}</div>${cite(x.s)}`)}</div></div>`}
+ ${more(`${feat(x)}<div class='kv'><b>🍯 밀원식물</b>${toks(x.fl)}</div>${cite(x.s)}`)}</div></div>`}
 // 검색: 이름뿐 아니라 연결된 꽃, 곤충 이름으로도 찾음 (양방향)
 let WQ='';
 const norm=s=>s.toLowerCase().replace(/\s+/g,'');
