@@ -71,6 +71,7 @@ details.fold>summary{cursor:pointer;font-size:15px;font-weight:700;color:var(--i
 .opt em small.mo{display:block;font-size:12px;font-style:normal;color:var(--sub);text-align:right;font-weight:400}
 .opt em{text-align:right}
 .perks .item{align-items:flex-start}
+.hotbox{margin:8px 0 14px;padding:12px 14px;border-radius:14px;background:#FFF6DA;border:1px solid #F2D27A}.hotbox h3{margin:0 0 6px;font-size:16px}.hotbox ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:4px}.hotbox li{min-width:0}.hotbox li button{width:100%;display:flex;align-items:center;gap:8px;text-align:left;background:none;border:0;padding:6px 2px;min-height:40px;color:var(--ink);font-weight:400}.hotbox .rk{flex:none;width:22px;height:22px;border-radius:50%;background:#F2B705;color:#3a2a00;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center}.hotbox .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hotbox .lk{flex:none;font-size:13px;color:var(--sub)}
 .mlegd{margin-top:8px}.mlegd summary{cursor:pointer;color:var(--leaf);font-size:14px;font-weight:700}.mlegd .leg{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-top:6px}.mlegd .leg>span{white-space:nowrap}
 .ctools{display:flex;gap:8px;flex-wrap:wrap}.ctools label{flex:1;min-width:140px}
 .kitlist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}.kitlist li{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}.kitlist .ic{flex:none;width:28px;height:28px;display:inline-flex}.kitlist .ic svg,.kitlist .ic img{width:28px;height:28px}.kitlist div{display:flex;flex-direction:column;gap:1px}.kitlist b{font-size:15px}.kitlist span:not(.ic){font-size:13px;color:var(--sub);line-height:1.45}
@@ -1281,6 +1282,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
 <section>
 <h2>이웃 글</h2>
+<div class='hotbox' id='hotBox'></div>
 <div class='ctools'><label>정렬<select id='csort'><option value='new'>최신순</option><option value='hot'>인기순 (좋아요 3개 이상)</option><option value='view'>조회순</option><option value='cmt'>댓글 많은 순</option><option value='old'>오래된 순</option></select></label><label>글 종류<select id='ctopic'><option value=''>전체</option><option>곤충 방문 기록</option><option>꽃이 폈어요</option><option>관리 일지</option><option>질문</option><option>자유</option></select></label></div>
 <p class='sub' id='cCount'></p>
 <div id='feed'></div>
@@ -1864,6 +1866,9 @@ function renderFeed(){
  $('#csort').value=SORT;$('#ctopic').value=CTOPIC;
  const base=S.posts.filter(p=>!CTOPIC||p.topic===CTOPIC),cc=p=>(p.cm||[]).reduce((n,c)=>n+1+(c.re||[]).length,0);
  const ALL=(SORT==='hot'?base.filter(p=>p.likes>=HOT_MIN):base.slice()).sort((a,b)=>SORT==='hot'?(b.likes-a.likes)||(b.views-a.views)||(b.id-a.id):SORT==='view'?(b.views-a.views)||(b.id-a.id):SORT==='cmt'?(cc(b)-cc(a))||(b.id-a.id):SORT==='old'?a.id-b.id:b.id-a.id);
+ // 🔥 인기글: 좋아요 3개 이상 중 상위 3개를 맨 위에 따로 보여 줌
+ {const hot=S.posts.filter(p=>p.likes>=HOT_MIN).sort((a,b)=>(b.likes-a.likes)||(b.views-a.views)||(b.id-a.id)).slice(0,3);
+  $('#hotBox').innerHTML=`<h3>🔥 인기글</h3>`+(hot.length?`<ol>${hot.map((p,i)=>`<li><button data-goto='${p.id}'><span class='rk'>${i+1}</span><span class='tx'>${esc(String(p.text).slice(0,60))}</span><span class='lk'>♥ ${p.likes}</span></button></li>`).join('')}</ol>`:`<p class='sub' style='margin:0'>좋아요 ${HOT_MIN}개 이상 받은 글이 여기에 모여요.</p>`)}
  $('#cCount').textContent=`전체 글 ${S.posts.length}개`+(CTOPIC||SORT==='hot'?`, 지금 보이는 글 ${ALL.length}개`:'')+(SORT==='hot'?' (좋아요 3개 이상)':'');
  // 10개씩 쪽 나누기
  const pages=Math.max(1,Math.ceil(ALL.length/PER));if(OPEN){const k=ALL.findIndex(p=>p.id===OPEN);if(k>=0&&PAGEJUMP){PAGE=Math.floor(k/PER)+1;PAGEJUMP=false}}PAGE=Math.min(Math.max(1,PAGE),pages);
