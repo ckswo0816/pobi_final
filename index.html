@@ -72,9 +72,9 @@ details.fold>summary{cursor:pointer;font-size:15px;font-weight:700;color:var(--i
 .opt em{text-align:right}
 .perks .item{align-items:flex-start}
 [data-tab=wiki] .seg button{min-height:40px;padding:6px 8px;font-size:15px}
-.wbar{display:flex;gap:6px;align-items:center;margin:4px 0 6px}.wsrch{position:relative;flex:1;min-width:0}.wsrch input{width:100%;box-sizing:border-box;padding-right:34px;min-height:42px}.xbtn{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:30px;height:30px;min-height:0;padding:0;border:0;background:none;color:var(--sub);font-size:15px}
-.wbar select{flex:none;width:92px;min-height:42px;padding:4px 8px;font-size:14px;margin:0}
-.fbtn{flex:none;min-height:42px;padding:4px 12px;font-size:14px;background:var(--card,#fff);color:var(--ink);border:1px solid var(--line);display:inline-flex;align-items:center;gap:6px}.fbtn[aria-expanded=true]{border-color:var(--leaf);color:var(--leaf)}.fbadge{min-width:18px;height:18px;border-radius:9px;background:var(--leaf);color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+.wbar{display:flex;gap:6px;align-items:center;margin:4px 0 6px}.wsrch{position:relative;flex:1;min-width:0}.wsrch input::placeholder{font-size:14px}.wsrch input:placeholder-shown{padding-right:8px}.wsrch input{width:100%;padding-left:10px;box-sizing:border-box;padding-right:34px;min-height:42px}.xbtn{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:30px;height:30px;min-height:0;padding:0;border:0;background:none;color:var(--sub);font-size:15px}
+.wbar select{flex:none;width:84px;min-height:42px;padding:4px 6px;font-size:14px;margin:0}
+.fbtn{flex:none;min-height:42px;padding:4px 10px;font-size:14px;background:var(--card,#fff);color:var(--ink);border:1px solid var(--line);display:inline-flex;align-items:center;gap:6px}.fbtn[aria-expanded=true]{border-color:var(--leaf);color:var(--leaf)}.fbadge{min-width:18px;height:18px;border-radius:9px;background:var(--leaf);color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
 .wfil{padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:6px}.wfil .frow b{min-width:40px;font-size:13px}.wfil .chip{font-size:13px;padding:3px 10px;min-height:30px}
 .wactive{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}.wactive .chip{font-size:13px;min-height:28px;padding:2px 10px}.wactive .clr{background:none;border:0;color:var(--sub);font-size:13px;text-decoration:underline;min-height:28px;padding:0 4px}
 .wmeta{display:flex;align-items:center;gap:6px}.wmeta .sub{margin:0}.ibtn{width:26px;height:26px;min-height:0;padding:0;border-radius:50%;border:1px solid var(--line);background:none;color:var(--sub);font-size:14px;line-height:1}
@@ -1943,7 +1943,7 @@ function hits(k){const q=WQ.trim().split(/\s+/).filter(Boolean).map(norm);if(!q.
  return LIST[k].map(x=>{const nm=norm(x.n+' '+(x.o||'')+' '+(x.bl||'')+' '+(x.g||'')+' '+(x.f||'')),rel=[...new Set(REL[k](x))];let why=[];
   for(const t of q){if(nm.includes(t))continue;const r=rel.filter(v=>norm(v).includes(t));if(!r.length)return null;why.push(...r)}
   return {x,why:[...new Set(why)]}}).filter(Boolean)}
-const PH={p:'이름으로 검색',n:'나비, 식물 이름 검색',b:'벌, 꽃 이름 검색'};
+const PH={p:'식물·나비·벌 검색',n:'나비, 식물 이름 검색',b:'벌, 꽃 이름 검색'};
 // 정렬, 필터
 let WSORT={p:'def',n:'def',b:'def'},WFIL={};
 const blM=t=>{const m=/(\d+)(?:\s*~\s*(\d+))?\s*월/.exec(t||'');if(!m)return null;const a=+m[1],b=+(m[2]||m[1]),o=[];for(let i=a;;i=i%12+1){o.push(i);if(i===b||o.length>12)break}return o};
