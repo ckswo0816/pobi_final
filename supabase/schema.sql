@@ -627,10 +627,29 @@ create trigger on_comment after insert on public.comments
   for each row execute function public.on_comment();
 
 -- 조회수 +1 (누구나)
+-- 조회수: 같은 회원이 같은 글을 하루에 여러 번 열어도 1번만 셈
+create table if not exists public.post_views (
+  post_id bigint references public.posts(id) on delete cascade,
+  user_id uuid references auth.users(id) on delete cascade,
+  d       date not null default public.kst_today(),
+  primary key (post_id, user_id, d)
+);
+alter table public.post_views enable row level security;
+drop function if exists public.view_post(bigint);
 create or replace function public.view_post(pid bigint) returns void
-language sql security definer set search_path = public as $$
-  update public.posts set views = views + 1 where id = pid and not hidden
-$$;
+language plpgsql security definer set search_path = public as $$
+declare n int;
+begin
+  if auth.uid() is null then return; end if;
+  insert into public.post_views (post_id, user_id) values (pid, auth.uid()) on conflict do nothing;
+  get diagnostics n = row_count;
+  if n > 0 then
+    perform set_config('pobi.bypass', 'on', true);  -- 글 수정 방지 장치가 조회수를 되돌리지 않게
+    update public.posts set views = views + 1 where id = pid and not hidden;
+    perform set_config('pobi.bypass', '', true);
+  end if;
+  delete from public.post_views where d < public.kst_today() - 7;
+end $$;
 
 -- 좋아요 수를 포함한 글 목록 (숨김 글 제외, 관리자는 전부)
 -- likes_base: 예전 사이트에서 옮겨 온 글의 좋아요 수 (계정 없이 옮긴 몫)
@@ -830,8 +849,10 @@ create policy "신고 처리"    on public.reports for update using (public.is_a
 -- 함수 실행 권한
 grant execute on function public.buy(text), public.sub_tick(), public.delete_me(), public.my_quests(), public.water_auto(),
   public.admin_users(), public.admin_adjust(uuid,int,text), public.admin_stats() to authenticated;
+revoke execute on function public.view_post(bigint) from public, anon;
 grant execute on function public.view_post(bigint), public.public_pots(), public.is_admin(),
   public.balance(uuid), public.kst_today() to anon, authenticated;
+revoke execute on function public.view_post(bigint) from anon;
 revoke select on public.post_feed from anon;
 grant select on public.post_feed to authenticated;
 

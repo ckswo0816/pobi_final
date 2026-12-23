@@ -71,6 +71,8 @@ details.fold>summary{cursor:pointer;font-size:15px;font-weight:700;color:var(--i
 .opt em small.mo{display:block;font-size:12px;font-style:normal;color:var(--sub);text-align:right;font-weight:400}
 .opt em{text-align:right}
 .perks .item{align-items:flex-start}
+textarea.cbig,textarea.cin{width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.55;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card,#fff);color:var(--ink);resize:vertical}textarea.cbig{min-height:130px}textarea.cin{min-height:64px;flex:1}
+.pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}.pager button{min-width:40px}
 .aboutpill{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;margin:10px 0 0;padding:8px 22px 8px 16px;border-radius:999px;background:var(--bg);color:var(--ink);border:1.5px solid var(--leaf);font-family:"Mabinogi Classic","Gowun Dodum",sans-serif;font-size:16px;font-weight:700;min-height:48px}.aboutpill [data-ic]{width:28px;height:28px;display:inline-flex}.aboutpill .arr{color:var(--leaf);font-size:20px;line-height:1}
 .about p{line-height:1.7}.about .lead{font-size:18px;margin:6px 0 10px}.apoints{display:grid;gap:8px;margin-top:12px}.apoints div{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--bg)}.apoints span{font-size:22px}
 #tut{position:fixed;inset:0;z-index:3000}#tut[hidden]{display:none}
@@ -1258,7 +1260,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <section>
 <h2>글쓰기</h2>
 <p class='sub'>관찰한 것과 키우는 팁을 나눠보세요.</p>
-<div class='row'><label>글 종류<select id='ct'><option>곤충 방문 기록</option><option>꽃이 폈어요</option><option>관리 일지</option><option>질문</option><option>자유</option></select></label><label style='flex:2'>내용<input id='cm' maxlength='200' placeholder='오늘 본 곤충이나 키우는 팁을 적어보세요'></label></div>
+<label style='max-width:220px'>글 종류<select id='ct'><option>곤충 방문 기록</option><option>꽃이 폈어요</option><option>관리 일지</option><option>질문</option><option>자유</option></select></label>
+<label style='margin-top:10px'>내용<textarea id='cm' maxlength='500' rows='5' class='cbig' placeholder='오늘 본 곤충이나 키우는 팁을 적어보세요'></textarea></label>
 <div class='row'><label>사진(선택)<input id='cf' type='file' accept='image/*'></label></div>
 <div id='cpv' hidden style='margin-top:10px'><img id='cpi' class='pimg' alt='첨부 사진 미리보기'><button type='button' class='ghost sm' id='cpx' style='margin-top:6px'>사진 빼기</button></div>
 <div class='row'><button id='cb'>글 올리기</button></div>
@@ -1267,7 +1270,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <section>
 <h2>이웃 글</h2>
 <div class='seg'><button data-sort='hot'>🔥 인기글</button><button data-sort='new'>🕒 최신글</button></div>
+<p class='sub' id='hotNote' hidden>좋아요 3개 이상 받은 글만 모아 보여 줘요.</p>
 <div id='feed'></div>
+<div id='pager' class='pager'></div>
 </section>
 </div>
 </div>
@@ -1440,6 +1445,7 @@ if(!S.posts)S.posts=seed();
 S.posts.forEach(p=>{p.views=p.views||0;if(p.mine==null)p.mine=p.id>3;p.topic=({관찰:'곤충 방문 기록',팁:'관리 일지'})[p.topic]||p.topic;
  p.cm=p.cm.map((c,i)=>typeof c==='string'?{id:p.id*100+i,nick:c.startsWith('나: ')?me():'이웃(가정)',text:c.replace(/^나: /,''),mine:c.startsWith('나: '),date:'',re:[]}:c)});
 const cmN=p=>p.cm.reduce((a,c)=>a+1+c.re.length,0);
+const HOT_MIN=3,PER=10;let PAGE=1,PAGEJUMP=false;
 let WK='p',WF=null,SORT='new',OPEN=null,RE=null,MINE='p',CIMG=null;
 // 생태 조사 구역 예시(가정). 실제 연동 시 EcoBank WFS 응답(mv_map_ecpe_flr_pyn / mv_map_ecpe_insect_pyn)의 spcs_korean_nm, examin_area_nm, examin_year로 교체
 const ECO=POBI_MAP.eco;
@@ -1823,9 +1829,21 @@ const cAct=c=>!ON()||!c.date?'':c.mine?` <button class='chip' data-cdel='${c.id}
 function renderFeed(){
  const lk=!S.user;$('#commWrap').classList.toggle('locked',lk);$('#commLock').hidden=!lk;$('#commWrap .lockbody').inert=lk;
  document.querySelectorAll('[data-sort]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sort===SORT));
- const L=S.posts.slice().sort((a,b)=>SORT==='hot'?(b.likes-a.likes)||(b.views-a.views)||(b.id-a.id):b.id-a.id);
- $('#feed').innerHTML=L.map(p=>{const o=p.id===OPEN;return `<div class='post' id='po${p.id}'>${pHead(p,`data-open='${p.id}'`,o)}${o?`${p.img?`<img class='pimg' src='${p.img}' alt='글에 첨부된 사진'>`:''}<div class='row' style='margin-top:8px'><button class='sm ghost' data-like='${p.id}'>${p.liked?'♥':'♡'} 좋아요 ${p.likes}</button>${ON()?(p.mine?`<button class='sm ghost' data-pdel='${p.id}'>글 삭제</button>`:p.date!=='예시'?`<button class='sm ghost' data-rep='post:${p.id}'>신고</button>`:''):''}${p.hidden?`<span class='tag'>숨김 처리됨</span>`:''}</div>${p.cm.map(c=>`<div class='cmt'><p class='cline'><b>${esc(c.nick)}</b>${aBadge(c)} <span class='sub'>${esc(c.date)}</span>${cAct(c)}</p><p class='ctx'>${esc(c.text)}</p>${c.re.map(r=>`<div class='rep'><p class='cline'><span class='rmark' aria-hidden='true'>↳</span><b>${esc(r.nick)}</b>${aBadge(r)} <span class='sub'>${esc(r.date)}</span>${cAct(r)}</p><p class='ctx'>${esc(r.text)}</p></div>`).join('')}${RE===c.id?`<div class='row' style='margin-top:6px'><input data-ri='${c.id}' maxlength='60' placeholder='답글' aria-label='답글 입력' style='min-height:36px;flex:1'><button class='sm' data-rs='${c.id}'>답글 달기</button></div>`:`<button class='chip' data-re='${c.id}' style='margin-top:6px'>답글</button>`}</div>`).join('')}<div class='row' style='margin-top:8px'><input data-ci='${p.id}' maxlength='60' placeholder='댓글' aria-label='댓글 입력' style='min-height:36px;flex:1'><button class='sm' data-cm='${p.id}'>댓글 달기</button></div>`:''}</div>`}).join('');
+ // 인기글: 좋아요 3개 이상만, 좋아요 많은 순
+ const ALL=SORT==='hot'?S.posts.filter(p=>p.likes>=HOT_MIN).sort((a,b)=>(b.likes-a.likes)||(b.views-a.views)||(b.id-a.id)):S.posts.slice().sort((a,b)=>b.id-a.id);
+ // 10개씩 쪽 나누기
+ const pages=Math.max(1,Math.ceil(ALL.length/PER));if(OPEN){const k=ALL.findIndex(p=>p.id===OPEN);if(k>=0&&PAGEJUMP){PAGE=Math.floor(k/PER)+1;PAGEJUMP=false}}PAGE=Math.min(Math.max(1,PAGE),pages);
+ const L=ALL.slice((PAGE-1)*PER,PAGE*PER);
+ $('#hotNote').hidden=SORT!=='hot';
+ $('#pager').innerHTML=pages>1?`<button class='sm ghost' data-page='${PAGE-1}' ${PAGE===1?'disabled':''} aria-label='이전 쪽'>‹ 이전</button>${Array.from({length:pages},(_,i)=>`<button class='sm ${i+1===PAGE?'':'ghost'}' data-page='${i+1}' ${i+1===PAGE?"aria-current='page'":''}>${i+1}</button>`).join('')}<button class='sm ghost' data-page='${PAGE+1}' ${PAGE===pages?'disabled':''} aria-label='다음 쪽'>다음 ›</button>`:'';
+ $('#feed').innerHTML=(!L.length?`<p class='empty'>${SORT==='hot'?`좋아요 ${HOT_MIN}개 이상 받은 글이 아직 없어요.`:'아직 글이 없어요. 첫 글을 남겨 보세요!'}</p>`:'')+L.map(p=>{const o=p.id===OPEN;return `<div class='post' id='po${p.id}'>${pHead(p,`data-open='${p.id}'`,o)}${o?`${p.img?`<img class='pimg' src='${p.img}' alt='글에 첨부된 사진'>`:''}<div class='row' style='margin-top:8px'><button class='sm ghost' data-like='${p.id}'>${p.liked?'♥':'♡'} 좋아요 ${p.likes}</button>${ON()?(p.mine?`<button class='sm ghost' data-pdel='${p.id}'>글 삭제</button>`:p.date!=='예시'?`<button class='sm ghost' data-rep='post:${p.id}'>신고</button>`:''):''}${p.hidden?`<span class='tag'>숨김 처리됨</span>`:''}</div>${p.cm.map(c=>`<div class='cmt'><p class='cline'><b>${esc(c.nick)}</b>${aBadge(c)} <span class='sub'>${esc(c.date)}</span>${cAct(c)}</p><p class='ctx'>${esc(c.text)}</p>${c.re.map(r=>`<div class='rep'><p class='cline'><span class='rmark' aria-hidden='true'>↳</span><b>${esc(r.nick)}</b>${aBadge(r)} <span class='sub'>${esc(r.date)}</span>${cAct(r)}</p><p class='ctx'>${esc(r.text)}</p></div>`).join('')}${RE===c.id?`<div class='row' style='margin-top:6px'><textarea data-ri='${c.id}' maxlength='200' rows='2' placeholder='답글을 남겨 보세요' aria-label='답글 입력' class='cin'></textarea><button class='sm' data-rs='${c.id}'>답글 달기</button></div>`:`<button class='chip' data-re='${c.id}' style='margin-top:6px'>답글</button>`}</div>`).join('')}<div class='row' style='margin-top:8px'><textarea data-ci='${p.id}' maxlength='200' rows='2' placeholder='댓글을 남겨 보세요' aria-label='댓글 입력' class='cin'></textarea><button class='sm' data-cm='${p.id}'>댓글 달기</button></div>`:''}</div>`}).join('');
 }
+// 조회수: 같은 글은 하루에 한 번만 올라감 (서버도 회원별로 하루 한 번만 셈)
+const VKEY='pobi_viewed';
+function countView(id){let m={};try{m=JSON.parse(localStorage.getItem(VKEY)||'{}')}catch(e){}
+ const t=today(),k=(S.user?S.user.nick:'guest')+':'+id;if(m[k]===t)return;
+ for(const x in m)if(m[x]!==t)delete m[x];m[k]=t;try{localStorage.setItem(VKEY,JSON.stringify(m))}catch(e){}
+ const p=S.posts.find(x=>x.id===id);if(p)p.views++;save();if(ON())SB.rpc('view_post',{pid:id}).then(()=>{})}
 /* ===== 백과사전 ===== */
 const EP=POBI_ENC.plants,EB=POBI_ENC.butterflies,EE=POBI_ENC.bees;
 const base=t=>t.replace(/\s*\(.*\)\s*$/,'').trim();
@@ -1964,7 +1982,8 @@ document.addEventListener("click",e=>{
  const C=a=>t.closest(a);let b;
  if(b=C('[data-wtab]')){WK=b.dataset.wtab;WF=null;renderWiki()}
  if(b=C('.seg [data-wk],.chip[data-wk]')){WK=b.dataset.wk;WF=b.dataset.wn||null;if(WF){WQ='';WFIL={}};if(!$('#vHome').hidden&&document.querySelector("[data-tab='wiki']").hidden)go('wiki');renderWiki()}
- if(b=C('[data-sort]')){SORT=b.dataset.sort;renderFeed()}
+ if(b=C('[data-sort]')){SORT=b.dataset.sort;PAGE=1;renderFeed()}
+ if(b=C('[data-page]')){if(b.disabled)return;PAGE=+b.dataset.page;OPEN=null;renderFeed();$('#feed').scrollIntoView({block:'start'})}
  if(b=C('[data-mine]')){MINE=b.dataset.mine;MEDIT=null;renderMy()}
  if(b=C('[data-medit]')){MEDIT=b.dataset.medit;renderMy();const ta=document.querySelector('[data-mtext]');if(ta){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}return}
  if(b=C('[data-mcancel]')){MEDIT=null;renderMy();return}
@@ -1974,8 +1993,8 @@ document.addEventListener("click",e=>{
  if(b=C('[data-qgo]')){DK='p';$('#pk').value=b.dataset.qgo;go('diary');renderDiary();return}
  if(b=C('[data-ildel]')){if(!confirm('이 곤충 방문 기록을 지울까요?'))return;const id=+b.dataset.ildel;S.logs=S.logs.filter(x=>x.id!==id);save();render();sync(()=>SB.from('insect_logs').delete().eq('id',id))}
  if(b=C('[data-pldel]')){if(!confirm('이 식물 기록을 지울까요?'))return;const id=+b.dataset.pldel;S.plogs=S.plogs.filter(x=>x.id!==id);save();render();sync(()=>SB.from('plant_logs').delete().eq('id',id))}
- if(b=C('[data-open]')){const id=+b.dataset.open;RE=null;if(OPEN===id)OPEN=null;else{OPEN=id;S.posts.find(x=>x.id===id).views++;save();if(ON())SB.rpc('view_post',{pid:id}).then(()=>{})}renderFeed();renderMy()}
- if(b=C('[data-goto]')){const id=+b.dataset.goto;OPEN=id;RE=null;SORT='new';S.posts.find(x=>x.id===id).views++;save();go('comm');renderFeed();renderMy();const el=$('#po'+id);if(el)el.scrollIntoView({block:'start'})}
+ if(b=C('[data-open]')){const id=+b.dataset.open;RE=null;if(OPEN===id)OPEN=null;else{OPEN=id;countView(id)}renderFeed();renderMy()}
+ if(b=C('[data-goto]')){const id=+b.dataset.goto;OPEN=id;RE=null;SORT='new';PAGEJUMP=true;countView(id);go('comm');renderFeed();renderMy();const el=$('#po'+id);if(el)el.scrollIntoView({block:'start'})}
  if(t.dataset.like){if(ON()&&needUser('좋아요'))return;const p=S.posts.find(x=>x.id==t.dataset.like);p.liked=!p.liked;p.likes+=p.liked?1:-1;save();renderFeed();renderMy();
   if(ON())(p.liked?SB.from('post_likes').insert({post_id:p.id,user_id:CL.uid}):SB.from('post_likes').delete().eq('post_id',p.id).eq('user_id',CL.uid)).then(r=>{if(r.error)toast(CL.msg(r.error))})}
  if(t.dataset.rep){if(needUser('신고'))return;const [ty,id]=t.dataset.rep.split(':'),why=prompt('신고 사유를 적어 주세요 (선택)','');if(why===null)return;SB.from('reports').insert({target_type:ty,target_id:+id,reason:why.slice(0,200)}).then(r=>toast(r.error?CL.msg(r.error):'신고가 접수됐어요. 관리자가 확인할게요.'))}
