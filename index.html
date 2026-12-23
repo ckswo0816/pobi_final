@@ -71,6 +71,7 @@ details.fold>summary{cursor:pointer;font-size:15px;font-weight:700;color:var(--i
 .opt em small.mo{display:block;font-size:12px;font-style:normal;color:var(--sub);text-align:right;font-weight:400}
 .opt em{text-align:right}
 .perks .item{align-items:flex-start}
+.kmore{font-size:12px;color:var(--sub);align-self:center;padding:0 4px}
 .terms2{border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:grid;gap:2px}.terms2 .all{font-weight:700;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:4px}.tline{display:flex;align-items:center;gap:8px;justify-content:space-between}.tline .chk{flex:1;min-width:0}.tview{flex:none;min-height:30px;padding:2px 10px;font-size:13px;background:none;color:var(--sub);border:1px solid var(--line);text-decoration:none}
 #termsBox .sheetbox{max-width:440px}#termsBox .tbody{max-height:58vh;overflow:auto;font-size:14px;line-height:1.6;margin:8px 0 12px;padding-right:4px}#termsBox h4{font-size:14px;margin:12px 0 4px}#termsBox p,#termsBox ul{margin:0}#termsBox ul{padding-left:18px}
 [data-tab=wiki] .seg button{min-height:40px;padding:6px 8px;font-size:15px}
@@ -1403,14 +1404,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <div id='tutBox' class='mid'><span class='sub' id='tutN'></span><b id='tutT'></b><p id='tutB'></p>
 <div class='row'><button type='button' class='ghost sm' id='tutSkip'>건너뛰기</button><span style='flex:1'></span><button type='button' class='ghost sm' id='tutPrev'>이전</button><button type='button' class='sm' id='tutNext'>다음</button></div></div>
 </div>
-<div id='termsBox' class='sheet pop' hidden role='dialog' aria-modal='true' aria-labelledby='termsT'><div class='sheetbox'><h3 id='termsT'></h3><div class='tbody' id='termsTos' hidden><h4>제1조 (목적)</h4><p>이 약관은 POBI 징검다리 노트(이하 "서비스")의 이용 조건과 절차, 회원과 운영자의 권리·의무를 정하는 것을 목적으로 합니다.</p>
-<h4>제2조 (회원가입)</h4><p>이용자는 이 약관과 개인정보 수집·이용에 동의하고 가입 양식을 작성하여 회원가입을 신청합니다. 타인의 정보를 도용하거나 허위 정보를 입력한 경우 가입을 거절하거나 이용을 제한할 수 있습니다.</p>
+<div id='termsBox' class='sheet pop' hidden role='dialog' aria-modal='true' aria-labelledby='termsT'><div class='sheetbox'><h3 id='termsT'></h3><div class='tbody' id='termsTos' hidden><h4>제1조 (목적)</h4><p>이 약관은 POBI 징검다리 노트(이하 "서비스")의 이용 조건과 절차, 회원과 운영자의 권리, 의무를 정하는 것을 목적으로 합니다.</p>
+<h4>제2조 (회원가입)</h4><p>이용자는 이 약관과 개인정보 수집, 이용에 동의하고 가입 양식을 작성하여 회원가입을 신청합니다. 타인의 정보를 도용하거나 허위 정보를 입력한 경우 가입을 거절하거나 이용을 제한할 수 있습니다.</p>
 <h4>제3조 (회원의 의무)</h4><p>회원은 계정과 비밀번호를 스스로 관리하며, 다른 회원의 권리를 침해하거나 서비스 운영을 방해하는 행위를 하여서는 안 됩니다.</p>
 <h4>제4조 (게시물)</h4><p>회원이 작성한 게시물과 사진의 권리는 회원에게 있습니다. 운영자는 욕설, 광고, 개인정보 노출 등 운영 정책에 어긋나는 게시물을 사전 통지 없이 숨기거나 삭제할 수 있습니다.</p>
 <h4>제5조 (리워드 점수)</h4><p>리워드 점수는 서비스 활동에 따라 지급되며 리워드샵 상품 교환에만 사용할 수 있습니다. 점수는 현금으로 바꾸거나 다른 회원에게 양도할 수 없으며, 부정한 방법으로 얻은 점수는 회수할 수 있습니다.</p>
 <h4>제6조 (식물 구독)</h4><p>구독 상품의 구성, 가격, 배송 주기는 구독 신청 화면에 표시된 내용에 따릅니다. 배송지는 다음 배송 2일 전까지 변경할 수 있으며, 구독은 언제든 해지할 수 있습니다.</p>
-<h4>제7조 (회원 탈퇴)</h4><p>회원은 언제든 마이페이지에서 탈퇴할 수 있습니다. 탈퇴 시 남은 리워드 점수는 소멸합니다.</p></div><div class='tbody' id='termsPriv' hidden><h4>1. 수집 항목</h4><ul><li>회원가입: 이메일, 비밀번호(암호화하여 저장), 닉네임, 동네(시/군/구)</li><li>서비스 이용: 화분 위치, 식물·곤충 관찰 기록, 사진, 커뮤니티 게시글 및 댓글</li><li>식물 구독 신청 시: 이름, 휴대폰 번호, 배송지 주소</li></ul>
-<h4>2. 수집·이용 목적</h4><p>회원 식별 및 로그인, 징검다리 지도 표시 및 식물 추천, 리워드 점수 관리, 구독 상품 배송, 문의 응대에 이용합니다.</p>
+<h4>제7조 (회원 탈퇴)</h4><p>회원은 언제든 마이페이지에서 탈퇴할 수 있습니다. 탈퇴 시 남은 리워드 점수는 소멸합니다.</p></div><div class='tbody' id='termsPriv' hidden><h4>1. 수집 항목</h4><ul><li>회원가입: 이메일, 비밀번호(암호화하여 저장), 닉네임, 동네(시/군/구)</li><li>서비스 이용: 화분 위치, 식물, 곤충 관찰 기록, 사진, 커뮤니티 게시글 및 댓글</li><li>식물 구독 신청 시: 이름, 휴대폰 번호, 배송지 주소</li></ul>
+<h4>2. 수집, 이용 목적</h4><p>회원 식별 및 로그인, 징검다리 지도 표시 및 식물 추천, 리워드 점수 관리, 구독 상품 배송, 문의 응대에 이용합니다.</p>
 <h4>3. 보유 및 이용 기간</h4><p>회원 탈퇴 시 지체 없이 파기합니다. 단, 커뮤니티 게시글은 '탈퇴한 회원'으로 표시되어 남을 수 있습니다. 구독 결제 및 배송 기록은 「전자상거래 등에서의 소비자보호에 관한 법률」에 따라 5년간 보관합니다.</p>
 <h4>4. 동의를 거부할 권리 및 불이익</h4><p>이용자는 개인정보 수집 및 이용에 대한 동의를 거부할 권리가 있습니다. 다만 필수 항목에 동의하지 않으면 회원가입이 제한됩니다. 가입하지 않아도 둘러보기 기능은 이용할 수 있습니다.</p></div><div class='row'><button class='sm' id='termsOk'>확인</button></div></div></div>
 <div id='ask' class='sheet pop' hidden role='dialog' aria-modal='true' aria-labelledby='askT'><div class='sheetbox'>
@@ -1424,8 +1425,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
 </div></div>
 <script src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'></script>
 <script src='supabase.js'></script><script src='pobi-cloud.js?v=bec8ae7b'></script>
-<script src='pobi-data.js?v=a139ee30'></script>
-<script src='pobi-encyclopedia.js?v=90a5b0c9'></script>
+<script src='pobi-data.js?v=47bca808'></script>
+<script src='pobi-encyclopedia.js?v=78c08bce'></script>
 <script src='pobi-photos.js?v=435900c0'></script>
 <script src='pobi-icons.js?v=47281b21'></script>
 <script>
@@ -1951,11 +1952,17 @@ function entPlant(p){const ins=split(p.ins),both=ins.some(isBf)&&ins.some(isBee)
  return `<div class='ent' data-key='p:${esc(p.n)}'>${photo(p.n,p.n+' 사진')}<div><h3>${esc(p.n)}${both?`<span class='badge'>🦋🐝 함께 찾는 꽃</span>`:''}${p.o.startsWith('자생')?`<span class='badge nat'>🌿 자생종</span>`:''}</h3>
  <div class='kv'><b>🌸 개화</b>${val(p.bl.replace(/^개화\s+/,''))}</div>${blM(p.bl)?mbar(blM(p.bl)):''}
  ${more(`<div class='kv'><b>구분</b>${esc(p.o)}</div>${feat(p)}${GROW[p.n]?`<div class='kv'><b>키우기</b>${growTxt(p.n)}</div>`:''}<div class='kv'><b>🐝 찾는 곤충</b>${toks(p.ins)}</div>${cite(p.s)}`)}</div></div>`}
-function entBf(x){return `<div class='ent' data-key='n:${esc(x.n)}'>${photo(x.n,x.n+' 사진')}<div><h3>${esc(x.n)}</h3>
- ${has(x.host)?`<div class='kv'><b>🐛 기주식물</b>${toks(x.host)}</div>`:''}
- ${more(`${feat(x)}${has(x.nectar)?`<div class='kv'><b>🦋 흡밀식물</b>${toks(x.nectar)}</div>`:''}${cite(x.s)}`)}</div></div>`}
+// 목록이 길면 앞의 몇 개만 카드에, 나머지는 '자세히 보기' 안에
+const SHOWN=4;
+function kvCut(lab,s){if(!has(s))return ['',''];const a=split(s),top=a.slice(0,SHOWN),rest=a.slice(SHOWN);
+ return [`<div class='kv'><b>${lab}</b><span class='chips'>${top.map(tok).join('')}${rest.length?`<span class='kmore'>외 ${rest.length}개</span>`:''}</span></div>`,
+  rest.length?`<div class='kv'><b>${lab} 더 보기</b><span class='chips'>${rest.map(tok).join('')}</span></div>`:'']}
+function entBf(x){const [h1,h2]=kvCut('🐛 기주식물',x.host),[n1,n2]=kvCut('🦋 흡밀식물',x.nectar);
+ return `<div class='ent' data-key='n:${esc(x.n)}'>${photo(x.n,x.n+' 사진')}<div><h3>${esc(x.n)}</h3>
+ ${h1}${n1}
+ ${more(`${feat(x)}${h2}${n2}${cite(x.s)}`)}</div></div>`}
 function entBee(x){return `<div class='ent' data-key='b:${esc(base(x.n))}'>${photo(x.n,base(x.n)+' 사진')}<div><h3>${esc(base(x.n))}${x.n!==base(x.n)?`<span class='${unk(x.n)?'unk':'sub'}' style='font-size:13px;font-weight:400'>${esc(x.n.slice(base(x.n).length).trim())}</span>`:''}</h3>
- ${more(`${feat(x)}<div class='kv'><b>🍯 밀원식물</b>${toks(x.fl)}</div>${cite(x.s)}`)}</div></div>`}
+ ${(([f1,f2])=>`${f1}${more(`${feat(x)}${f2}${cite(x.s)}`)}`)(kvCut('🍯 밀원식물',x.fl))}</div></div>`}
 // 검색: 이름뿐 아니라 연결된 꽃, 곤충 이름으로도 찾음 (양방향)
 let WQ='';
 const norm=s=>s.toLowerCase().replace(/\s+/g,'');
@@ -1971,7 +1978,7 @@ function hits(k){const q=WQ.trim().split(/\s+/).filter(Boolean).map(norm);if(!q.
  return LIST[k].map(x=>{const nm=norm(x.n+' '+(x.o||'')+' '+(x.bl||'')+' '+(x.g||'')+' '+(x.f||'')),rel=[...new Set(REL[k](x))];let why=[];
   for(const t of q){if(nm.includes(t))continue;const r=rel.filter(v=>norm(v).includes(t));if(!r.length)return null;why.push(...r)}
   return {x,why:[...new Set(why)]}}).filter(Boolean)}
-const PH={p:'식물·나비·벌 검색',n:'나비, 식물 이름 검색',b:'벌, 꽃 이름 검색'};
+const PH={p:'식물, 나비, 벌 검색',n:'나비, 식물 이름 검색',b:'벌, 꽃 이름 검색'};
 // 정렬, 필터
 let WSORT={p:'def',n:'def',b:'def'},WFIL={};
 const blM=t=>{const m=/(\d+)(?:\s*~\s*(\d+))?\s*월/.exec(t||'');if(!m)return null;const a=+m[1],b=+(m[2]||m[1]),o=[];for(let i=a;;i=i%12+1){o.push(i);if(i===b||o.length>12)break}return o};
