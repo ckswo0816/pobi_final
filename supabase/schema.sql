@@ -378,7 +378,7 @@ update public.shop_items set cost = 2000 where id = 'coffee' and cost = 1500;
 update public.shop_items set cost = 5000 where id = 'eco'    and cost = 600;
 update public.shop_items set cost = 2000 where id = 'nutri'  and cost = 1000;
 update public.shop_items set cost = 1500 where id = 'can'    and cost = 2000;
-update public.shop_items set name = '식물 영양제 4개 세트' where id = 'nutri';
+update public.shop_items set n = '식물 영양제 4개 세트' where id = 'nutri';
 
 create table if not exists public.orders (
   id         bigint generated always as identity primary key,
