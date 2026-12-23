@@ -74,7 +74,7 @@ details.fold>summary{cursor:pointer;font-size:15px;font-weight:700;color:var(--i
 .mlegd{margin-top:8px}.mlegd summary{cursor:pointer;color:var(--leaf);font-size:14px;font-weight:700}.mlegd .leg{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-top:6px}.mlegd .leg>span{white-space:nowrap}
 .ctools{display:flex;gap:8px;flex-wrap:wrap}.ctools label{flex:1;min-width:140px}
 .kitlist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}.kitlist li{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}.kitlist .ic{flex:none;width:28px;height:28px;display:inline-flex}.kitlist .ic svg,.kitlist .ic img{width:28px;height:28px}.kitlist div{display:flex;flex-direction:column;gap:1px}.kitlist b{font-size:15px}.kitlist span:not(.ic){font-size:13px;color:var(--sub);line-height:1.45}
-@media(min-width:640px){.kitlist{grid-template-columns:1fr 1fr}}
+.kitlist{grid-template-columns:1fr 1fr}@media(min-width:640px){.kitlist{grid-template-columns:repeat(3,1fr)}}
 .mysubbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;border-radius:16px;background:var(--card,#fff);border:1px solid var(--line);color:var(--ink);font-weight:400;min-height:72px}.mysubbtn img{width:44px;height:44px;flex:none}.mysubbtn .t{flex:1;display:flex;flex-direction:column;gap:2px}.mysubbtn .t b{font-size:17px;font-family:"Mabinogi Classic","Gowun Dodum",sans-serif}.mysubbtn .arr{font-size:24px;color:var(--leaf)}
 .subgift{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}.subgift h3,.subaddr h3{font-size:16px;margin:0 0 4px}.subaddr{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}.subaddr .note{font-size:14px;margin:6px 0}
 .vishelp{margin-top:8px}.vishelp summary{cursor:pointer;color:var(--leaf);font-size:14px;font-weight:700}.vishelp p{margin:6px 0 0;font-size:15px;line-height:1.6;padding:10px 12px;border-radius:10px;background:var(--bg)}
@@ -1201,11 +1201,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <h2>계절별 키트 구성</h2>
 <p class='sub'>봄, 여름, 가을, 겨울 키트 모두 아래 구성으로 보내드려요.</p>
 <ul class='kitlist'>
-<li><span class='ic' aria-hidden='true' data-ic='ic_flower'></span><div><b>계절 식물 모종</b><span>그 계절에 꽃이 피거나 애벌레 먹이가 되는 자생 식물 포트 모종</span></div></li>
-<li><span class='ic' aria-hidden='true' data-ic='ic_pot'></span><div><b>화분</b><span>베란다에 두기 좋은 물빠짐 구멍 있는 화분 (화분 미포함을 고르면 빠져요)</span></div></li>
-<li><span class='ic' aria-hidden='true' data-ic='ic_sub'></span><div><b>배양토</b><span>화분 하나를 채울 만큼의 물빠짐 좋은 식물용 흙</span></div></li>
-<li><span class='ic' aria-hidden='true' data-ic='ic_leafchk'></span><div><b>네임피크</b><span>식물 이름을 적어 흙에 꽂아 두는 이름표</span></div></li>
-<li><span class='ic' aria-hidden='true' data-ic='ic_book'></span><div><b>설명지</b><span>심는 법, 물주기, 찾아오는 곤충을 정리한 안내지</span></div></li>
+<li><span class='ic' aria-hidden='true' data-ic='ic_flower'></span><div><b>계절 식물 모종</b></div></li>
+<li><span class='ic' aria-hidden='true' data-ic='ic_pot'></span><div><b>화분</b></div></li>
+<li><span class='ic' aria-hidden='true' data-ic='ic_sub'></span><div><b>배양토</b></div></li>
+<li><span class='ic' aria-hidden='true' data-ic='ic_leafchk'></span><div><b>네임피크</b></div></li>
+<li><span class='ic' aria-hidden='true' data-ic='ic_book'></span><div><b>설명지</b></div></li>
 </ul>
 </section>
 <section>
@@ -1215,7 +1215,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
 </section>
 <section>
 <h2>구독 기간과 옵션</h2>
-<p class='sub'>식물은 계절마다(3개월에 한 번) 보내드려요. 오래 구독할수록 할인돼요.</p>
 <div class='stack' id='term'>
 <label class='opt'><input type='radio' name='term' value='3'><span>3개월 (한 계절)<small class='sub' style='display:block'>배송 1회, 할인 없음</small></span><em>12,900원<small class='mo'>월 4,300원</small></em></label>
 <label class='opt'><input type='radio' name='term' value='6'><span>6개월<small class='sub' style='display:block'>배송 2회, 약 7% 할인</small></span><em>24,000원<small class='mo'>월 4,000원</small></em></label>
