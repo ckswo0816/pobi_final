@@ -1130,7 +1130,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <div id='mySubBody'></div>
 <div id='giftBox' hidden class='subgift'>
 <h3>받을 혜택</h3>
-<p class='sub'>등급과 구독 기간에 따라 받는 실물 혜택이에요. 운영자가 확인 후 보내드려요.</p>
 <div id='giftList'></div>
 </div>
 </section>
@@ -1343,7 +1342,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
 <section>
 <h2>테마</h2>
-<p class='sub'>화면 색을 벌 테마와 나비 테마 중에서 골라보세요.</p>
 <div class='row'><button class='ghost' data-set-skin='bee' style='flex:1'><span class='si' data-ic='ic_beetab'></span>벌 테마</button><button class='ghost' data-set-skin='butterfly' style='flex:1'><span class='si' data-ic='ic_bftab'></span>나비 테마</button></div>
 </section>
 
@@ -1357,13 +1355,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
 <section id='quitBox' class='quit' hidden>
 <h2>회원 탈퇴</h2>
-<p class='sub'>탈퇴하면 화분, 곤충 기록, 화분 일지, 점수, 등급, 구독 정보가 모두 지워지고 되돌릴 수 없어요. 커뮤니티에 쓴 글과 댓글은 남고, 작성자는 ‘탈퇴한 회원’으로 바뀌어요.</p>
 <button class='ghost sm' id='quitOpen'>회원 탈퇴</button>
-<div id='quitForm' class='stack' hidden style='margin-top:10px'>
-<label>확인을 위해 ‘탈퇴’라고 입력해 주세요<input id='quitTxt' autocomplete='off' placeholder='탈퇴'></label>
-<span class='err' id='eQuit'></span>
-<div class='row'><button class='sm danger' id='quitGo' disabled>탈퇴하기</button><button class='ghost sm' id='quitNo'>취소</button></div>
-</div>
 </section>
 </div>
 
@@ -2060,7 +2052,7 @@ $("#lb").addEventListener("click",async()=>{
  questDone('diary');
 });
 // 확인창 (브라우저 팝업 대신 화면 안 시트)
-function ask(title,body,okText){return new Promise(res=>{$('#askT').textContent=title;$('#askB').textContent=body;$('#askOk').textContent=okText||'확인';$('#ask').hidden=false;$('#askOk').focus();
+function ask(title,body,okText,danger){return new Promise(res=>{$('#askT').textContent=title;$('#askB').textContent=body;$('#askOk').textContent=okText||'확인';$('#askOk').classList.toggle('danger',!!danger);$('#ask').hidden=false;$('#askOk').focus();
  const done=v=>{$('#ask').hidden=true;$('#askOk').onclick=$('#askNo').onclick=$('#ask').onclick=null;document.removeEventListener('keydown',esc_);res(v)};
  const esc_=e=>{if(e.key==='Escape')done(false)};document.addEventListener('keydown',esc_);
  $('#askOk').onclick=()=>done(true);$('#askNo').onclick=()=>done(false);$('#ask').onclick=e=>{if(e.target.id==='ask')done(false)}})}
@@ -2099,16 +2091,15 @@ addEventListener('resize',()=>{if(TUT)tutShow()});
 $('#guideTut').onclick=()=>tutStart();
 
 // 회원 탈퇴: 맨 아래, '탈퇴' 입력 후 진행
-const quitShut=()=>{$('#quitForm').hidden=true;$('#quitOpen').hidden=false;$('#quitTxt').value='';$('#quitGo').disabled=true;$('#eQuit').textContent=''};
-$('#quitOpen').onclick=()=>{$('#quitForm').hidden=false;$('#quitOpen').hidden=true;$('#quitTxt').focus()};
-$('#quitNo').onclick=quitShut;
-$('#quitTxt').addEventListener('input',e=>{$('#quitGo').disabled=e.target.value.trim()!=='탈퇴'});
-$('#quitGo').onclick=async()=>{if($('#quitTxt').value.trim()!=='탈퇴'||!S.user)return;const B=$('#quitGo');B.disabled=true;
- if(ON()){const {error}=await SB.rpc('delete_me');if(error){$('#eQuit').textContent=CL.msg(error);B.disabled=false;return}quitShut();await SB.auth.signOut();toast('탈퇴가 완료됐어요. 그동안 고마웠어요.');return}
+// 회원 탈퇴: 버튼을 누르면 팝업에서 안내를 보고 탈퇴하기, 취소 중 최종 선택
+$('#quitOpen').onclick=async()=>{if(!S.user)return;
+ const ok=await ask('정말 탈퇴할까요?','탈퇴하면 화분, 곤충 기록, 화분 일지, 점수, 등급, 구독 정보가 모두 지워지고 되돌릴 수 없어요. 커뮤니티에 쓴 글과 댓글은 남고, 작성자는 ‘탈퇴한 회원’으로 바뀌어요.','탈퇴하기',true);
+ if(!ok||!S.user)return;const B=$('#quitOpen');B.disabled=true;
+ if(ON()){const {error}=await SB.rpc('delete_me');B.disabled=false;if(error){toast(CL.msg(error));return}await SB.auth.signOut();toast('탈퇴가 완료됐어요. 그동안 고마웠어요.');return}
  const gone=x=>{if(x&&x.mine){x.nick='탈퇴한 회원';x.mine=false}};
  (S.posts||[]).forEach(p=>{gone(p);(p.cm||[]).forEach(c=>{gone(c);(c.re||[]).forEach(gone)})});
  const posts=S.posts,skin=S.skin;S={pots:[],logs:[],plogs:[],pos:null,pts:[],posts,env:{space:'베란다',sun:'양지',lvl:'쉬움'},att:[],todo:null,spent:[],sub:null,flags:{},skin};
- quitShut();save();render();go('start');toast('탈퇴가 완료됐어요. 그동안 고마웠어요.')};
+ B.disabled=false;save();render();go('start');toast('탈퇴가 완료됐어요. 그동안 고마웠어요.')};
 function shrink(f,mx=320){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.7))};im.onerror=()=>r(null);im.src=fr.result};fr.onerror=()=>r(null);fr.readAsDataURL(f)})}
 $('#pk').addEventListener('change',renderDiary);
 $('#pb').addEventListener('click',async()=>{
