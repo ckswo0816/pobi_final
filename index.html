@@ -1402,7 +1402,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <div class='row' style='margin-top:12px'><button type='button' class='ghost' id='pkClr'>선택 안 함</button><button type='button' class='ghost' id='pkNo'>취소</button><button type='button' id='pkOk'>고르기</button></div>
 </div></div>
 <script src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'></script>
-<script src='supabase.js'></script><script src='pobi-cloud.js?v=7e9fd909'></script>
+<script src='supabase.js'></script><script src='pobi-cloud.js?v=035b2221'></script>
 <script src='pobi-data.js?v=a139ee30'></script>
 <script src='pobi-encyclopedia.js?v=90a5b0c9'></script>
 <script src='pobi-photos.js?v=435900c0'></script>
@@ -2279,8 +2279,10 @@ $('#sGo').onclick=()=>{
 subTick();
 render();
 skin();
-// 사이트에 들어오면 항상 처음 화면부터
-history.replaceState(null,'','#start');
+// 새로고침: 로그인한 상태면 보던 화면 그대로 (서버 확인 전에도 저장해 둔 내 정보로 바로 보여 줌)
+let BOOT_CACHE=false;
+if(ON()){const c=CL.hasSession()&&CL.loadCache();if(c&&c.S&&c.S.user){S=Object.assign(fresh(),c.S,{posts:S.posts||[]});CL.admin=!!c.admin;BOOT_CACHE=true;render();skin()}else{CL.clearCache();if(S.user)S.user=null}}
+if(!(S.user||S.guest)||!location.hash)history.replaceState(null,'',S.user||S.guest?'#home':'#start');
 route();
 /* ===== 서버 연결: 로그인, 비밀번호 찾기, 탈퇴 ===== */
 let PENDING_HOME=false;
@@ -2296,7 +2298,8 @@ if(ON()){
   if(id&&id!==CL.uid){CL.uid=id;try{await SB.rpc('sub_tick');await CL.pullMine();await CL.pullFeed()}catch(e){toast(CL.msg(e))}
    render();skin();
    const h=location.hash.slice(1);if(PENDING_HOME||h==='login'||h==='signup'){PENDING_HOME=false;go('home')}else route()}
-  else if(!id&&CL.uid){CL.uid=null;CL.admin=false;S=Object.assign(fresh(),{user:null,guest:false});S.flags={};save();await CL.pullFeed();render();skin();go('start');toast('로그아웃했어요')}
+  else if(!id&&CL.uid){CL.uid=null;CL.admin=false;CL.clearCache();S=Object.assign(fresh(),{user:null,guest:false});S.flags={};save();await CL.pullFeed();render();skin();go('start');toast('로그아웃했어요')}
+  else if(!id&&!CL.uid&&BOOT_CACHE&&ev!=='PASSWORD_RECOVERY'){BOOT_CACHE=false;CL.clearCache();S=Object.assign(fresh(),{user:null,guest:false});S.flags={};render();skin();go('start')}
  },0)});
  $('#goLogin').onclick=()=>{$('#lInfo').textContent='';go('login')};
  $('#backStart2').onclick=()=>go('start');

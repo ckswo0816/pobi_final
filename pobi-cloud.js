@@ -61,7 +61,14 @@ const CL={
   S.flags={log:keys.has('firstlog')?1:0,post:keys.has('firstpost')?1:0,cmt:keys.has('firstcmt')?1:0,kit:keys.has('kit')?1:0};
   S.gifts=(pk.data||[]).map(x=>({date:String(x.created_at).slice(0,10),name:x.name,status:x.status}));
   CL.admin=!!ad.data;
+  CL.saveCache();
  },
+ // 새로고침해도 로그인 화면이 바로 보이도록, 내 정보 일부를 이 기기에 잠깐 저장 (사진은 빼고)
+ CACHE:'pobi_cloud_cache',
+ saveCache(){try{if(!CL.uid||!S.user)return;const c=Object.assign({},S,{posts:[],logs:(S.logs||[]).map(l=>Object.assign({},l,{img:undefined})),plogs:(S.plogs||[]).map(l=>Object.assign({},l,{img:undefined}))});localStorage.setItem(CL.CACHE,JSON.stringify({uid:CL.uid,admin:CL.admin,S:c}))}catch(e){}},
+ loadCache(){try{return JSON.parse(localStorage.getItem(CL.CACHE)||'null')}catch(e){return null}},
+ clearCache(){try{localStorage.removeItem(CL.CACHE)}catch(e){}},
+ hasSession(){try{const ref=new URL(POBI_CFG.url).hostname.split('.')[0];return !!localStorage.getItem(`sb-${ref}-auth-token`)}catch(e){return false}},
  // 커뮤니티 글 목록 (비회원도 읽기 가능)
  async pullFeed(){
   if(!SB)return;
