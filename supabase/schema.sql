@@ -633,9 +633,11 @@ language sql security definer set search_path = public as $$
 $$;
 
 -- 좋아요 수를 포함한 글 목록 (숨김 글 제외, 관리자는 전부)
+-- likes_base: 예전 사이트에서 옮겨 온 글의 좋아요 수 (계정 없이 옮긴 몫)
+alter table public.posts add column if not exists likes_base int not null default 0;
 create or replace view public.post_feed with (security_invoker = true) as
   select p.id, p.user_id, p.nick, p.topic, p.text, p.img, p.views, p.is_example, p.hidden, p.created_at,
-         (select count(*) from public.post_likes l where l.post_id = p.id)::int as likes
+         ((select count(*) from public.post_likes l where l.post_id = p.id) + p.likes_base)::int as likes
   from public.posts p;
 
 -- 작성자 등급 뱃지 (닉네임 옆 아이콘): 테마와 등급 번호만 공개 (1=알 ... 5=여왕벌)
