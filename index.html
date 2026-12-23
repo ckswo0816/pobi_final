@@ -71,6 +71,7 @@ details.fold>summary{cursor:pointer;font-size:15px;font-weight:700;color:var(--i
 .opt em small.mo{display:block;font-size:12px;font-style:normal;color:var(--sub);text-align:right;font-weight:400}
 .opt em{text-align:right}
 .perks .item{align-items:flex-start}
+.about p{line-height:1.7}.about .lead{font-size:18px;margin:6px 0 10px}.apoints{display:grid;gap:8px;margin-top:12px}.apoints div{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--bg)}.apoints span{font-size:22px}
 #tut{position:fixed;inset:0;z-index:3000}#tut[hidden]{display:none}
 #tutHole{position:fixed;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.62);outline:3px solid #F2B705;pointer-events:none;transition:all .2s}
 #tut::before{content:'';position:fixed;inset:0}
@@ -195,7 +196,7 @@ button.wdone,button.wdone:disabled{background:var(--line);color:var(--sub);opaci
 input[type=range]{accent-color:var(--leaf);min-height:32px;padding:0;border:0;background:transparent}
 .intro{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
 .intro .lead{font-size:17px;line-height:1.55}
-.intro .lead b{color:var(--leaf);box-shadow:inset 0 -.45em 0 color-mix(in srgb,var(--pollen) 45%,transparent)}
+.intro .lead b,.about .lead b{color:var(--leaf);box-shadow:inset 0 -.45em 0 color-mix(in srgb,var(--pollen) 45%,transparent)}
 :root[data-skin="butterfly"] .intro .lead b{color:#123E63}
 @media (prefers-color-scheme:dark){:root[data-skin="butterfly"]:not([data-theme="light"]) .intro .lead b{color:#E3F2FC}}
 :root[data-skin="butterfly"][data-theme="dark"] .intro .lead b{color:#E3F2FC}
@@ -967,13 +968,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <main id='vHome' hidden>
 <div data-tab='home'>
 <header>
-<img data-logo='h' class='logo' style='max-width:200px;margin:0 0 8px' alt='POBI for bee'><h1>징검다리 노트</h1><p id='hi' class='sub'></p>
-<p class="sub">내 베란다 화분이 도시 녹지와 이어지는지, 꽃이 끊기는 달은 언제인지 확인하는 관리 노트</p>
-<div class='intro'>
-<p class='lead'>보기 좋은 조경 대신, <b>벌과 나비가 찾는 꽃</b>을 심어 끊어진 도시 녹지를 다시 잇습니다.</p>
-<div class='pills'><span>🌼 수분 곤충 식물 중심 식재</span><span>🔗 생태적 연결, 탄소 흡수</span><span>🗺️ 시민이 함께 그리는 생태 지도</span></div>
-<details><summary>프로젝트 소개 더 보기</summary><p>도시의 생태적 단절과 열섬 현상 문제를 해결하기 위해, 조경 목적이 아닌 수분 곤충 매개 식물 중심의 식재를 통해 생태계 서비스를 회복하고자 합니다. 수분 곤충의 유입을 유도하여 생태적 연결과 탄소 흡수 기능을 강화하고, 시민 간 소통망을 구축해 도시 생태 네트워크를 시각화합니다. 이를 통해 시민과 자연이 공존하는 지속가능한 도시 환경을 만들어갑니다.</p></details>
-</div>
+<img data-logo='h' class='logo' style='max-width:200px;margin:0 0 8px' alt='POBI for bee'><h1>징검다리 노트</h1>
 </header>
 
 
@@ -993,6 +988,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <button data-go='todo'><span aria-hidden='true' data-ic='ic_todo'></span>오늘 할 일</button>
 <button data-go='att'><span aria-hidden='true' data-ic='ic_att'></span>출석 체크</button>
 <button data-go='guide'><span aria-hidden='true' data-ic='ic_faq'></span>사용설명서</button>
+<button data-go='about'><span aria-hidden='true' data-ic='ic_flower'></span>프로젝트 소개</button>
 </div>
 </section>
 
@@ -1121,6 +1117,19 @@ svg.leaflet-image-layer.leaflet-interactive path {
 </section>
 </div>
 
+<div data-tab='about'>
+<section class='about'>
+<h2>프로젝트 소개</h2>
+<p class='lead'>보기 좋은 조경 대신, <b>벌과 나비가 찾는 꽃</b>을 심어 끊어진 도시 녹지를 다시 잇습니다.</p>
+<p>도시의 생태적 단절과 열섬 현상, 생물다양성 감소 문제를 해결하기 위해 조경 목적이 아닌 수분 곤충 매개 식물 중심의 식재를 통해 생태계 서비스를 회복하고자 합니다. 수분 곤충의 유입을 유도하여 도시 생태계의 연결과 탄소 흡수 기능을 강화하고, 시민 간 소통망을 구축해 도시 생태 네트워크를 시각화합니다. 이를 통해 시민과 자연이 공존하는 지속가능한 도시 환경을 만들어갑니다.</p>
+<div class='apoints'>
+<div><span>🌼</span><b>수분 곤충 식물 중심 식재</b></div>
+<div><span>🔗</span><b>생태적 연결, 탄소 흡수</b></div>
+<div><span>🗺️</span><b>시민이 함께 그리는 생태 지도</b></div>
+</div>
+</section>
+</div>
+
 <div data-tab='guide'>
 <section>
 <h2>사용설명서</h2>
@@ -1135,6 +1144,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <details><summary>💬 커뮤니티</summary><p>관찰 기록과 키우는 팁을 나눠요. 회원만 볼 수 있어요.</p><button class='sm ghost' data-go='comm'>바로 가기</button></details>
 <details><summary>🎁 점수, 등급, 리워드샵</summary><p>활동하면 점수가 쌓이고 등급이 올라가요. 모은 점수는 리워드샵에서 상품으로 바꿀 수 있어요.</p><button class='sm ghost' data-go='shop'>바로 가기</button></details>
 <details><summary>📦 식물 구독</summary><p>계절마다 자생 식물 모종과 화분 키트를 보내 드려요. 오래 구독할수록 혜택이 늘어요.</p><button class='sm ghost' data-go='sub'>바로 가기</button></details>
+<details><summary>🌼 프로젝트 소개</summary><p>징검다리 노트가 왜 시작됐고 무엇을 하려는지 소개해요.</p><button class='sm ghost' data-go='about'>바로 가기</button></details>
 <details><summary>👤 마이페이지</summary><p>닉네임, 테마, 등급, 구독 정보와 내 기록을 관리해요.</p><button class='sm ghost' data-go='my'>바로 가기</button></details>
 </div>
 <button class='sm' id='guideTut' style='margin-top:14px'>처음 사용 안내 다시 보기</button>
@@ -2110,7 +2120,7 @@ $('#fNext2').addEventListener('click',()=>{
 $('#subStop').addEventListener('click',e=>{const B=e.currentTarget;if(!B.dataset.sure){B.dataset.sure='1';B.textContent='한 번 더 누르면 해지돼요';setTimeout(()=>{delete B.dataset.sure;B.textContent='구독 해지'},3000);return}delete B.dataset.sure;B.textContent='구독 해지';S.sub=null;save();render();toast('구독을 해지했어요. 언제든 다시 구독할 수 있어요.');sync(()=>SB.from('subscriptions').update({active:false}).eq('user_id',CL.uid))});
 document.querySelectorAll('[data-ic]').forEach(e=>{e.innerHTML=img(e.dataset.ic)});
 document.querySelectorAll('[data-logo]').forEach(i=>{i.src=i.dataset.logo==='v'?LOGO_V:LOGO_H});
-const TABS=['home','pots','wiki','comm','my','soon','find','todo','att','shop','sub','diary','guide'],SUBT=['soon','find','todo','att','shop','sub','diary','guide'];let CUR=null,GREET=false,PREV=null,LAST=null;
+const TABS=['home','pots','wiki','comm','my','soon','find','todo','att','shop','sub','diary','guide','about'],SUBT=['soon','find','todo','att','shop','sub','diary','guide','about'];let CUR=null,GREET=false,PREV=null,LAST=null;
 const skin=()=>{const k=skinK();document.documentElement.dataset.skin=k;document.querySelectorAll('[data-set-skin]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.setSkin===k));
  // 테마를 바꾸면 등급 배지, 메뉴 아이콘 등 화면 전체를 바로 다시 그림
  if(VIS&&MAP){setVis(false);setVis(true)}render();renderCard()};
@@ -2125,7 +2135,7 @@ function route(){let h;try{h=decodeURIComponent(location.hash.slice(1))}catch(e)
   if(v!=='sub'&&SF.step){stepTo(0);renderSub()}
   if(!tutDone()&&!TUT){setTimeout(tutStart,300)}
   else if(!GREET&&!TUT){GREET=true;const n=todoLeft();setTimeout(()=>toast(n?`오늘 할 일 ${n}개 남음, 눌러서 확인`:'오늘 할 일을 모두 끝냈어요!',n?'todo':null,true),400)}}
- $('#hi').textContent=S.user?`${S.user.nick}님, 오늘도 화분 살펴볼까요?`:'둘러보는 중입니다. 가입하면 리워드가 쌓여요.';
+ if($('#hi'))$('#hi').textContent=S.user?`${S.user.nick}님, 오늘도 화분 살펴볼까요?`:'둘러보는 중입니다. 가입하면 리워드가 쌓여요.';
  renderMy();
  $('#out').textContent=S.user?'로그아웃':'처음 화면으로';if(CUR!==location.hash)scrollTo(0,0);CUR=location.hash}
 const go=v=>{location.hash=v;route()};window.go=go;
