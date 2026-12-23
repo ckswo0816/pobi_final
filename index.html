@@ -71,6 +71,7 @@ details.fold>summary{cursor:pointer;font-size:15px;font-weight:700;color:var(--i
 .opt em small.mo{display:block;font-size:12px;font-style:normal;color:var(--sub);text-align:right;font-weight:400}
 .opt em{text-align:right}
 .perks .item{align-items:flex-start}
+.aboutpill{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;margin:10px 0 0;padding:8px 22px 8px 16px;border-radius:999px;background:var(--bg);color:var(--ink);border:1.5px solid var(--leaf);font-family:"Mabinogi Classic","Gowun Dodum",sans-serif;font-size:16px;font-weight:700;min-height:48px}.aboutpill [data-ic]{width:28px;height:28px;display:inline-flex}.aboutpill .arr{color:var(--leaf);font-size:20px;line-height:1}
 .about p{line-height:1.7}.about .lead{font-size:18px;margin:6px 0 10px}.apoints{display:grid;gap:8px;margin-top:12px}.apoints div{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--bg)}.apoints span{font-size:22px}
 #tut{position:fixed;inset:0;z-index:3000}#tut[hidden]{display:none}
 #tutHole{position:fixed;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.62);outline:3px solid #F2B705;pointer-events:none;transition:all .2s}
@@ -969,6 +970,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <div data-tab='home'>
 <header>
 <img data-logo='h' class='logo' style='max-width:200px;margin:0 0 8px' alt='POBI for bee'><h1>징검다리 노트</h1>
+<button class='aboutpill' data-go='about'><span aria-hidden='true' data-ic='ic_flower'></span><span>프로젝트 소개</span><span class='arr' aria-hidden='true'>›</span></button>
 </header>
 
 
@@ -988,7 +990,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <button data-go='todo'><span aria-hidden='true' data-ic='ic_todo'></span>오늘 할 일</button>
 <button data-go='att'><span aria-hidden='true' data-ic='ic_att'></span>출석 체크</button>
 <button data-go='guide'><span aria-hidden='true' data-ic='ic_faq'></span>사용설명서</button>
-<button data-go='about'><span aria-hidden='true' data-ic='ic_flower'></span>프로젝트 소개</button>
 </div>
 </section>
 
