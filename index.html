@@ -71,6 +71,7 @@ details.fold>summary{cursor:pointer;font-size:15px;font-weight:700;color:var(--i
 .opt em small.mo{display:block;font-size:12px;font-style:normal;color:var(--sub);text-align:right;font-weight:400}
 .opt em{text-align:right}
 .perks .item{align-items:flex-start}
+.mysubbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;border-radius:16px;background:var(--card,#fff);border:1px solid var(--line);color:var(--ink);font-weight:400;min-height:72px}.mysubbtn img{width:44px;height:44px;flex:none}.mysubbtn .t{flex:1;display:flex;flex-direction:column;gap:2px}.mysubbtn .t b{font-size:17px;font-family:"Mabinogi Classic","Gowun Dodum",sans-serif}.mysubbtn .arr{font-size:24px;color:var(--leaf)}
 .subgift{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}.subgift h3,.subaddr h3{font-size:16px;margin:0 0 4px}.subaddr{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}.subaddr .note{font-size:14px;margin:6px 0}
 .vishelp{margin-top:8px}.vishelp summary{cursor:pointer;color:var(--leaf);font-size:14px;font-weight:700}.vishelp p{margin:6px 0 0;font-size:15px;line-height:1.6;padding:10px 12px;border-radius:10px;background:var(--bg)}
 .rinfo{display:flex;flex-wrap:wrap;gap:4px}
@@ -1124,6 +1125,19 @@ svg.leaflet-image-layer.leaflet-interactive path {
 </section>
 </div>
 
+<div data-tab='mysub'>
+<section id='mySub' hidden>
+<button class='ghost sm backbtn' data-go='my'>‹ 마이페이지</button>
+<h2 style='margin-top:10px'>내 구독</h2>
+<div id='mySubBody'></div>
+<div id='giftBox' hidden class='subgift'>
+<h3>받을 혜택</h3>
+<p class='sub'>등급과 구독 기간에 따라 받는 실물 혜택이에요. 운영자가 확인 후 보내드려요.</p>
+<div id='giftList'></div>
+</div>
+</section>
+</div>
+
 <div data-tab='about'>
 <section class='about'>
 <h2>프로젝트 소개</h2>
@@ -1328,14 +1342,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
 </div>
 <div class='row' style='margin-top:12px'><button class='ghost sm' id='out'></button><button class='ghost sm' id='adminLink' hidden>관리자 페이지</button></div>
 </section>
-<section id='mySub' hidden>
-<h2>내 구독</h2>
-<div id='mySubBody'></div>
-<div id='giftBox' hidden class='subgift'>
-<h3>받을 혜택</h3>
-<p class='sub'>등급과 구독 기간에 따라 받는 실물 혜택이에요. 운영자가 확인 후 보내드려요.</p>
-<div id='giftList'></div>
-</div>
+<section id='mySubLink' hidden style='padding:0;border:0;background:none'>
+<button class='mysubbtn' data-go='mysub' id='mySubBtn'></button>
 </section>
 
 <section>
@@ -1587,30 +1595,35 @@ const SORD=['봄','여름','가을','겨울'];
 const GROW=(()=>{const m={};SEASON_KIT.forEach(([s,a,h,g])=>[...a,...(h||[]),...(g||[])].forEach(n=>(m[n]=m[n]||new Set).add(s)));['배추','청경채'].forEach(n=>m[n].add('겨울'));return m})();
 const growTxt=n=>GROW[n]?SORD.filter(s=>GROW[n].has(s)).map(s=>s==='겨울'?'겨울(베란다)':s).join(', '):'';
 const wchip=n=>EP.some(p=>p.n===n)?`<button class='chip go' data-wk='p' data-wn='${esc(n)}' title='백과사전에서 보기'>${esc(n)}</button>`:`<span class='chip'>${esc(n)}</span>`;
-function renderMySub(){const B=$('#mySub');if(!B)return;B.hidden=!S.user;if(!S.user)return;
+function renderMySub(){const B=$('#mySub');if(!B)return;B.hidden=!S.user;$('#mySubLink').hidden=!S.user;if(!S.user)return;
+ {const sm=S.sub?monthsSince(S.sub.start):0,ti=S.sub?subTierIdx(sm):-1;
+  $('#mySubBtn').innerHTML=S.sub?`<img src='${ICN('sub_'+ti)}' alt=''><span class='t'><b>내 구독</b><span class='sub'>${SUB_TIERS[ti].n} 단계, 다음 배송 ${nextDel()}${(()=>{const n=(S.gifts||[]).filter(g=>g.status==='대기'||g.status==='발송').length;return n?`, 받을 혜택 ${n}개`:''})()}</span></span><span class='arr' aria-hidden='true'>›</span>`:`<span style='font-size:30px' aria-hidden='true'>📦</span><span class='t'><b>내 구독</b><span class='sub'>구독 중이 아니에요. 구독 정보와 받을 혜택을 볼 수 있어요.</span></span><span class='arr' aria-hidden='true'>›</span>`}
  if(!S.sub){$('#mySubBody').innerHTML=`<p class='sub'>지금은 구독 중이 아니에요. 계절마다 자생 식물 모종과 화분 키트를 받아 보세요.</p><button class='sm' data-go='sub'>구독하러 가기</button>`;return}
  const sm=monthsSince(S.sub.start),ti=subTierIdx(sm),t=SUB_TIERS[ti],nx=SUB_TIERS[ti+1],pl=PLANS[S.sub.term]||PLANS[3];
  $('#mySubBody').innerHTML=`<div class='mysub'><img class='mysubic' src='${ICN('sub_'+ti)}' alt=''><div><b>구독 ${t.n} 단계</b><div class='sub'>${sm}개월째 구독 중${nx?`, ${nx.m-sm}개월 뒤 ${nx.n} 단계`:''}</div></div></div>
  <div class='perks'><div class='item'><span>구독 기간</span><b>${esc(pl.n)}</b></div><div class='item'><span>시작일</span><b>${S.sub.start}</b></div><div class='item'><span>다음 배송</span><b>${nextDel()}</b></div><div class='item'><span>화분</span><b>${S.sub.pot===false?'미포함':'포함'}</b></div><div class='item'><span>옵션</span><b>${[S.sub.nut&&'영양제',S.sub.can&&'물뿌리개'].filter(Boolean).join(', ')||'없음'}</b></div><div class='item'><span>지금 단계 혜택</span><b style='white-space:normal;text-align:right'>${esc(t.perk)}</b></div></div>
  <button class='ghost sm' data-go='sub' style='margin-top:10px'>구독 관리, 해지</button>`+addrBlock()}
 // 배송지: 배송 준비(배송 2일 전) 전까지만 바꿀 수 있음. 바꾸려면 개인정보 확인(비밀번호) 먼저
-const PREP=2;let ADDR_EDIT=false;
+const PREP=2;let ADDR_EDIT=false,ADDR_AUTH=false,ADDR_OK=false,ADDR_T=null;
 const prepOn=()=>!!S.sub&&today()>=addDay(nextDel(),-PREP);
 const maskAddr=a=>{const t=String(a||'').split(/\s+/);return t.slice(0,2).join(' ')+(t.length>2?' ···':'')};
-function addrBlock(){const s=S.sub,lock=prepOn(),nd=nextDel();
- if(ADDR_EDIT&&PRIV_OPEN&&!lock)return `<div class='subaddr'><h3>배송지 수정</h3><div class='stack'>
+function addrBlock(){const s=S.sub,lock=prepOn(),nd=nextDel(),open=ADDR_OK||PRIV_OPEN;
+ if(ADDR_AUTH&&!open)return `<div class='subaddr'><h3>배송지 수정</h3><div class='stack'><p class='sub'>배송지는 개인정보라 비밀번호를 한 번 더 입력해야 바꿀 수 있어요.</p><label>비밀번호<input id='maPw' type='password' autocomplete='current-password'></label><span class='err' id='eMaPw'></span><div class='row'><button class='sm' id='maPwGo'>확인</button><button class='ghost sm' id='maNo'>취소</button></div></div></div>`;
+ if(ADDR_EDIT&&open&&!lock)return `<div class='subaddr'><h3>배송지 수정</h3><div class='stack'>
   <label>받는 분<input id='maName' maxlength='30' value='${esc(s.name||'')}' autocomplete='name'></label><span class='err' id='eMaName'></span>
   <label>연락처<input id='maPhone' inputmode='numeric' maxlength='13' placeholder='010-0000-0000' autocomplete='tel'></label><span class='err' id='eMaPhone'></span>
   <label>주소<input id='maAddr' maxlength='200' value='${esc(s.addr||'')}' autocomplete='street-address'></label><span class='err' id='eMaAddr'></span>
   <label>배송 메모 (선택)<input id='maMemo' maxlength='100' value='${esc(s.memo||'')}'></label>
   <p class='sub'>연락처는 보안을 위해 가운데를 가려서 저장돼요. 바꿀 때마다 다시 입력해 주세요.</p>
   <div class='row'><button class='sm' id='maSave'>저장</button><button class='ghost sm' id='maNo'>취소</button></div></div></div>`;
- return `<div class='subaddr'><h3>배송지</h3><div class='perks'><div class='item'><span>받는 분</span><b>${PRIV_OPEN?esc(s.name):esc(String(s.name||'').slice(0,1))+'○○'}</b></div><div class='item'><span>연락처</span><b>${esc(s.phone||'')}</b></div><div class='item'><span>주소</span><b style='white-space:normal;text-align:right'>${esc(PRIV_OPEN?s.addr:maskAddr(s.addr))}</b></div>${s.memo?`<div class='item'><span>배송 메모</span><b style='white-space:normal;text-align:right'>${esc(s.memo)}</b></div>`:''}</div>
+ return `<div class='subaddr'><h3>배송지</h3><div class='perks'><div class='item'><span>받는 분</span><b>${open?esc(s.name):esc(String(s.name||'').slice(0,1))+'○○'}</b></div><div class='item'><span>연락처</span><b>${esc(s.phone||'')}</b></div><div class='item'><span>주소</span><b style='white-space:normal;text-align:right'>${esc(open?s.addr:maskAddr(s.addr))}</b></div>${s.memo?`<div class='item'><span>배송 메모</span><b style='white-space:normal;text-align:right'>${esc(s.memo)}</b></div>`:''}</div>
   <p class='sub note'>${lock?`📦 다음 배송(${nd}) 준비 중이에요. 이번 배송은 지금 주소로 가고, 배송이 끝나면 다시 바꿀 수 있어요.`:`다음 배송(${nd}) 2일 전부터 배송 준비가 시작돼요. 그 전까지 배송지를 바꿀 수 있어요.`}</p>
   <button class='ghost sm' id='maEdit' ${lock?'disabled':''}>배송지 수정</button></div>`}
 document.addEventListener('click',async e=>{const t=e.target;if(!(t instanceof Element))return;
- if(t.id==='maEdit'){if(prepOn())return;if(!PRIV_OPEN){ADDR_AFTER=true;$('#privOpen').click();$('#privBox').scrollIntoView({block:'center'});toast('배송지를 바꾸려면 개인정보 확인을 먼저 해 주세요');return}ADDR_EDIT=true;renderMySub();$('#maName').focus()}
- if(t.id==='maNo'){ADDR_EDIT=false;renderMySub()}
+ if(t.id==='maEdit'){if(prepOn())return;if(!(ADDR_OK||PRIV_OPEN)){ADDR_AUTH=true;renderMySub();$('#maPw').focus();return}ADDR_EDIT=true;renderMySub();$('#maName').focus()}
+ if(t.id==='maNo'){ADDR_EDIT=false;ADDR_AUTH=false;renderMySub()}
+ if(t.id==='maPwGo'){const r=await verifyPw($('#maPw').value);if(!r.ok){setErr('#eMaPw',r.msg);return}
+  ADDR_AUTH=false;ADDR_OK=true;ADDR_EDIT=true;clearTimeout(ADDR_T);ADDR_T=setTimeout(()=>{ADDR_OK=false;ADDR_EDIT=false;renderMySub()},5*60*1000);renderMySub();$('#maName').focus()}
  if(t.id==='maSave'){const nm=$('#maName').value.trim(),ph=$('#maPhone').value.trim(),ad=$('#maAddr').value.trim(),mm=$('#maMemo').value.trim();
   let ok=setErr('#eMaName',nm?'':'받는 분 이름을 입력해 주세요.');ok=setErr('#eMaPhone',/^01[016789]-\d{3,4}-\d{4}$/.test(ph)?'':'휴대폰 번호를 010-0000-0000 형식으로 입력해 주세요.')&&ok;ok=setErr('#eMaAddr',ad.length<5?'주소를 입력해 주세요.':'')&&ok;if(!ok)return;
   if(prepOn()){toast('배송 준비가 시작돼서 지금은 바꿀 수 없어요');ADDR_EDIT=false;renderMySub();return}
@@ -1618,6 +1631,8 @@ document.addEventListener('click',async e=>{const t=e.target;if(!(t instanceof E
   if(ON()){t.disabled=true;const {error}=await SB.from('subscriptions').update(up).eq('user_id',CL.uid);t.disabled=false;if(error){toast(CL.msg(error));return}await CL.pullMine()}
   else Object.assign(S.sub,up);
   ADDR_EDIT=false;save();render();toast('배송지를 바꿨어요. 다음 배송부터 새 주소로 보내 드려요.')}});
+document.addEventListener('keydown',e=>{if(e.target.id==='maPw'&&e.key==='Enter')$('#maPwGo').click()});
+window.addEventListener('hashchange',()=>{if(location.hash!=='#mysub'&&(ADDR_OK||ADDR_EDIT||ADDR_AUTH)){ADDR_OK=false;ADDR_EDIT=false;ADDR_AUTH=false;renderMySub()}});
 document.addEventListener('input',e=>{if(e.target.id==='maPhone'){const d=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=d.length<4?d:d.length<8?`${d.slice(0,3)}-${d.slice(3)}`:`${d.slice(0,3)}-${d.slice(3,7)}-${d.slice(7)}`}});
 function renderSub(){
  renderMySub();
@@ -2170,7 +2185,7 @@ $('#fNext2').addEventListener('click',()=>{
 $('#subStop').addEventListener('click',e=>{const B=e.currentTarget;if(!B.dataset.sure){B.dataset.sure='1';B.textContent='한 번 더 누르면 해지돼요';setTimeout(()=>{delete B.dataset.sure;B.textContent='구독 해지'},3000);return}delete B.dataset.sure;B.textContent='구독 해지';S.sub=null;save();render();toast('구독을 해지했어요. 언제든 다시 구독할 수 있어요.');sync(()=>SB.from('subscriptions').update({active:false}).eq('user_id',CL.uid))});
 document.querySelectorAll('[data-ic]').forEach(e=>{e.innerHTML=img(e.dataset.ic)});
 document.querySelectorAll('[data-logo]').forEach(i=>{i.src=i.dataset.logo==='v'?LOGO_V:LOGO_H});
-const TABS=['home','pots','wiki','comm','my','soon','find','todo','att','shop','sub','diary','guide','about'],SUBT=['soon','find','todo','att','shop','sub','diary','guide','about'];let CUR=null,GREET=false,PREV=null,LAST=null;
+const TABS=['home','pots','wiki','comm','my','soon','find','todo','att','shop','sub','diary','guide','about','mysub'],SUBT=['soon','find','todo','att','shop','sub','diary','guide','about','mysub'];let CUR=null,GREET=false,PREV=null,LAST=null;
 const skin=()=>{const k=skinK();document.documentElement.dataset.skin=k;document.querySelectorAll('[data-set-skin]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.setSkin===k));
  // 테마를 바꾸면 등급 배지, 메뉴 아이콘 등 화면 전체를 바로 다시 그림
  if(VIS&&MAP){setVis(false);setVis(true)}render();renderCard()};
@@ -2179,7 +2194,7 @@ function route(){let h;try{h=decodeURIComponent(location.hash.slice(1))}catch(e)
  $('#vStart').hidden=v!=='start';
  if(v==='start'){$('#goIn').hidden=!auth;$('#goIn').textContent=S.user?`${S.user.nick}님, 홈으로 들어가기`:'홈으로 들어가기';$('#goSignup').hidden=!!S.user;$('#goGuest').hidden=!!auth;$('#goLogin').hidden=!ON()||!!S.user}$('#vSignup').hidden=v!=='signup';$('#vLogin').hidden=v!=='login';$('#vHome').hidden=!app;
  if(app){if(LAST&&LAST!==v)PREV=LAST;LAST=v;document.querySelectorAll('[data-tab]').forEach(d=>d.hidden=d.dataset.tab!==v);
-  document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.go===(SUBT.includes(v)?'home':v);b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.go===(v==='mysub'?'my':SUBT.includes(v)?'home':v);b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   $('#soonT').textContent=h[1]||'준비 중';
   if(v==='pots'){initMap();if(MAP){setTimeout(()=>MAP.invalidateSize(),0);renderMap()}}
   if(v!=='sub'&&SF.step){stepTo(0);renderSub()}
@@ -2208,11 +2223,12 @@ function privShow(){PRIV_OPEN=true;if(ADDR_AFTER){ADDR_AFTER=false;ADDR_EDIT=tru
 $('#privOpen').onclick=()=>{$('#privAuth').hidden=false;$('#privOpen').hidden=true;$('#privPw').focus()};
 $('#privCancel').onclick=privLock;$('#pvClose').onclick=privLock;
 $('#privPw').addEventListener('keydown',e=>{if(e.key==='Enter')$('#privGo').click()});
-$('#privGo').onclick=async()=>{const pw=$('#privPw').value;if(!pw){setErr('#ePriv','비밀번호를 입력해 주세요.');return}
- const B=$('#privGo');B.disabled=true;let ok=false;
- if(ON()){const {error}=await SB.auth.signInWithPassword({email:S.user.email,password:pw});ok=!error;if(error)setErr('#ePriv',/Invalid login/i.test(error.message)?'비밀번호가 맞지 않아요.':CL.msg(error))}
- else{const h=await pwHash(pw);if(!S.user.pwh){S.user.pwh=h;save();ok=true}else ok=h===S.user.pwh;if(!ok)setErr('#ePriv','비밀번호가 맞지 않아요.')}
- B.disabled=false;$('#privPw').value='';if(ok){setErr('#ePriv','');privShow()}};
+// 비밀번호 다시 확인 (개인정보, 배송지 수정에 같이 씀)
+async function verifyPw(pw){if(!pw)return {ok:false,msg:'비밀번호를 입력해 주세요.'};
+ if(ON()){const {error}=await SB.auth.signInWithPassword({email:S.user.email,password:pw});return error?{ok:false,msg:/Invalid login/i.test(error.message)?'비밀번호가 맞지 않아요.':CL.msg(error)}:{ok:true}}
+ const h=await pwHash(pw);if(!S.user.pwh){S.user.pwh=h;save();return {ok:true}}return h===S.user.pwh?{ok:true}:{ok:false,msg:'비밀번호가 맞지 않아요.'}}
+$('#privGo').onclick=async()=>{const B=$('#privGo');B.disabled=true;const r=await verifyPw($('#privPw').value);
+ B.disabled=false;$('#privPw').value='';if(r.ok){setErr('#ePriv','');privShow()}else setErr('#ePriv',r.msg)};
 $('#pvSave').onclick=async()=>{const mail=$('#pvMail').value.trim(),dong=$('#pvDong').value.trim().slice(0,20),loc=$('#pvLoc').checked,pw=$('#pvPw').value;
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){setErr('#ePv','이메일 형식을 확인해 주세요.');return}
  if(pw&&!/^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(pw)){setErr('#ePv','새 비밀번호는 영문과 숫자를 포함해 8자 이상이어야 해요.');return}
