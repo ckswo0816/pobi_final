@@ -28,7 +28,7 @@ const CL={
   const u=CL.uid;
   const [pr,po,lg,at,td,le,od,sb,ad,pl,pk,qq]=await Promise.all([
    SB.from('profiles').select('*').eq('id',u).maybeSingle(),
-   SB.from('pots').select('id,pid,last').eq('user_id',u).order('id'),
+   SB.from('pots').select('id,pid,last,name').eq('user_id',u).order('id'),
    SB.from('insect_logs').select('id,d,pn,ins,memo,img').eq('user_id',u).order('id'),
    SB.from('attendance').select('d').eq('user_id',u).order('d'),
    SB.from('todo_logs').select('kind').eq('user_id',u).eq('d',today()),
@@ -45,7 +45,7 @@ const CL={
   S.guest=false;
   S.env={space:p.space,floor:p.floor,sun:p.sun,lvl:p.lvl};S.skin=p.skin;
   S.pos=p.pos_la!=null?{la:p.pos_la,ln:p.pos_ln}:null;S.posPublic=p.pos_public;
-  S.pots=(po.data||[]).filter(o=>plant(o.pid)).map(o=>({id:o.id,pid:o.pid,last:o.last}));
+  S.pots=(po.data||[]).filter(o=>plant(o.pid)).map(o=>({id:o.id,pid:o.pid,last:o.last,name:o.name||null}));
   S.logs=(lg.data||[]).map(l=>({id:l.id,date:l.d,pn:l.pn,ins:l.ins,memo:l.memo||'',img:l.img||undefined}));
   S.plogs=(pl.data||[]).map(l=>({id:l.id,date:l.d,kind:l.kind||'free',pot:l.pot_id,pn:l.pn,memo:l.memo||'',img:l.img||undefined}));
   S.att=(at.data||[]).map(x=>x.d);

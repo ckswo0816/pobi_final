@@ -205,6 +205,8 @@ create table if not exists public.pots (
   last       date not null default public.kst_today(),  -- 마지막 물 준 날
   created_at timestamptz not null default now()
 );
+-- 화분 이름 (내가 붙이는 별명, 12자까지)
+alter table public.pots add column if not exists name text check (name is null or char_length(name) <= 12);
 
 create table if not exists public.insect_logs (
   id         bigint generated always as identity primary key,

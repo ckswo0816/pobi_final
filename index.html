@@ -71,6 +71,8 @@ details.fold>summary{cursor:pointer;font-size:15px;font-weight:700;color:var(--i
 .opt em small.mo{display:block;font-size:12px;font-style:normal;color:var(--sub);text-align:right;font-weight:400}
 .opt em{text-align:right}
 .perks .item{align-items:flex-start}
+.vishelp{margin-top:8px}.vishelp summary{cursor:pointer;color:var(--leaf);font-size:14px;font-weight:700}.vishelp p{margin:6px 0 0;font-size:15px;line-height:1.6;padding:10px 12px;border-radius:10px;background:var(--bg)}
+.rinfo{display:flex;flex-wrap:wrap;gap:4px}
 textarea.cbig,textarea.cin{width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.55;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card,#fff);color:var(--ink);resize:vertical}textarea.cbig{min-height:130px}textarea.cin{min-height:64px;flex:1}
 .pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}.pager button{min-width:40px}
 .aboutpill{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;margin:10px 0 0;padding:8px 22px 8px 16px;border-radius:999px;background:var(--bg);color:var(--ink);border:1.5px solid var(--leaf);font-family:"Mabinogi Classic","Gowun Dodum",sans-serif;font-size:16px;font-weight:700;min-height:48px}.aboutpill [data-ic]{width:28px;height:28px;display:inline-flex}.aboutpill .arr{color:var(--leaf);font-size:20px;line-height:1}
@@ -1010,8 +1012,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <p class="sub">지도를 눌러 내 화분 위치를 표시하면 400m 안의 화분, 녹지와 이어져요. 이웃 화분과 녹지는 예시예요.</p>
 <div class='row' style='align-items:flex-end'>
 <label style='flex:3;min-width:180px'><span>개화 달: <b id='monL' style='color:var(--ink)'></b></span><input type='range' id='mon' min='1' max='12' step='1' aria-label='개화 달 선택'></label>
-<button class='ghost' id='vis' aria-pressed='false' style='flex:1;min-width:140px'></button>
+<button class='ghost' id='vis' aria-pressed='false' style='flex:1;min-width:140px' aria-describedby='visHelp'></button>
 </div>
+<details class='vishelp'><summary>벌, 나비의 시야 기능이란?</summary><p id='visHelp'>인간의 관점이 아닌 수분 매개 곤충(벌, 나비)의 시점에서 생태계 연결성을 체험하고, 곤충의 시야 범위 내에 충분한 녹지가 형성되어야 생태적 연결 기능이 실현될 수 있음을 확인하는 기능입니다.</p></details>
 <div id="lmap"></div>
 <p class="leg" id="mapLeg"></p>
 <div class='row'><label style='flex-direction:row;align-items:center;gap:6px;min-width:0;flex:0 0 auto'><input type='checkbox' id='lyF' checked style='min-height:auto'>식물 조사 구역(초록 점선)</label><label style='flex-direction:row;align-items:center;gap:6px;min-width:0;flex:0 0 auto'><input type='checkbox' id='lyI' checked style='min-height:auto'>곤충 조사 구역(노랑 점선)</label></div><div id="mapNote" class="note"></div><p class='leg'>조사 구역과 종 목록은 예시예요. 지도 © OpenStreetMap 기여자</p>
@@ -1072,7 +1075,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <label id='floorL'>층수<input id='floor' type='number' min='1' max='99' inputmode='numeric' placeholder='예: 7'></label>
 <label>햇빛<select id="sun"><option>양지</option><option>반양지</option><option>음지</option></select></label>
 </div></details>
-<div class="row"><label>관리 난이도<select id="lvl"><option>쉬움</option><option>보통</option><option>어려움</option><option value="전체">상관없음</option></select></label></div>
+<div class="row"><label>계절<select id="rseason"><option value="전체">상관없음</option><option>봄</option><option>여름</option><option>가을</option><option value="겨울">겨울 (베란다)</option></select></label><label>관리 난이도<select id="lvl"><option>쉬움</option><option>보통</option><option>어려움</option><option value="전체">상관없음</option></select></label></div>
 <div id="rec"></div>
 <p class='leg'>식물 정보는 수업용 예시 데이터(가정)입니다.</p>
 </section>
@@ -1138,8 +1141,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <h2>사용설명서</h2>
 <p class='sub'>궁금한 기능을 눌러 보세요.</p>
 <div class='guide'>
-<details><summary>🌱 식물 찾기</summary><p>내 공간, 층수, 햇빛, 지역에 맞는 식물을 골라 줘요. 카드의 ‘백과사전에서 보기’로 자세한 정보를 볼 수 있어요.</p><button class='sm ghost' data-go='find'>바로 가기</button></details>
-<details><summary>🪴 내 화분과 물주기</summary><p>구독하면 받은 식물을 화분으로 등록할 수 있어요. 물을 주면 버튼을 눌러 기록하고, 다음 물 줄 날에 버튼이 다시 켜져요.</p><button class='sm ghost' data-go='pots'>바로 가기</button></details>
+<details><summary>🌱 식물 찾기</summary><p>내 공간, 층수, 햇빛, 지역, 계절에 맞는 식물을 골라 줘요. 카드에서 난이도와 다 자란 키도 볼 수 있어요. 카드의 ‘백과사전에서 보기’로 자세한 정보를 볼 수 있어요.</p><button class='sm ghost' data-go='find'>바로 가기</button></details>
+<details><summary>🪴 내 화분과 물주기</summary><p>구독하면 받은 식물을 화분으로 등록하고 이름도 붙일 수 있어요. 물을 주면 버튼을 눌러 기록하고, 다음 물 줄 날에 버튼이 다시 켜져요.</p><button class='sm ghost' data-go='pots'>바로 가기</button></details>
 <details><summary>🗺️ 징검다리 지도</summary><p>내 화분 위치를 지도에 표시하면 400m 안의 화분, 녹지와 선으로 이어져요. 꽃이 피어 있는 달에는 노란 선으로 연결돼요.</p><button class='sm ghost' data-go='pots'>바로 가기</button></details>
 <details><summary>📔 화분 일지</summary><p>찾아온 곤충, 물주기, 꽃, 새잎 같은 기록을 날짜별로 남겨요.</p><button class='sm ghost' data-go='diary'>바로 가기</button></details>
 <details><summary>✅ 오늘 할 일과 출석</summary><p>매일 할 일 5개가 나와요. 앱에서 그 활동을 하면 자동으로 체크되고 점수가 쌓여요. 출석도 매일 점수를 줘요.</p><button class='sm ghost' data-go='todo'>바로 가기</button></details>
@@ -1209,7 +1212,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 </div>
 <div class='stack'>
 <label class='opt'><input type='checkbox' id='oPot'>화분 포함 <em>추가 금액 없음</em></label>
-<label class='opt'><input type='checkbox' id='oNut'>식물 영양제 추가 <em>개당 +2,000원</em></label>
+<label class='opt'><input type='checkbox' id='oNut'>식물 영양제 추가 <em>4개 세트 +2,000원</em></label>
 <label class='opt'><input type='checkbox' id='oCan'>물뿌리개 추가 <em>개당 +1,500원</em></label>
 </div>
 <div class='total'><span class='sub'>결제 금액<span id='perYear'></span></span><span class='big' id='price'></span></div>
@@ -1398,7 +1401,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <div class='row' style='margin-top:12px'><button type='button' class='ghost' id='pkClr'>선택 안 함</button><button type='button' class='ghost' id='pkNo'>취소</button><button type='button' id='pkOk'>고르기</button></div>
 </div></div>
 <script src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'></script>
-<script src='supabase.js'></script><script src='pobi-cloud.js?v=dba83ea4'></script>
+<script src='supabase.js'></script><script src='pobi-cloud.js?v=6bf2bdb4'></script>
 <script src='pobi-data.js?v=b3547ed3'></script>
 <script src='pobi-encyclopedia.js?v=90a5b0c9'></script>
 <script src='pobi-photos.js?v=435900c0'></script>
@@ -1644,6 +1647,7 @@ function sidoOf(txt){const t=String(txt||'').trim().split(/\s+/).filter(Boolean)
 function regionInfo(){const a=S.sub&&S.sub.addr?sidoOf(S.sub.addr):null;if(a)return {r:a.s?'남부':'북부',by:'구독 주소'};
  const d=S.user&&S.user.dong?sidoOf(S.user.dong):null;return d?{r:d.s?'남부':'북부',by:'동네'}:null}
 // 추천 점수: 저층(7층 이하, 마당 포함)은 나비, 고층은 벌, 남부는 남방부전나비 식물을 앞으로. 고층의 키 큰 식물은 뒤로
+const HTXT={s:'키 작음 (40cm 미만)',m:'키 중간 (40~80cm)',l:'키 큼 (80cm 이상)'};
 const LOWMAX=7,winterNow=()=>[12,1,2].includes(new Date().getMonth()+1);
 const insKind=id=>(INS.find(i=>i.id===id)||{}).kind;
 const floorOf=e=>e.space==='마당'?1:hasFloor(e.space)&&e.floor?e.floor:null;
@@ -1666,11 +1670,11 @@ function renderRec(){
   +(cold.length?`<br><span class="sub">북부의 겨울이라 추위에 약한 식물(${cold.join(', ')})은 뺐어요.</span>`:'')
   +(RI&&RI.r==='남부'?'<br><span class="sub">남부는 남방부전나비가 많아요. 남방부전나비가 찾는 꽃을 앞에 보여줘요.</span>':'');
  $('#floorL').hidden=!hasFloor(e.space);$('#floor').value=e.floor||'';
- const L=recList(p=>e.lvl==="전체"||p.lvl===e.lvl);
+ const ss=e.season||"전체",L=recList(p=>(e.lvl==="전체"||p.lvl===e.lvl)&&(ss==="전체"||(GROW[p.n]&&GROW[p.n].has(ss))));
  $("#rec").innerHTML=L.length?`<div class='grid'>`+L.map(({p,why,fill})=>{
   const ins=p.ins.map(id=>INS.find(i=>i.id===id));
   const ph=POBI_ENC.photos[p.n];
-  return `<div class='card'>${ph?`<img class='cimg' loading='lazy' src='${phSrc(p.n,ph[0])}' alt='${p.n} 사진' onerror="this.remove()"><small class='cite'>📷 ${esc(ph[1]||'위키미디어 공용')}, ${ph[2]}</small>`:''}<b style='font-size:18px'>${p.n}</b>${why.length?`<span class='rtags'>${why.map(([k,t])=>`<span class='rtag ${k}'>${t}</span>`).join('')}</span>`:''}<span><span class='tag'>${p.lvl}</span> <span class='tag'>${p.sun.join(', ')}</span></span>${mbar(p.m)}<span class='sub'>${p.m[0]}~${p.m[p.m.length-1]}월 개화, 물주기 ${p.w}일마다</span>${own.has(p.id)?'':fill?`<span class='sub' style='color:var(--leaf)'>비어 있는 ${fill}개월을 채워요</span>`:''}<div class='chips'>${ins.map(x=>kindOf(x.n)?`<button class='chip go' data-wk='${kindOf(x.n)}' data-wn='${x.n}'>${x.n}</button>`:`<span class='tag'>${x.n}</span>`).join('')}</div>${kindOf(p.n)?`<button class='chip go' data-wk='p' data-wn='${p.n}' style='justify-self:start'>📖 백과사전에서 보기</button>`:''}<button class="sm${canAddPot()||own.has(p.id)?'':' ghost'}" data-add="${p.id}" ${own.has(p.id)?'disabled':''}>${own.has(p.id)?'이미 내 화분':canAddPot()?'내 화분에 추가':'구독하면 추가할 수 있어요'}</button></div>`}).join("")+`</div>`:
+  return `<div class='card'>${ph?`<img class='cimg' loading='lazy' src='${phSrc(p.n,ph[0])}' alt='${p.n} 사진' onerror="this.remove()"><small class='cite'>📷 ${esc(ph[1]||'위키미디어 공용')}, ${ph[2]}</small>`:''}<b style='font-size:18px'>${p.n}</b>${why.length?`<span class='rtags'>${why.map(([k,t])=>`<span class='rtag ${k}'>${t}</span>`).join('')}</span>`:''}<span class='rinfo'><span class='tag'>난이도 ${p.lvl}</span> <span class='tag'>${HTXT[p.h]||''}</span> <span class='tag'>${p.sun.join(', ')}</span>${GROW[p.n]?` <span class='tag'>${growTxt(p.n)}</span>`:''}</span>${mbar(p.m)}<span class='sub'>${p.m[0]}~${p.m[p.m.length-1]}월 개화, 물주기 ${p.w}일마다</span>${own.has(p.id)?'':fill?`<span class='sub' style='color:var(--leaf)'>비어 있는 ${fill}개월을 채워요</span>`:''}<div class='chips'>${ins.map(x=>kindOf(x.n)?`<button class='chip go' data-wk='${kindOf(x.n)}' data-wn='${x.n}'>${x.n}</button>`:`<span class='tag'>${x.n}</span>`).join('')}</div>${kindOf(p.n)?`<button class='chip go' data-wk='p' data-wn='${p.n}' style='justify-self:start'>📖 백과사전에서 보기</button>`:''}<button class="sm${canAddPot()||own.has(p.id)?'':' ghost'}" data-add="${p.id}" ${own.has(p.id)?'disabled':''}>${own.has(p.id)?'이미 내 화분':canAddPot()?'내 화분에 추가':'구독하면 추가할 수 있어요'}</button></div>`}).join("")+`</div>`:
   `<p class="empty">조건에 맞는 식물이 없습니다. 관리 난이도를 ‘상관없음’으로 바꾸거나 햇빛 조건을 바꿔보세요.</p>`;
 }
 // 화분 추가는 화분 키트 구독 회원만. 새 화분은 바로 첫 물을 줄 수 있게 '오늘 물 줄 날'로 시작
@@ -1680,14 +1684,16 @@ function addPot(pid){if(!canAddPot()){toast(S.user?'화분 키트를 구독하�
  S.pots.push({id:Date.now(),pid,last:firstLast(pid)});save();render();toast(`${plant(pid).n}을(를) 내 화분에 추가했어요`);
  sync(()=>SB.from('pots').insert({user_id:CL.uid,pid,last:firstLast(pid)}))}
 
+const potName=o=>{const p=plant(o.pid);return o.name?`${o.name} (${p.n})`:p.n};let PEDIT=null;
 function renderPots(){
  $("#pots").innerHTML=S.pots.length?S.pots.map(o=>{
   const p=plant(o.pid),d=dueOf(o);
   const t=d<0?`${-d}일 지남`:d===0?"오늘":`${d}일 후`;
-  return `<div class="item"><div><b>${p.n}</b><div class="sub">다음 물주기 <span class="due ${d<=0?"late":""}">${t}</span></div></div><div>${d>0?`<button class="sm wdone" disabled title="${t} 다시 누를 수 있어요">물 줬어요</button>`:`<button class="sm" data-water="${o.id}">물 줬어요</button>`} <button class="sm ghost" data-del="${o.id}" aria-label="${p.n} 삭제">삭제</button></div></div>`}).join(""):
+  if(PEDIT===o.id)return `<div class="item"><div style="flex:1"><label>화분 이름 <span class="sub">(${esc(p.n)})</span><input data-pnin="${o.id}" maxlength="12" value="${esc(o.name||'')}" placeholder="예: 꿀벌 정거장"></label><div class="row" style="margin-top:6px"><button class="sm" data-pnsave="${o.id}">저장</button><button class="sm ghost" data-pnno="1">취소</button></div></div></div>`;
+  return `<div class="item"><div><b>${o.name?esc(o.name):p.n}</b>${o.name?` <span class="sub">${p.n}</span>`:''} <button class="chip" data-pname="${o.id}" aria-label="${p.n} 화분 이름 바꾸기">✏️ 이름</button><div class="sub">다음 물주기 <span class="due ${d<=0?"late":""}">${t}</span></div></div><div>${d>0?`<button class="sm wdone" disabled title="${t} 다시 누를 수 있어요">물 줬어요</button>`:`<button class="sm" data-water="${o.id}">물 줬어요</button>`} <button class="sm ghost" data-del="${o.id}" aria-label="${p.n} 삭제">삭제</button></div></div>`}).join(""):
   (canAddPot()?`<div class="empty"><p style="margin:0 0 10px">아직 추가한 화분이 없어요.<br>화분을 추가해야 물 주기 알림과 '물 줬어요' 버튼이 생겨요.</p><button data-go="find">🌱 화분 추가하러 가기</button></div>`
   :`<div class="empty"><p style="margin:0 0 10px">내 화분은 화분 키트 구독 회원이 쓸 수 있어요.<br>구독하면 받은 식물을 내 화분에 추가하고 물 주기 알림을 받아요.</p><button data-go="sub">🪴 화분 키트 구독하러 가기</button></div>`);
- $("#lp").innerHTML=S.pots.map(o=>`<option value="${o.id}">${plant(o.pid).n}</option>`).join("")||`<option value="">화분을 먼저 추가하세요</option>`;
+ $("#lp").innerHTML=S.pots.map(o=>`<option value="${o.id}">${esc(potName(o))}</option>`).join("")||`<option value="">화분을 먼저 추가하세요</option>`;
 }
 
 function renderBloom(){
@@ -1786,7 +1792,7 @@ let DK='i';
 function renderDiary(){
  document.querySelectorAll('[data-dk]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dk===DK));
  $('#dI').hidden=DK!=='i';$('#dP').hidden=DK!=='p';
- $('#pp').innerHTML=S.pots.map(o=>`<option value="${o.id}">${plant(o.pid).n}</option>`).join('')||`<option value="">화분을 먼저 추가하세요</option>`;
+ $('#pp').innerHTML=S.pots.map(o=>`<option value="${o.id}">${esc(potName(o))}</option>`).join('')||`<option value="">화분을 먼저 추가하세요</option>`;
  const noPot=!S.pots.length,fl=$('#pk').value==='flower';
  ['#dNoPot1','#dNoPot2'].forEach(i=>{$(i+' span').textContent=canAddPot()?'화분을 먼저 추가해 주세요.':'화분 키트를 구독하면 화분을 추가하고 기록할 수 있어요.';const bt=$(i+' button');bt.dataset.go=canAddPot()?'find':'sub';bt.textContent=canAddPot()?'화분 추가하러 가기':'구독하러 가기'});$('#dNoPot1').hidden=!noPot;$('#lb').disabled=noPot;$('#dNoPot2').hidden=!noPot||fl;$('#pb').disabled=noPot&&!fl;$('#ppL').hidden=fl;$('#pflL').hidden=!fl;
  // 오늘의 퀘스트 기록 종류 표시
@@ -1804,7 +1810,7 @@ function renderLogs(){
 }
 
 function renderToday(){
- const late=S.pots.filter(o=>dueOf(o)<=0).map(o=>plant(o.pid).n),n=todoLeft();
+ const late=S.pots.filter(o=>dueOf(o)<=0).map(o=>potName(o)),n=todoLeft();
  $("#today").textContent=(n?`${n}개 남음`:'모두 완료')+', '+(!S.pots.length?"화분을 추가하면 물 줄 식물을 알려드려요.":late.length?`물 줄 화분: ${late.join(", ")}`:"오늘 물 줄 화분은 없어요.");
 }
 
@@ -1964,11 +1970,12 @@ function renderMy(){
 }
 function render(){
  if(!["베란다","옥상","창가","마당"].includes(S.env.space))S.env.space="베란다";if(!["쉬움","보통","어려움","전체"].includes(S.env.lvl))S.env.lvl="쉬움";
- $("#space").value=S.env.space;$("#sun").value=S.env.sun;$("#lvl").value=S.env.lvl;
+ $("#space").value=S.env.space;$("#sun").value=S.env.sun;$("#lvl").value=S.env.lvl;$("#rseason").value=S.env.season||"전체";
  renderRec();renderPots();renderBloom();renderMap();renderLogs();renderToday();renderPts();renderFeed();renderWiki();renderMy();renderTodo();renderAtt();renderShop();renderSub();renderDiary();
 }
 
 const envSync=()=>sync(()=>SB.from('profiles').update({space:S.env.space,floor:S.env.floor||null,sun:S.env.sun,lvl:S.env.lvl}).eq('id',CL.uid));
+$("#rseason").addEventListener("change",e=>{S.env.season=e.target.value;save();renderRec()});
 ["space","sun","lvl"].forEach(k=>$("#"+k).addEventListener("change",e=>{S.env[k]=e.target.value;if(!hasFloor(S.env.space))S.env.floor=null;save();renderRec();renderBloom();renderMy();envSync()}));
 $('#floor').addEventListener('change',e=>{const v=+e.target.value;S.env.floor=v>=1&&v<=99?Math.round(v):null;save();renderRec();renderMy();envSync()});
 document.addEventListener("click",e=>{
@@ -1977,6 +1984,9 @@ document.addEventListener("click",e=>{
  if(t.dataset.setSkin){S.skin=t.dataset.setSkin;save();skin();if(ON()&&S.user)SB.from('profiles').update({skin:S.skin}).eq('id',CL.uid).then(()=>{})}
  if(t.dataset.add)addPot(+t.dataset.add);
  if(t.dataset.water){const o=S.pots.find(x=>x.id==t.dataset.water);if(o&&dueOf(o)<=0){o.last=today();save();render();sync(()=>SB.from('pots').update({last:today()}).eq('id',o.id));questDone('water')}}
+ if(t.dataset.pname){PEDIT=+t.dataset.pname;renderPots();const i=document.querySelector(`[data-pnin='${PEDIT}']`);if(i)i.focus();return}
+ if(t.dataset.pnno){PEDIT=null;renderPots();return}
+ if(t.dataset.pnsave){const o=S.pots.find(x=>x.id==t.dataset.pnsave),v=document.querySelector(`[data-pnin='${t.dataset.pnsave}']`).value.trim().slice(0,12);if(o){o.name=v||null;PEDIT=null;save();render();toast(v?`화분 이름을 ‘${v}’(으)로 바꿨어요`:'화분 이름을 지웠어요');sync(()=>SB.from('pots').update({name:v||null}).eq('id',o.id))}return}
  if(t.dataset.del){const id=+t.dataset.del;S.pots=S.pots.filter(x=>x.id!=id);save();render();sync(()=>SB.from('pots').delete().eq('id',id))}
  if(t.dataset.buy){const x=POBI_SHOP.find(s=>s.id===t.dataset.buy);if(x&&S.user)ask(`${x.n} 교환`,`${x.cost.toLocaleString()}점을 써서 교환할까요? 교환하면 ${Math.max(0,balance()-x.cost).toLocaleString()}점이 남아요. 교환한 뒤에는 취소할 수 없어요.`,'교환하기').then(ok=>{if(ok)buyItem(t,x)})}
  const C=a=>t.closest(a);let b;
