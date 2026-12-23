@@ -71,6 +71,7 @@ details.fold>summary{cursor:pointer;font-size:15px;font-weight:700;color:var(--i
 .opt em small.mo{display:block;font-size:12px;font-style:normal;color:var(--sub);text-align:right;font-weight:400}
 .opt em{text-align:right}
 .perks .item{align-items:flex-start}
+.mlegd{margin-top:8px}.mlegd summary{cursor:pointer;color:var(--leaf);font-size:14px;font-weight:700}.mlegd .leg{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-top:6px}.mlegd .leg>span{white-space:nowrap}
 .ctools{display:flex;gap:8px;flex-wrap:wrap}.ctools label{flex:1;min-width:140px}
 .kitlist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}.kitlist li{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}.kitlist .ic{flex:none;width:28px;height:28px;display:inline-flex}.kitlist .ic svg,.kitlist .ic img{width:28px;height:28px}.kitlist div{display:flex;flex-direction:column;gap:1px}.kitlist b{font-size:15px}.kitlist span:not(.ic){font-size:13px;color:var(--sub);line-height:1.45}
 @media(min-width:640px){.kitlist{grid-template-columns:1fr 1fr}}
@@ -1022,7 +1023,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 </div>
 <details class='vishelp'><summary>벌, 나비의 시야 기능이란?</summary><p id='visHelp'>인간의 관점이 아닌 수분 매개 곤충(벌, 나비)의 시점에서 생태계 연결성을 체험하고, 곤충의 시야 범위 내에 충분한 녹지가 형성되어야 생태적 연결 기능이 실현될 수 있음을 확인하는 기능입니다.</p></details>
 <div id="lmap"></div>
-<p class="leg" id="mapLeg"></p>
+<details class="mlegd"><summary>지도 기호 더보기</summary><p class="leg" id="mapLeg"></p></details>
 <div class='row'><label style='flex-direction:row;align-items:center;gap:6px;min-width:0;flex:0 0 auto'><input type='checkbox' id='lyF' checked style='min-height:auto'>식물 조사 구역(초록 점선)</label><label style='flex-direction:row;align-items:center;gap:6px;min-width:0;flex:0 0 auto'><input type='checkbox' id='lyI' checked style='min-height:auto'>곤충 조사 구역(노랑 점선)</label></div><div id="mapNote" class="note"></div><p class='leg'>조사 구역과 종 목록은 예시예요. 지도 © OpenStreetMap 기여자</p>
 </section>
 
@@ -1783,7 +1784,7 @@ function nodes(){
 function renderMap(){
  $('#monL').textContent=`${MON}월`;$('#mon').value=MON;
  const bee=skinK()==='bee';$('#vis').innerHTML=`<span class='si'>${img(bee?'ic_beetab':'ic_bftab')}</span>${bee?'벌':'나비'}의 시야 ${VIS?'끄기':'켜기'}`;$('#vis').setAttribute('aria-pressed',VIS);
- $('#mapLeg').innerHTML=`<span style='color:#2E8B67'>●</span> ${MON}월에 꽃 핀 화분, <span style='opacity:.5'>●</span> 꽃 없는 화분, ${ico('bee')} 내 화분, ${ico('park')} 공원, ${ico('river')} 하천 녹지, ${ico('school')} 학교 화단, <b style='color:#F2B705'>━</b> 400m 안 연결(양쪽 다 꽃), <span style='opacity:.6'>┅</span> 끊긴 연결, <b style='color:#E07B00'>▬</b> 내 화분과 이어진 연결, <b style='color:#4B5A54'>╍</b> 내 화분과 끊긴 연결`;
+ $('#mapLeg').innerHTML=`<span><span style='color:#2E8B67'>●</span> ${MON}월에 꽃 핀 화분</span><span><span style='opacity:.5'>●</span> 꽃 없는 화분</span><span>${ico('bee')} 내 화분</span><span>${ico('park')} 공원</span><span>${ico('river')} 하천 녹지</span><span>${ico('school')} 학교 화단</span><span><b style='color:#F2B705'>━</b> 400m 안 연결(양쪽 다 꽃)</span><span><span style='opacity:.6'>┅</span> 끊긴 연결</span><span><b style='color:#E07B00'>▬</b> 내 화분과 이어진 연결</span><span><b style='color:#4B5A54'>╍</b> 내 화분과 끊긴 연결</span>`;
  if(!hasL()){$('#lmap').innerHTML='<p class="empty" style="padding:16px">지도 라이브러리를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>';return}
  if(!MAP)return;
  LY.clearLayers();
