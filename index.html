@@ -71,6 +71,8 @@ details.fold>summary{cursor:pointer;font-size:15px;font-weight:700;color:var(--i
 .opt em small.mo{display:block;font-size:12px;font-style:normal;color:var(--sub);text-align:right;font-weight:400}
 .opt em{text-align:right}
 .perks .item{align-items:flex-start}
+.terms2{border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:grid;gap:2px}.terms2 .all{font-weight:700;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:4px}.tline{display:flex;align-items:center;gap:8px;justify-content:space-between}.tline .chk{flex:1;min-width:0}.tview{flex:none;min-height:30px;padding:2px 10px;font-size:13px;background:none;color:var(--sub);border:1px solid var(--line);text-decoration:none}
+#termsBox .sheetbox{max-width:440px}#termsBox .tbody{max-height:58vh;overflow:auto;font-size:14px;line-height:1.6;margin:8px 0 12px;padding-right:4px}#termsBox h4{font-size:14px;margin:12px 0 4px}#termsBox p,#termsBox ul{margin:0}#termsBox ul{padding-left:18px}
 [data-tab=wiki] .seg button{min-height:40px;padding:6px 8px;font-size:15px}
 .wbar{display:flex;gap:6px;align-items:center;margin:4px 0 6px}.wsrch{position:relative;flex:1;min-width:0}.wsrch input::placeholder{font-size:14px}.wsrch input:placeholder-shown{padding-right:8px}.wsrch input{width:100%;padding-left:10px;box-sizing:border-box;padding-right:34px;min-height:42px}.xbtn{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:30px;height:30px;min-height:0;padding:0;border:0;background:none;color:var(--sub);font-size:15px}
 .wbar select{flex:none;width:84px;min-height:42px;padding:4px 6px;font-size:14px;margin:0}
@@ -979,8 +981,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <label id='sFloorL'>층수<input id='sFloor' type='number' min='1' max='99' inputmode='numeric' placeholder='예: 7'><span class='err' id='eFloor'></span></label>
 <label>햇빛<select id='sSun'><option>양지</option><option>반양지</option><option>음지</option></select></label>
 <div class='pickf'><span class='plab'>동네</span><input id='sDong' type='hidden'><button type='button' class='pickbtn' data-pick='sDong'>시/도, 시/군/구 고르기</button><span class='err' id='eDong'></span></div>
-<label class='chk'><input type='checkbox' id='sTerms'><span>(필수) 서비스 이용약관과 개인정보 수집 및 이용에 동의합니다. (약관 내용은 가정)</span></label><span class='err' id='eTerms'></span>
-<label class='chk'><input type='checkbox' id='sLoc'><span>(선택) 대략적인 위치를 지도에 표시하는 데 동의합니다.</span></label>
+<div class='terms2'>
+<label class='chk all'><input type='checkbox' id='sAll'><span>위 내용에 모두 동의합니다.</span></label>
+<div class='tline'><label class='chk'><input type='checkbox' id='sTerms' class='tck'><span>(필수) 서비스 이용약관에 동의합니다.</span></label><button type='button' class='tview' data-terms='tos'>보기</button></div>
+<div class='tline'><label class='chk'><input type='checkbox' id='sPriv' class='tck'><span>(필수) 개인정보 수집 및 이용에 동의합니다.</span></label><button type='button' class='tview' data-terms='priv'>보기</button></div>
+<div class='tline'><label class='chk'><input type='checkbox' id='sLoc' class='tck'><span>(선택) 내 화분 위치를 이웃 지도에 공개하는 데 동의합니다.</span></label></div>
+<span class='err' id='eTerms'></span></div>
 <button id='sGo'>가입 완료</button>
 <p class='sub' id='sNote'>데모라 비밀번호는 어디에도 저장하지 않아요. 실제 서비스에서는 서버 인증이 필요합니다.</p>
 </div></section>
@@ -1397,6 +1403,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <div id='tutBox' class='mid'><span class='sub' id='tutN'></span><b id='tutT'></b><p id='tutB'></p>
 <div class='row'><button type='button' class='ghost sm' id='tutSkip'>건너뛰기</button><span style='flex:1'></span><button type='button' class='ghost sm' id='tutPrev'>이전</button><button type='button' class='sm' id='tutNext'>다음</button></div></div>
 </div>
+<div id='termsBox' class='sheet pop' hidden role='dialog' aria-modal='true' aria-labelledby='termsT'><div class='sheetbox'><h3 id='termsT'></h3><div class='tbody' id='termsTos' hidden><h4>제1조 (목적)</h4><p>이 약관은 POBI 징검다리 노트(이하 "서비스")의 이용 조건과 절차, 회원과 운영자의 권리·의무를 정하는 것을 목적으로 합니다.</p>
+<h4>제2조 (회원가입)</h4><p>이용자는 이 약관과 개인정보 수집·이용에 동의하고 가입 양식을 작성하여 회원가입을 신청합니다. 타인의 정보를 도용하거나 허위 정보를 입력한 경우 가입을 거절하거나 이용을 제한할 수 있습니다.</p>
+<h4>제3조 (회원의 의무)</h4><p>회원은 계정과 비밀번호를 스스로 관리하며, 다른 회원의 권리를 침해하거나 서비스 운영을 방해하는 행위를 하여서는 안 됩니다.</p>
+<h4>제4조 (게시물)</h4><p>회원이 작성한 게시물과 사진의 권리는 회원에게 있습니다. 운영자는 욕설, 광고, 개인정보 노출 등 운영 정책에 어긋나는 게시물을 사전 통지 없이 숨기거나 삭제할 수 있습니다.</p>
+<h4>제5조 (리워드 점수)</h4><p>리워드 점수는 서비스 활동에 따라 지급되며 리워드샵 상품 교환에만 사용할 수 있습니다. 점수는 현금으로 바꾸거나 다른 회원에게 양도할 수 없으며, 부정한 방법으로 얻은 점수는 회수할 수 있습니다.</p>
+<h4>제6조 (식물 구독)</h4><p>구독 상품의 구성, 가격, 배송 주기는 구독 신청 화면에 표시된 내용에 따릅니다. 배송지는 다음 배송 2일 전까지 변경할 수 있으며, 구독은 언제든 해지할 수 있습니다.</p>
+<h4>제7조 (회원 탈퇴)</h4><p>회원은 언제든 마이페이지에서 탈퇴할 수 있습니다. 탈퇴 시 남은 리워드 점수는 소멸합니다.</p></div><div class='tbody' id='termsPriv' hidden><h4>1. 수집 항목</h4><ul><li>회원가입: 이메일, 비밀번호(암호화하여 저장), 닉네임, 동네(시/군/구)</li><li>서비스 이용: 화분 위치, 식물·곤충 관찰 기록, 사진, 커뮤니티 게시글 및 댓글</li><li>식물 구독 신청 시: 이름, 휴대폰 번호, 배송지 주소</li></ul>
+<h4>2. 수집·이용 목적</h4><p>회원 식별 및 로그인, 징검다리 지도 표시 및 식물 추천, 리워드 점수 관리, 구독 상품 배송, 문의 응대에 이용합니다.</p>
+<h4>3. 보유 및 이용 기간</h4><p>회원 탈퇴 시 지체 없이 파기합니다. 단, 커뮤니티 게시글은 '탈퇴한 회원'으로 표시되어 남을 수 있습니다. 구독 결제 및 배송 기록은 「전자상거래 등에서의 소비자보호에 관한 법률」에 따라 5년간 보관합니다.</p>
+<h4>4. 동의를 거부할 권리 및 불이익</h4><p>이용자는 개인정보 수집 및 이용에 대한 동의를 거부할 권리가 있습니다. 다만 필수 항목에 동의하지 않으면 회원가입이 제한됩니다. 가입하지 않아도 둘러보기 기능은 이용할 수 있습니다.</p></div><div class='row'><button class='sm' id='termsOk'>확인</button></div></div></div>
 <div id='ask' class='sheet pop' hidden role='dialog' aria-modal='true' aria-labelledby='askT'><div class='sheetbox'>
 <b id='askT' style='font-size:17px'></b><p id='askB' style='margin:8px 0 14px;line-height:1.5'></p>
 <div class='row'><button type='button' class='ghost' id='askNo'>취소</button><button type='button' id='askOk'>확인</button></div>
@@ -1407,7 +1423,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <div class='row' style='margin-top:12px'><button type='button' class='ghost' id='pkClr'>선택 안 함</button><button type='button' class='ghost' id='pkNo'>취소</button><button type='button' id='pkOk'>고르기</button></div>
 </div></div>
 <script src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'></script>
-<script src='supabase.js'></script><script src='pobi-cloud.js?v=035b2221'></script>
+<script src='supabase.js'></script><script src='pobi-cloud.js?v=bec8ae7b'></script>
 <script src='pobi-data.js?v=a139ee30'></script>
 <script src='pobi-encyclopedia.js?v=90a5b0c9'></script>
 <script src='pobi-photos.js?v=435900c0'></script>
@@ -1607,16 +1623,20 @@ function renderMySub(){const B=$('#mySub');if(!B)return;B.hidden=!S.user;$('#myS
 const PREP=2;let ADDR_EDIT=false,ADDR_AUTH=false,ADDR_OK=false,ADDR_T=null;
 const prepOn=()=>!!S.sub&&today()>=addDay(nextDel(),-PREP);
 const maskAddr=a=>{const t=String(a||'').split(/\s+/);return t.slice(0,2).join(' ')+(t.length>2?' ···':'')};
+// 상세 주소 칸(addr2)이 아직 DB에 없으면 주소 한 칸으로 합쳐서 저장
+async function subWrite(kind,o){const q=x=>kind==='update'?SB.from('subscriptions').update(x).eq('user_id',CL.uid):SB.from('subscriptions').upsert(x);
+ let r=await q(o);if(r.error&&/addr2/.test(r.error.message||'')){const {addr2,...x}=o;x.addr=[o.addr,addr2].filter(Boolean).join(' ').slice(0,200);r=await q(x)}return r}
 function addrBlock(){const s=S.sub,lock=prepOn(),nd=nextDel(),open=ADDR_OK||PRIV_OPEN;
  if(ADDR_AUTH&&!open)return `<div class='subaddr'><h3>배송지 수정</h3><div class='stack'><p class='sub'>배송지는 개인정보라 비밀번호를 한 번 더 입력해야 바꿀 수 있어요.</p><label>비밀번호<input id='maPw' type='password' autocomplete='current-password'></label><span class='err' id='eMaPw'></span><div class='row'><button class='sm' id='maPwGo'>확인</button><button class='ghost sm' id='maNo'>취소</button></div></div></div>`;
  if(ADDR_EDIT&&open&&!lock)return `<div class='subaddr'><h3>배송지 수정</h3><div class='stack'>
   <label>받는 분<input id='maName' maxlength='30' value='${esc(s.name||'')}' autocomplete='name'></label><span class='err' id='eMaName'></span>
   <label>연락처<input id='maPhone' inputmode='numeric' maxlength='13' placeholder='010-0000-0000' autocomplete='tel'></label><span class='err' id='eMaPhone'></span>
-  <label>주소<input id='maAddr' maxlength='200' value='${esc(s.addr||'')}' autocomplete='street-address'></label><span class='err' id='eMaAddr'></span>
+  <label>주소<input id='maAddr' maxlength='200' value='${esc(s.addr||'')}' autocomplete='address-line1' placeholder='예: 서울 노원구 공릉로 000'></label><span class='err' id='eMaAddr'></span>
+  <label>상세 주소<input id='maAddr2' maxlength='100' value='${esc(s.addr2||'')}' autocomplete='address-line2' placeholder='예: 101동 701호'></label>
   <label>배송 메모 (선택)<input id='maMemo' maxlength='100' value='${esc(s.memo||'')}'></label>
   <p class='sub'>연락처는 보안을 위해 가운데를 가려서 저장돼요. 바꿀 때마다 다시 입력해 주세요.</p>
   <div class='row'><button class='sm' id='maSave'>저장</button><button class='ghost sm' id='maNo'>취소</button></div></div></div>`;
- return `<div class='subaddr'><h3>배송지</h3><div class='perks'><div class='item'><span>받는 분</span><b>${open?esc(s.name):esc(String(s.name||'').slice(0,1))+'○○'}</b></div><div class='item'><span>연락처</span><b>${esc(s.phone||'')}</b></div><div class='item'><span>주소</span><b style='white-space:normal;text-align:right'>${esc(open?s.addr:maskAddr(s.addr))}</b></div>${s.memo?`<div class='item'><span>배송 메모</span><b style='white-space:normal;text-align:right'>${esc(s.memo)}</b></div>`:''}</div>
+ return `<div class='subaddr'><h3>배송지</h3><div class='perks'><div class='item'><span>받는 분</span><b>${open?esc(s.name):esc(String(s.name||'').slice(0,1))+'○○'}</b></div><div class='item'><span>연락처</span><b>${esc(s.phone||'')}</b></div><div class='item'><span>주소</span><b style='white-space:normal;text-align:right'>${esc(open?s.addr:maskAddr(s.addr))}</b></div>${s.addr2?`<div class='item'><span>상세 주소</span><b style='white-space:normal;text-align:right'>${open?esc(s.addr2):'···'}</b></div>`:''}${s.memo?`<div class='item'><span>배송 메모</span><b style='white-space:normal;text-align:right'>${esc(s.memo)}</b></div>`:''}</div>
   <p class='sub note'>${lock?`📦 다음 배송(${nd}) 준비 중이에요. 이번 배송은 지금 주소로 가고, 배송이 끝나면 다시 바꿀 수 있어요.`:`다음 배송(${nd}) 2일 전부터 배송 준비가 시작돼요. 그 전까지 배송지를 바꿀 수 있어요.`}</p>
   <button class='ghost sm' id='maEdit' ${lock?'disabled':''}>배송지 수정</button></div>`}
 document.addEventListener('click',async e=>{const t=e.target;if(!(t instanceof Element))return;
@@ -1624,14 +1644,23 @@ document.addEventListener('click',async e=>{const t=e.target;if(!(t instanceof E
  if(t.id==='maNo'){ADDR_EDIT=false;ADDR_AUTH=false;renderMySub()}
  if(t.id==='maPwGo'){const r=await verifyPw($('#maPw').value);if(!r.ok){setErr('#eMaPw',r.msg);return}
   ADDR_AUTH=false;ADDR_OK=true;ADDR_EDIT=true;clearTimeout(ADDR_T);ADDR_T=setTimeout(()=>{ADDR_OK=false;ADDR_EDIT=false;renderMySub()},5*60*1000);renderMySub();$('#maName').focus()}
- if(t.id==='maSave'){const nm=$('#maName').value.trim(),ph=$('#maPhone').value.trim(),ad=$('#maAddr').value.trim(),mm=$('#maMemo').value.trim();
+ if(t.id==='maSave'){const nm=$('#maName').value.trim(),ph=$('#maPhone').value.trim(),ad=$('#maAddr').value.trim(),ad2=$('#maAddr2').value.trim(),mm=$('#maMemo').value.trim();
   let ok=setErr('#eMaName',nm?'':'받는 분 이름을 입력해 주세요.');ok=setErr('#eMaPhone',/^01[016789]-\d{3,4}-\d{4}$/.test(ph)?'':'휴대폰 번호를 010-0000-0000 형식으로 입력해 주세요.')&&ok;ok=setErr('#eMaAddr',ad.length<5?'주소를 입력해 주세요.':'')&&ok;if(!ok)return;
   if(prepOn()){toast('배송 준비가 시작돼서 지금은 바꿀 수 없어요');ADDR_EDIT=false;renderMySub();return}
-  const up={name:nm.slice(0,30),phone:ph.slice(0,4)+'****'+ph.slice(-5),addr:ad.slice(0,200),memo:mm.slice(0,100)};
-  if(ON()){t.disabled=true;const {error}=await SB.from('subscriptions').update(up).eq('user_id',CL.uid);t.disabled=false;if(error){toast(CL.msg(error));return}await CL.pullMine()}
+  const up={name:nm.slice(0,30),phone:ph.slice(0,4)+'****'+ph.slice(-5),addr:ad.slice(0,200),addr2:ad2.slice(0,100),memo:mm.slice(0,100)};
+  if(ON()){t.disabled=true;const {error}=await subWrite('update',up);t.disabled=false;if(error){toast(CL.msg(error));return}await CL.pullMine()}
   else Object.assign(S.sub,up);
   ADDR_EDIT=false;save();render();toast('배송지를 바꿨어요. 다음 배송부터 새 주소로 보내 드려요.')}});
 document.addEventListener('keydown',e=>{if(e.target.id==='maPw'&&e.key==='Enter')$('#maPwGo').click()});
+// 약관 동의: 모두 동의, 보기 팝업
+const TCK=['#sTerms','#sPriv','#sLoc'];
+$('#sAll').addEventListener('change',e=>{TCK.forEach(i=>$(i).checked=e.target.checked);if(e.target.checked)setErr('#eTerms','')});
+TCK.forEach(i=>$(i).addEventListener('change',()=>{$('#sAll').checked=TCK.every(j=>$(j).checked);if($('#sTerms').checked&&$('#sPriv').checked)setErr('#eTerms','')}));
+document.addEventListener('click',e=>{const b=e.target instanceof Element&&e.target.closest('[data-terms]');if(!b)return;const k=b.dataset.terms;
+ $('#termsT').textContent=k==='tos'?'서비스 이용약관':'개인정보 수집 및 이용 동의';$('#termsTos').hidden=k!=='tos';$('#termsPriv').hidden=k!=='priv';$('#termsBox').hidden=false;$('#termsBox .tbody:not([hidden])').scrollTop=0;$('#termsOk').focus()});
+$('#termsOk').addEventListener('click',()=>{$('#termsBox').hidden=true});
+$('#termsBox').addEventListener('click',e=>{if(e.target.id==='termsBox')$('#termsBox').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#termsBox').hidden)$('#termsBox').hidden=true});
 window.addEventListener('hashchange',()=>{if(location.hash!=='#mysub'&&(ADDR_OK||ADDR_EDIT||ADDR_AUTH)){ADDR_OK=false;ADDR_EDIT=false;ADDR_AUTH=false;renderMySub()}});
 document.addEventListener('input',e=>{if(e.target.id==='maPhone'){const d=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=d.length<4?d:d.length<8?`${d.slice(0,3)}-${d.slice(3)}`:`${d.slice(0,3)}-${d.slice(3,7)}-${d.slice(7)}`}});
 function renderSub(){
@@ -2176,9 +2205,9 @@ $('#fNext2').addEventListener('click',()=>{
  ok=setErr('#ePhone',/^01[016789]-\d{3,4}-\d{4}$/.test($('#fPhone').value)?'':'휴대폰 번호를 010-0000-0000 형식으로 입력해 주세요.')&&ok;
  if(!ok)return;
  const ph=$('#fPhone').value,first=addDay(today(),3);
- S.sub={start:today(),first,cyc:3,term:SF.term,pot:SF.pot,nut:SF.nut,can:SF.can,price:planTotal(),addr:[$('#fAddr').value.trim(),$('#fAddr2').value.trim()].filter(Boolean).join(' '),memo:$('#fMemo').value.trim(),name:$('#fName').value.trim(),phone:ph.slice(0,4)+'****'+ph.slice(-5),paidM:0};
+ S.sub={start:today(),first,cyc:3,term:SF.term,pot:SF.pot,nut:SF.nut,can:SF.can,price:planTotal(),addr:$('#fAddr').value.trim(),addr2:$('#fAddr2').value.trim(),memo:$('#fMemo').value.trim(),name:$('#fName').value.trim(),phone:ph.slice(0,4)+'****'+ph.slice(-5),paidM:0};
  ptsOnce('kit','화분 키트 첫 구독',1000);save();
- sync(()=>SB.from('subscriptions').upsert({user_id:CL.uid,active:true,first:S.sub.first,cyc:3,term:S.sub.term,pot:S.sub.pot,nut:S.sub.nut,can:S.sub.can,price:S.sub.price,addr:S.sub.addr.slice(0,200),memo:S.sub.memo.slice(0,100),name:S.sub.name.slice(0,30),phone:S.sub.phone}));
+ sync(()=>subWrite('upsert',{user_id:CL.uid,active:true,first:S.sub.first,cyc:3,term:S.sub.term,pot:S.sub.pot,nut:S.sub.nut,can:S.sub.can,price:S.sub.price,addr:S.sub.addr.slice(0,200),addr2:S.sub.addr2.slice(0,100),memo:S.sub.memo.slice(0,100),name:S.sub.name.slice(0,30),phone:S.sub.phone}));
  $('#doneMsg').textContent=`첫 배송 예정일은 ${first}(가정)이에요. 결제는 데모라 진행하지 않았어요.`;
  ['#fAddr','#fAddr2','#fMemo','#fName','#fPhone'].forEach(i=>$(i).value='');
  stepTo(3);render();$('#subFlow').hidden=false;
@@ -2268,7 +2297,7 @@ $('#sGo').onclick=()=>{
  ok=setErr('#eMail',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)?'':'이메일 형식을 확인해 주세요.')&&ok;
  ok=setErr('#ePw',/^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(pw)?'':'영문과 숫자를 포함해 8자 이상 입력해 주세요.')&&ok;
  ok=setErr('#ePw2',pw===$('#sPw2').value?'':'비밀번호가 서로 달라요.')&&ok;
- ok=setErr('#eTerms',$('#sTerms').checked?'':'필수 동의가 필요해요.')&&ok;
+ ok=setErr('#eTerms',$('#sTerms').checked&&$('#sPriv').checked?'':'필수 항목에 모두 동의해 주세요.')&&ok;
  if(!ok)return;
  if(ON()){const B=$('#sGo');B.disabled=true;B.textContent='가입하는 중...';
   SB.auth.signUp({email:mail,password:pw,options:{emailRedirectTo:location.origin+location.pathname,data:{nick,dong:$('#sDong').value.trim(),loc_ok:$('#sLoc').checked,space,floor:hasFloor(space)?fv:'',sun:$('#sSun').value,skin:pobiNickKind(nick)}}}).then(({data,error})=>{

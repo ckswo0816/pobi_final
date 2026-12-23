@@ -57,7 +57,7 @@ const CL={
   S.todo={date:today(),done,paid};
   S.pts=(le.data||[]).map(x=>({date:x.d,why:x.why,p:x.p}));
   S.spent=(od.data||[]).filter(o=>o.status!=='취소').map(o=>({date:o.d,item:o.item_name,cost:o.cost,status:o.status}));
-  const s=sb.data;S.sub=s&&s.active?{start:s.start,first:s.first,cyc:s.cyc,term:s.term||3,pot:s.pot!==false,nut:s.nut,can:s.can,price:s.price,addr:s.addr,memo:s.memo,name:s.name,phone:s.phone,paidM:s.paid_m}:null;
+  const s=sb.data;S.sub=s&&s.active?{start:s.start,first:s.first,cyc:s.cyc,term:s.term||3,pot:s.pot!==false,nut:s.nut,can:s.can,price:s.price,addr:s.addr,addr2:s.addr2||'',memo:s.memo,name:s.name,phone:s.phone,paidM:s.paid_m}:null;
   S.flags={log:keys.has('firstlog')?1:0,post:keys.has('firstpost')?1:0,cmt:keys.has('firstcmt')?1:0,kit:keys.has('kit')?1:0};
   S.gifts=(pk.data||[]).map(x=>({date:String(x.created_at).slice(0,10),name:x.name,status:x.status}));
   CL.admin=!!ad.data;

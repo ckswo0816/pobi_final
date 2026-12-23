@@ -60,11 +60,12 @@ begin
   while exists (select 1 from public.profiles where nick = n) loop
     n := left(n, 26) || floor(random()*900+100)::int;
   end loop;
-  insert into public.profiles (id, nick, dong, loc_ok, space, floor, sun, skin)
+  insert into public.profiles (id, nick, dong, loc_ok, pos_public, space, floor, sun, skin)
   values (
     new.id, n,
     left(coalesce(m->>'dong', ''), 40),
     coalesce((m->>'loc_ok')::boolean, false),
+    coalesce((m->>'loc_ok')::boolean, false),   -- 가입 때 위치 공개에 동의하면 바로 공개
     coalesce(nullif(m->>'space', ''), '베란다'),
     nullif(m->>'floor', '')::int,
     coalesce(nullif(m->>'sun', ''), '양지'),
@@ -414,6 +415,9 @@ create table if not exists public.subscriptions (
   active     boolean not null default true,
   created_at timestamptz not null default now()
 );
+-- 상세 주소를 따로 저장 (기존 구독은 주소 칸에 합쳐진 채로 남음)
+alter table public.subscriptions add column if not exists addr2 text default '' check (char_length(addr2) <= 100);
+
 
 -- 구독 기간(3, 6, 12개월)과 화분 포함 여부 (예전 버전에서 업데이트할 때 칸 추가)
 alter table public.subscriptions add column if not exists term int not null default 3;
@@ -486,7 +490,7 @@ begin
       new.cyc := old.cyc; new.nut := old.nut; new.can := old.can; new.first := old.first;
       new.term := old.term; new.pot := old.pot;
       -- 배송지는 배송 준비(다음 배송 2일 전)가 시작되기 전까지만 바꿀 수 있음
-      if (new.addr, new.name, new.phone, coalesce(new.memo, '')) is distinct from (old.addr, old.name, old.phone, coalesce(old.memo, '')) then
+      if (new.addr, coalesce(new.addr2, ''), new.name, new.phone, coalesce(new.memo, '')) is distinct from (old.addr, coalesce(old.addr2, ''), old.name, old.phone, coalesce(old.memo, '')) then
         nd := old.first;
         while nd < public.kst_today() loop nd := (nd + make_interval(months => old.cyc))::date; end loop;
         if public.kst_today() >= nd - 2 then
