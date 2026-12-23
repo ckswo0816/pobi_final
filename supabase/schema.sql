@@ -135,22 +135,8 @@ language sql security definer set search_path = public as $$
 $$;
 revoke execute on function public.award(uuid, text, text, int) from public, anon, authenticated;
 
--- 체험하기: 구독 중인 회원만 50,000점을 한 번 받음
-create or replace function public.trial_points() returns int
-language plpgsql security definer set search_path = public as $$
-declare uid uuid := auth.uid(); n int;
-begin
-  if uid is null or not public.is_active() then raise exception '회원만 체험할 수 있어요'; end if;
-  if not exists (select 1 from public.subscriptions where user_id = uid and active) then
-    raise exception '구독 회원만 체험할 수 있어요. 구독하고 와 주세요!';
-  end if;
-  insert into public.point_ledger (user_id, key, why, p) values (uid, 'trial', '체험하기 포인트', 50000)
-  on conflict (user_id, key) do nothing;
-  get diagnostics n = row_count;
-  return n;
-end $$;
-revoke execute on function public.trial_points() from public, anon;
-grant execute on function public.trial_points() to authenticated;
+-- 체험하기(50,000점) 기능은 없앰
+drop function if exists public.trial_points();
 
 -- 실물 혜택(쿠폰, 입장권, 굿즈 등) 지급 목록. 운영자가 관리자 페이지에서 발송 상태를 바꿔요
 create table if not exists public.perks (
