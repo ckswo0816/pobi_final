@@ -71,6 +71,8 @@ details.fold>summary{cursor:pointer;font-size:15px;font-weight:700;color:var(--i
 .opt em small.mo{display:block;font-size:12px;font-style:normal;color:var(--sub);text-align:right;font-weight:400}
 .opt em{text-align:right}
 .perks .item{align-items:flex-start}
+.kitlist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}.kitlist li{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}.kitlist .ic{flex:none;width:28px;height:28px;display:inline-flex}.kitlist .ic svg,.kitlist .ic img{width:28px;height:28px}.kitlist div{display:flex;flex-direction:column;gap:1px}.kitlist b{font-size:15px}.kitlist span:not(.ic){font-size:13px;color:var(--sub);line-height:1.45}
+@media(min-width:640px){.kitlist{grid-template-columns:1fr 1fr}}
 .mysubbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;border-radius:16px;background:var(--card,#fff);border:1px solid var(--line);color:var(--ink);font-weight:400;min-height:72px}.mysubbtn img{width:44px;height:44px;flex:none}.mysubbtn .t{flex:1;display:flex;flex-direction:column;gap:2px}.mysubbtn .t b{font-size:17px;font-family:"Mabinogi Classic","Gowun Dodum",sans-serif}.mysubbtn .arr{font-size:24px;color:var(--leaf)}
 .subgift{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}.subgift h3,.subaddr h3{font-size:16px;margin:0 0 4px}.subaddr{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}.subaddr .note{font-size:14px;margin:6px 0}
 .vishelp{margin-top:8px}.vishelp summary{cursor:pointer;color:var(--leaf);font-size:14px;font-weight:700}.vishelp p{margin:6px 0 0;font-size:15px;line-height:1.6;padding:10px 12px;border-radius:10px;background:var(--bg)}
@@ -1203,14 +1205,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <section>
 <h2>계절별 키트 구성</h2>
 <p class='sub'>봄, 여름, 가을, 겨울 키트 모두 아래 구성으로 보내드려요.</p>
-<div class='grid'>
-<div class='card'><span class='ic' aria-hidden='true' data-ic='ic_flower'></span><b>계절 식물 모종</b><span class='sub'>그 계절에 꽃이 피거나 애벌레 먹이가 되는 식물</span></div>
-<div class='card'><span class='ic' aria-hidden='true' data-ic='ic_pot'></span><b>배양토</b><span class='sub'>화분은 포함, 미포함 중 선택</span></div>
-<div class='card'><span class='ic' aria-hidden='true' data-ic='ic_leafchk'></span><b>식물 이름표</b><span class='sub'>화분에 꽂아 두는 이름표</span></div>
-<div class='card'><span class='ic' aria-hidden='true' data-ic='ic_watch'></span><b>수분곤충 관찰 카드</b><span class='sub'>찾아온 벌과 나비를 알아보는 카드</span></div>
-<div class='card'><span class='ic' aria-hidden='true' data-ic='ic_diary'></span><b>식물 생장 기록지</b><span class='sub'>키, 잎, 꽃을 적어 두는 기록지</span></div>
-<div class='card'><span class='ic' aria-hidden='true' data-ic='ic_mypin'></span><b>징검다리 등록</b><span class='sub'>받은 화분을 지도에 올리면 주변 녹지와의 연결을 확인할 수 있어요.</span></div>
-</div>
+<ul class='kitlist'>
+<li><span class='ic' aria-hidden='true' data-ic='ic_flower'></span><div><b>계절 식물 모종</b><span>그 계절에 꽃이 피거나 애벌레 먹이가 되는 자생 식물 포트 모종</span></div></li>
+<li><span class='ic' aria-hidden='true' data-ic='ic_pot'></span><div><b>화분</b><span>베란다에 두기 좋은 물빠짐 구멍 있는 화분 (화분 미포함을 고르면 빠져요)</span></div></li>
+<li><span class='ic' aria-hidden='true' data-ic='ic_sub'></span><div><b>배양토</b><span>화분 하나를 채울 만큼의 물빠짐 좋은 식물용 흙</span></div></li>
+<li><span class='ic' aria-hidden='true' data-ic='ic_leafchk'></span><div><b>네임피크</b><span>식물 이름을 적어 흙에 꽂아 두는 이름표</span></div></li>
+<li><span class='ic' aria-hidden='true' data-ic='ic_book'></span><div><b>설명지</b><span>심는 법, 물주기, 찾아오는 곤충을 정리한 안내지</span></div></li>
+</ul>
 </section>
 <section>
 <h2>어떤 식물이 올까요?</h2>
