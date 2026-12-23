@@ -1,0 +1,8 @@
+// Cloudflare 배포 설정 (피드백 반영 최종 버전, 새 DB): 이 폴더의 파일을 그대로 정적 사이트로 올림
+{
+  "name": "pobi-final",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "."
+  }
+}
