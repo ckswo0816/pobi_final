@@ -71,6 +71,7 @@ details.fold>summary{cursor:pointer;font-size:15px;font-weight:700;color:var(--i
 .opt em small.mo{display:block;font-size:12px;font-style:normal;color:var(--sub);text-align:right;font-weight:400}
 .opt em{text-align:right}
 .perks .item{align-items:flex-start}
+.subgift{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}.subgift h3,.subaddr h3{font-size:16px;margin:0 0 4px}.subaddr{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}.subaddr .note{font-size:14px;margin:6px 0}
 .vishelp{margin-top:8px}.vishelp summary{cursor:pointer;color:var(--leaf);font-size:14px;font-weight:700}.vishelp p{margin:6px 0 0;font-size:15px;line-height:1.6;padding:10px 12px;border-radius:10px;background:var(--bg)}
 .rinfo{display:flex;flex-wrap:wrap;gap:4px}
 textarea.cbig,textarea.cin{width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.55;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card,#fff);color:var(--ink);resize:vertical}textarea.cbig{min-height:130px}textarea.cin{min-height:64px;flex:1}
@@ -1293,15 +1294,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <div id='perkList' class='perks' style='margin-top:6px'></div>
 </details>
 </section>
-<section id='mySub' hidden>
-<h2>내 구독</h2>
-<div id='mySubBody'></div>
-</section>
-<section id='giftBox' hidden>
-<h2>받을 혜택</h2>
-<p class='sub'>등급과 구독 기간에 따라 받는 실물 혜택이에요. 운영자가 확인 후 보내드려요.</p>
-<div id='giftList'></div>
-</section>
 <section>
 <h2>내 정보</h2>
 <p id='myGuest' class='sub' hidden>가입 없이 둘러보는 중입니다.</p>
@@ -1336,6 +1328,15 @@ svg.leaflet-image-layer.leaflet-interactive path {
 </div>
 <div class='row' style='margin-top:12px'><button class='ghost sm' id='out'></button><button class='ghost sm' id='adminLink' hidden>관리자 페이지</button></div>
 </section>
+<section id='mySub' hidden>
+<h2>내 구독</h2>
+<div id='mySubBody'></div>
+<div id='giftBox' hidden class='subgift'>
+<h3>받을 혜택</h3>
+<p class='sub'>등급과 구독 기간에 따라 받는 실물 혜택이에요. 운영자가 확인 후 보내드려요.</p>
+<div id='giftList'></div>
+</div>
+</section>
 
 <section>
 <h2>테마</h2>
@@ -1350,9 +1351,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
 </section>
 
 
-<section>
-<button class="ghost sm" id="reset">모든 기록 지우기</button>
-</section>
 
 <section id='quitBox' class='quit' hidden>
 <h2>회원 탈퇴</h2>
@@ -1594,7 +1592,33 @@ function renderMySub(){const B=$('#mySub');if(!B)return;B.hidden=!S.user;if(!S.u
  const sm=monthsSince(S.sub.start),ti=subTierIdx(sm),t=SUB_TIERS[ti],nx=SUB_TIERS[ti+1],pl=PLANS[S.sub.term]||PLANS[3];
  $('#mySubBody').innerHTML=`<div class='mysub'><img class='mysubic' src='${ICN('sub_'+ti)}' alt=''><div><b>구독 ${t.n} 단계</b><div class='sub'>${sm}개월째 구독 중${nx?`, ${nx.m-sm}개월 뒤 ${nx.n} 단계`:''}</div></div></div>
  <div class='perks'><div class='item'><span>구독 기간</span><b>${esc(pl.n)}</b></div><div class='item'><span>시작일</span><b>${S.sub.start}</b></div><div class='item'><span>다음 배송</span><b>${nextDel()}</b></div><div class='item'><span>화분</span><b>${S.sub.pot===false?'미포함':'포함'}</b></div><div class='item'><span>옵션</span><b>${[S.sub.nut&&'영양제',S.sub.can&&'물뿌리개'].filter(Boolean).join(', ')||'없음'}</b></div><div class='item'><span>지금 단계 혜택</span><b style='white-space:normal;text-align:right'>${esc(t.perk)}</b></div></div>
- <button class='ghost sm' data-go='sub' style='margin-top:10px'>구독 관리, 해지</button>`}
+ <button class='ghost sm' data-go='sub' style='margin-top:10px'>구독 관리, 해지</button>`+addrBlock()}
+// 배송지: 배송 준비(배송 2일 전) 전까지만 바꿀 수 있음. 바꾸려면 개인정보 확인(비밀번호) 먼저
+const PREP=2;let ADDR_EDIT=false;
+const prepOn=()=>!!S.sub&&today()>=addDay(nextDel(),-PREP);
+const maskAddr=a=>{const t=String(a||'').split(/\s+/);return t.slice(0,2).join(' ')+(t.length>2?' ···':'')};
+function addrBlock(){const s=S.sub,lock=prepOn(),nd=nextDel();
+ if(ADDR_EDIT&&PRIV_OPEN&&!lock)return `<div class='subaddr'><h3>배송지 수정</h3><div class='stack'>
+  <label>받는 분<input id='maName' maxlength='30' value='${esc(s.name||'')}' autocomplete='name'></label><span class='err' id='eMaName'></span>
+  <label>연락처<input id='maPhone' inputmode='numeric' maxlength='13' placeholder='010-0000-0000' autocomplete='tel'></label><span class='err' id='eMaPhone'></span>
+  <label>주소<input id='maAddr' maxlength='200' value='${esc(s.addr||'')}' autocomplete='street-address'></label><span class='err' id='eMaAddr'></span>
+  <label>배송 메모 (선택)<input id='maMemo' maxlength='100' value='${esc(s.memo||'')}'></label>
+  <p class='sub'>연락처는 보안을 위해 가운데를 가려서 저장돼요. 바꿀 때마다 다시 입력해 주세요.</p>
+  <div class='row'><button class='sm' id='maSave'>저장</button><button class='ghost sm' id='maNo'>취소</button></div></div></div>`;
+ return `<div class='subaddr'><h3>배송지</h3><div class='perks'><div class='item'><span>받는 분</span><b>${PRIV_OPEN?esc(s.name):esc(String(s.name||'').slice(0,1))+'○○'}</b></div><div class='item'><span>연락처</span><b>${esc(s.phone||'')}</b></div><div class='item'><span>주소</span><b style='white-space:normal;text-align:right'>${esc(PRIV_OPEN?s.addr:maskAddr(s.addr))}</b></div>${s.memo?`<div class='item'><span>배송 메모</span><b style='white-space:normal;text-align:right'>${esc(s.memo)}</b></div>`:''}</div>
+  <p class='sub note'>${lock?`📦 다음 배송(${nd}) 준비 중이에요. 이번 배송은 지금 주소로 가고, 배송이 끝나면 다시 바꿀 수 있어요.`:`다음 배송(${nd}) 2일 전부터 배송 준비가 시작돼요. 그 전까지 배송지를 바꿀 수 있어요.`}</p>
+  <button class='ghost sm' id='maEdit' ${lock?'disabled':''}>배송지 수정</button></div>`}
+document.addEventListener('click',async e=>{const t=e.target;if(!(t instanceof Element))return;
+ if(t.id==='maEdit'){if(prepOn())return;if(!PRIV_OPEN){ADDR_AFTER=true;$('#privOpen').click();$('#privBox').scrollIntoView({block:'center'});toast('배송지를 바꾸려면 개인정보 확인을 먼저 해 주세요');return}ADDR_EDIT=true;renderMySub();$('#maName').focus()}
+ if(t.id==='maNo'){ADDR_EDIT=false;renderMySub()}
+ if(t.id==='maSave'){const nm=$('#maName').value.trim(),ph=$('#maPhone').value.trim(),ad=$('#maAddr').value.trim(),mm=$('#maMemo').value.trim();
+  let ok=setErr('#eMaName',nm?'':'받는 분 이름을 입력해 주세요.');ok=setErr('#eMaPhone',/^01[016789]-\d{3,4}-\d{4}$/.test(ph)?'':'휴대폰 번호를 010-0000-0000 형식으로 입력해 주세요.')&&ok;ok=setErr('#eMaAddr',ad.length<5?'주소를 입력해 주세요.':'')&&ok;if(!ok)return;
+  if(prepOn()){toast('배송 준비가 시작돼서 지금은 바꿀 수 없어요');ADDR_EDIT=false;renderMySub();return}
+  const up={name:nm.slice(0,30),phone:ph.slice(0,4)+'****'+ph.slice(-5),addr:ad.slice(0,200),memo:mm.slice(0,100)};
+  if(ON()){t.disabled=true;const {error}=await SB.from('subscriptions').update(up).eq('user_id',CL.uid);t.disabled=false;if(error){toast(CL.msg(error));return}await CL.pullMine()}
+  else Object.assign(S.sub,up);
+  ADDR_EDIT=false;save();render();toast('배송지를 바꿨어요. 다음 배송부터 새 주소로 보내 드려요.')}});
+document.addEventListener('input',e=>{if(e.target.id==='maPhone'){const d=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=d.length<4?d:d.length<8?`${d.slice(0,3)}-${d.slice(3)}`:`${d.slice(0,3)}-${d.slice(3,7)}-${d.slice(7)}`}});
 function renderSub(){
  renderMySub();
  if($('#seasonTbl'))$('#seasonTbl').innerHTML=SEASON_KIT.map(([s,a,h,g])=>`<div class='srow'><b>${s}</b><div><div class='chips'>${a.map(wchip).join('')}</div>${h?`<span class='host'>기주식물 (애벌레 먹이)</span><div class='chips'>${h.map(wchip).join('')}</div>`:''}${g?`<span class='host'>음지용 (그늘진 베란다)</span><div class='chips'>${g.map(wchip).join('')}</div>`:''}</div></div>`).join('');
@@ -2083,10 +2107,6 @@ $('#quitGo').onclick=async()=>{if($('#quitTxt').value.trim()!=='탈퇴'||!S.user
  (S.posts||[]).forEach(p=>{gone(p);(p.cm||[]).forEach(c=>{gone(c);(c.re||[]).forEach(gone)})});
  const posts=S.posts,skin=S.skin;S={pots:[],logs:[],plogs:[],pos:null,pts:[],posts,env:{space:'베란다',sun:'양지',lvl:'쉬움'},att:[],todo:null,spent:[],sub:null,flags:{},skin};
  quitShut();save();render();go('start');toast('탈퇴가 완료됐어요. 그동안 고마웠어요.')};
-$("#reset").addEventListener("click",e=>{const B=e.currentTarget;if(!B.dataset.sure){B.dataset.sure='1';B.textContent='한 번 더 누르면 모두 지워져요';setTimeout(()=>{delete B.dataset.sure;B.textContent='모든 기록 지우기'},3000);return}
- delete B.dataset.sure;B.textContent='모든 기록 지우기';
- if(ON()&&S.user){S.pots=[];S.logs=[];S.plogs=[];S.pos=null;render();sync(async()=>{await SB.from('pots').delete().eq('user_id',CL.uid);await SB.from('insect_logs').delete().eq('user_id',CL.uid);await SB.from('plant_logs').delete().eq('user_id',CL.uid);return SB.from('profiles').update({pos_la:null,pos_ln:null}).eq('id',CL.uid)}).then(()=>toast('화분, 화분 일지, 화분 위치를 지웠어요. 점수는 그대로예요.'));return}
- S={user:S.user,guest:S.guest,skin:S.skin,pots:[],logs:[],plogs:[],pos:null,pts:[],posts:seed(),env:{space:'베란다',sun:'양지',lvl:'쉬움'},att:[],todo:null,spent:[],sub:null,flags:{}};save();render();toast('모든 기록을 지웠어요')});
 function shrink(f,mx=320){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.7))};im.onerror=()=>r(null);im.src=fr.result};fr.onerror=()=>r(null);fr.readAsDataURL(f)})}
 $('#pk').addEventListener('change',renderDiary);
 $('#pb').addEventListener('click',async()=>{
@@ -2179,9 +2199,9 @@ $('#out').onclick=async()=>{if(ON()&&S.user){await SB.auth.signOut();return}S.us
 /* ===== 개인정보 확인 (비밀번호 다시 입력) ===== */
 // 서버 없는 데모에서는 비밀번호를 해시로만 이 기기에 저장해 확인해요
 const pwHash=async p=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('pobi:'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'x'+p.length}};
-let PRIV_T=null;
-function privLock(){clearTimeout(PRIV_T);$('#privPanel').hidden=true;$('#privAuth').hidden=true;$('#privOpen').hidden=false;$('#privPw').value='';$('#pvPw').value='';setErr('#ePriv','');setErr('#ePv','')}
-function privShow(){$('#privAuth').hidden=true;$('#privOpen').hidden=true;$('#privPanel').hidden=false;
+let PRIV_T=null,PRIV_OPEN=false,ADDR_AFTER=false;
+function privLock(){clearTimeout(PRIV_T);PRIV_OPEN=false;ADDR_EDIT=false;if(typeof renderMySub==='function')renderMySub();$('#privPanel').hidden=true;$('#privAuth').hidden=true;$('#privOpen').hidden=false;$('#privPw').value='';$('#pvPw').value='';setErr('#ePriv','');setErr('#ePv','')}
+function privShow(){PRIV_OPEN=true;if(ADDR_AFTER){ADDR_AFTER=false;ADDR_EDIT=true;setTimeout(()=>{renderMySub();const f=$('#maName');if(f){f.scrollIntoView({block:'center'});f.focus()}},0)}else if(typeof renderMySub==='function')renderMySub();$('#privAuth').hidden=true;$('#privOpen').hidden=true;$('#privPanel').hidden=false;
  $('#pvMail').value=S.user.email||'';$('#pvDong').value=S.user.dong||'';pickLabel('pvDong');$('#pvLoc').checked=!!S.user.loc;
  $('#pvSub').innerHTML=S.sub?`화분 키트 배송 정보: ${esc(S.sub.name)}, ${esc(S.sub.phone)}, ${esc(S.sub.addr)} <button class='ghost sm' data-go='sub'>구독 관리</button>`:'';
  clearTimeout(PRIV_T);PRIV_T=setTimeout(()=>{privLock();toast('개인정보 화면을 다시 잠갔어요')},5*60*1000)}

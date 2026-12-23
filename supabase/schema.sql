@@ -481,6 +481,7 @@ end $$;
 -- 회원은 구독의 금액, 시작일 등을 임의로 고칠 수 없음 (해지만 가능)
 create or replace function public.guard_sub() returns trigger
 language plpgsql as $$
+declare nd date;
 begin
   if not public.is_admin() then
     if tg_op = 'INSERT' then
@@ -498,6 +499,14 @@ begin
       new.start := old.start; new.paid_m := old.paid_m; new.price := old.price;
       new.cyc := old.cyc; new.nut := old.nut; new.can := old.can; new.first := old.first;
       new.term := old.term; new.pot := old.pot;
+      -- 배송지는 배송 준비(다음 배송 2일 전)가 시작되기 전까지만 바꿀 수 있음
+      if (new.addr, new.name, new.phone, coalesce(new.memo, '')) is distinct from (old.addr, old.name, old.phone, coalesce(old.memo, '')) then
+        nd := old.first;
+        while nd < public.kst_today() loop nd := (nd + make_interval(months => old.cyc))::date; end loop;
+        if public.kst_today() >= nd - 2 then
+          raise exception '배송 준비 중이라 지금은 배송지를 바꿀 수 없어요. 배송이 끝나면 다시 바꿀 수 있어요.';
+        end if;
+      end if;
     end if;
   end if;
   return new;
