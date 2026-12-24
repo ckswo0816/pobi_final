@@ -1415,6 +1415,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <h4>4. 동의를 거부할 권리 및 불이익</h4><p>이용자는 개인정보 수집 및 이용에 대한 동의를 거부할 권리가 있습니다. 다만 필수 항목에 동의하지 않으면 회원가입이 제한됩니다. 가입하지 않아도 둘러보기 기능은 이용할 수 있습니다.</p></div><div class='row'><button class='sm' id='termsOk'>확인</button></div></div></div>
 <div id='ask' class='sheet pop' hidden role='dialog' aria-modal='true' aria-labelledby='askT'><div class='sheetbox'>
 <b id='askT' style='font-size:17px'></b><p id='askB' style='margin:8px 0 14px;line-height:1.5'></p>
+<input id='askIn' maxlength='12' hidden style='margin:0 0 6px' autocomplete='off'><span class='sub' id='askHint' hidden style='display:block;font-size:13px;margin:0 0 12px'>비워 두면 식물 이름으로 저장돼요. 나중에 내 화분에서 바꿀 수 있어요.</span>
 <div class='row'><button type='button' class='ghost' id='askNo'>취소</button><button type='button' id='askOk'>확인</button></div>
 </div></div>
 <div id='pick' class='sheet' hidden role='dialog' aria-modal='true' aria-labelledby='pickT'><div class='sheetbox'>
@@ -1748,9 +1749,11 @@ function renderRec(){
 // 화분 추가는 화분 키트 구독 회원만. 새 화분은 바로 첫 물을 줄 수 있게 '오늘 물 줄 날'로 시작
 const canAddPot=()=>!!(S.user&&S.sub);
 const firstLast=pid=>{const d=new Date(today()+'T00:00:00');d.setDate(d.getDate()-plant(pid).w);return iso(d)};
-function addPot(pid){if(!canAddPot()){toast(S.user?'화분 키트를 구독하면 내 화분을 추가할 수 있어요':'가입하고 화분 키트를 구독하면 내 화분을 추가할 수 있어요','sub',true);return}
- S.pots.push({id:Date.now(),pid,last:firstLast(pid)});save();render();toast(`${plant(pid).n}을(를) 내 화분에 추가했어요`);
- sync(()=>SB.from('pots').insert({user_id:CL.uid,pid,last:firstLast(pid)}))}
+async function addPot(pid){if(!canAddPot()){toast(S.user?'화분 키트를 구독하면 내 화분을 추가할 수 있어요':'가입하고 화분 키트를 구독하면 내 화분을 추가할 수 있어요','sub',true);return}
+ const pn=plant(pid).n,nm=await askText(`${pn} 화분 이름 정하기`,'이 화분을 부를 이름을 지어 주세요.','예: 꿀벌 정거장','내 화분에 추가');if(nm===null)return;
+ const name=nm.trim().slice(0,12)||null;
+ S.pots.push({id:Date.now(),pid,last:firstLast(pid),name});save();render();toast(`${name?`‘${name}’(${pn})`:pn}을(를) 내 화분에 추가했어요`);
+ sync(async()=>{const row={user_id:CL.uid,pid,last:firstLast(pid)};let r=await SB.from('pots').insert(name?{...row,name}:row);if(r.error&&name&&/name/.test(r.error.message||''))r=await SB.from('pots').insert(row);return r})}
 
 const potName=o=>{const p=plant(o.pid);return o.name?`${o.name} (${p.n})`:p.n};let PEDIT=null;
 function renderPots(){
@@ -2100,10 +2103,14 @@ $("#lb").addEventListener("click",async()=>{
  questDone('diary');
 });
 // 확인창 (브라우저 팝업 대신 화면 안 시트)
-function ask(title,body,okText,danger){return new Promise(res=>{$('#askT').textContent=title;$('#askB').textContent=body;$('#askOk').textContent=okText||'확인';$('#askOk').classList.toggle('danger',!!danger);$('#ask').hidden=false;$('#askOk').focus();
+function ask(title,body,okText,danger){$('#askIn').hidden=$('#askHint').hidden=true;return new Promise(res=>{$('#askT').textContent=title;$('#askB').textContent=body;$('#askOk').textContent=okText||'확인';$('#askOk').classList.toggle('danger',!!danger);$('#ask').hidden=false;$('#askOk').focus();
  const done=v=>{$('#ask').hidden=true;$('#askOk').onclick=$('#askNo').onclick=$('#ask').onclick=null;document.removeEventListener('keydown',esc_);res(v)};
  const esc_=e=>{if(e.key==='Escape')done(false)};document.addEventListener('keydown',esc_);
  $('#askOk').onclick=()=>done(true);$('#askNo').onclick=()=>done(false);$('#ask').onclick=e=>{if(e.target.id==='ask')done(false)}})}
+// 글 입력 팝업: 확인하면 입력값(빈 문자열 가능), 취소하면 null
+function askText(title,body,ph,okText){const p=ask(title,body,okText);const i=$('#askIn');i.value='';i.placeholder=ph||'';i.hidden=$('#askHint').hidden=false;i.focus();
+ const k=e=>{if(e.key==='Enter'){e.preventDefault();$('#askOk').click()}};i.addEventListener('keydown',k);
+ return p.then(ok=>{i.removeEventListener('keydown',k);const v=i.value;i.hidden=$('#askHint').hidden=true;return ok?v:null})}
 function buyItem(t,x){
  if(ON()){t.disabled=true;SB.rpc('buy',{item:x.id}).then(async r=>{toast(r.error?CL.msg(r.error):`${x.n} 교환 완료, -${x.cost.toLocaleString()}점`);await CL.pullMine();render()});return}
  if(balance()>=x.cost){S.spent.push({date:today(),item:x.n,cost:x.cost});save();render();toast(`${x.n} 교환 완료, -${x.cost.toLocaleString()}점`)}}
