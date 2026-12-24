@@ -1425,8 +1425,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
 </div></div>
 <script src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'></script>
 <script src='supabase.js'></script><script src='pobi-cloud.js?v=bec8ae7b'></script>
-<script src='pobi-data.js?v=47bca808'></script>
-<script src='pobi-encyclopedia.js?v=ed968f43'></script>
+<script src='pobi-data.js?v=9f96a2ef'></script>
+<script src='pobi-encyclopedia.js?v=b63cda2e'></script>
 <script src='pobi-photos.js?v=435900c0'></script>
 <script src='pobi-icons.js?v=47281b21'></script>
 <script>
@@ -1609,7 +1609,9 @@ function stepTo(n){SF.step=n;document.querySelectorAll('[data-step]').forEach(e=
 const SEASON_KIT=[['봄',['제비꽃','패랭이꽃','민들레','벌노랑이','질경이'],null,['앵초']],['여름',['배초향','벌개미취','톱풀','산국','원추리'],null,['맥문동','비비추']],['가을',['구절초','쑥부쟁이','산국','벌개미취','감국'],['배추','청경채']],['겨울',['제비꽃','냉이','꽃다지','배초향','패랭이꽃'],['케일','루꼴라']]];
 const SORD=['봄','여름','가을','겨울'];
 // 키우기 좋은 계절: 계절 키트 표 기준, 겨울은 베란다(실내) 재배 기준. 배추, 청경채는 베란다에서 겨울에도 키울 수 있어 추가
-const GROW=(()=>{const m={};SEASON_KIT.forEach(([s,a,h,g])=>[...a,...(h||[]),...(g||[])].forEach(n=>(m[n]=m[n]||new Set).add(s)));['배추','청경채'].forEach(n=>m[n].add('겨울'));return m})();
+// 키트 표 밖에서 식물 찾기에만 추가한 식물(모종 3,000원 안팎): 키우기 좋은 계절
+const GROW_EXTRA={'꿀풀':['봄'],'도라지':['봄','여름'],'들깨':['여름']};
+const GROW=(()=>{const m={};SEASON_KIT.forEach(([s,a,h,g])=>[...a,...(h||[]),...(g||[])].forEach(n=>(m[n]=m[n]||new Set).add(s)));['배추','청경채'].forEach(n=>m[n].add('겨울'));Object.entries(GROW_EXTRA).forEach(([n,a])=>a.forEach(x=>(m[n]=m[n]||new Set).add(x)));return m})();
 const growTxt=n=>GROW[n]?SORD.filter(s=>GROW[n].has(s)).map(s=>s==='겨울'?'겨울(베란다)':s).join(', '):'';
 const wchip=n=>EP.some(p=>p.n===n)?`<button class='chip go' data-wk='p' data-wn='${esc(n)}' title='백과사전에서 보기'>${esc(n)}</button>`:`<span class='chip'>${esc(n)}</span>`;
 function renderMySub(){const B=$('#mySub');if(!B)return;B.hidden=!S.user;$('#mySubLink').hidden=!S.user;if(!S.user)return;
