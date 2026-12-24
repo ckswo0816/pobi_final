@@ -26,8 +26,7 @@ W:"영국왕립원예협회(RHS) 식물 정보와 Fareham 자치구 자료: 벌�
 X:"PLOS ONE(2020) 도시 정원 식물-곤충 네트워크 연구: 패랭이꽃(Dianthus chinensis)은 나비 매개형 꽃",
 Y:"영국왕립원예협회(RHS) 식물 정보: 질경이속은 바람으로 꽃가루받이",
 Z:"European Lepidoptera 기주식물 자료: 제비꽃속은 표범나비류 애벌레 먹이",
-AA:"UNC Charlotte 식물원 칼럼, honey-plants.com 밀원 달력: 부추꽃에 작은 야생벌과 꿀벌이 모임",
-AB:"산림청 임산물 재배 자료(복분자딸기), 최진영 외(2021, 출처 C)의 같은 산딸기속 결과 참고"},
+AA:"UNC Charlotte 식물원 칼럼, honey-plants.com 밀원 달력: 부추꽃에 작은 야생벌과 꿀벌이 모임"},
 // f=특징(공통)
 // 식물: n=이름, o=자생, 귀화, bl=개화, ins=찾는 곤충, s=출처
 plants:[
@@ -63,7 +62,6 @@ plants:[
 {n:"샤스타데이지",f:"흰 꽃잎에 노란 가운데, 원예종",o:"원예종",bl:"5월",ins:"양봉꿀벌",s:"C"},
 {n:"제비꽃",f:"높이 10cm 안팎, 짙은 보라색 꽃, 꿀주머니가 뒤로 튀어나온 꽃",o:"자생",bl:"4~5월",ins:"표범나비류(애벌레 먹이풀)",s:"P, Z"},
 {n:"앵초",f:"높이 15~40cm, 분홍색 꽃, 습한 반그늘을 좋아함",o:"자생",bl:"4~5월",ins:"뒤영벌류(여왕벌)",s:"P, T"},
-{n:"맥문동",f:"높이 30~50cm, 가는 잎이 포기로 나고 보라색 꽃이삭, 그늘에 강함",o:"자생",bl:"7~9월",ins:"꽃을 찾는 곤충은 문헌 확인 중",s:"P"},
 {n:"비비추",f:"넓은 잎, 연보라색 종 모양 꽃이 꽃대에 줄지어 핌, 그늘에 강함",o:"자생",bl:"7~8월",ins:"뒤영벌류, 양봉꿀벌",s:"P, V"},
 {n:"패랭이꽃",f:"높이 30cm 안팎, 가장자리가 잘게 갈라진 분홍 꽃잎",o:"자생",bl:"6~8월",ins:"나비류",s:"P, X"},
 {n:"민들레",f:"땅에 붙은 잎, 노란 꽃, 솜털 열매",o:"자생",bl:"4~5월",ins:"양봉꿀벌, 꼬마꽃벌류, 꽃등에류",s:"P, E"},
@@ -82,8 +80,7 @@ plants:[
 {n:"당근",f:"주황색 뿌리채소, 꽃대에 작은 흰 꽃이 우산 모양으로 모여 핌",o:"재배종",bl:"6~7월",ins:"산호랑나비(애벌레 먹이풀), 꽃등에류, 벌류",s:"P, R, F"},
 {n:"방풍",f:"잎을 나물로 먹는 산형과 식물, 흰 꽃이 우산 모양으로 모여 핌",o:"자생",bl:"6~8월",ins:"산호랑나비(애벌레 먹이풀), 꽃등에류, 벌류",s:"P, S, F"},
 {n:"부추",f:"가늘고 납작한 잎, 늦여름 흰 별 모양 꽃이 둥글게 모여 핌",o:"재배종",bl:"8~9월",ins:"양봉꿀벌, 작은 야생벌류",s:"P, AA"},
-{n:"산딸기",f:"가시 있는 키 작은 나무, 흰 꽃이 지면 붉은 열매",o:"자생(관목)",bl:"5~6월",ins:"양봉꿀벌",s:"P, C"},
-{n:"복분자",f:"가시 있는 덩굴성 나무, 연분홍 꽃이 지면 검붉은 열매",o:"자생(관목)",bl:"5~6월",ins:"양봉꿀벌, 뒤영벌류(같은 산딸기속 근거)",s:"AB"}],
+{n:"산딸기",f:"가시 있는 키 작은 나무, 흰 꽃이 지면 붉은 열매",o:"자생(관목)",bl:"5~6월",ins:"양봉꿀벌",s:"P, C"},],
 // 나비: n=이름, host=기주식물, nectar=흡밀식물, s=출처
 butterflies:[
 {n:"배추흰나비",f:"흰 날개에 검은 점",host:"배추, 청경채, 케일, 냉이, 꽃다지, 루꼴라(모두 십자화과)",nectar:"개망초, 서양벌노랑이, 붉은토끼풀, 찔레꽃, 싸리",s:"A, J"},
@@ -184,5 +181,4 @@ photos:{
 "톱풀":["7/7b/Achillea_alpina_%287833438438%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "NPS / Jacob W. Frank: Denali National Pa", "Public domain"],
 "패랭이꽃":["b/bd/China_pink_flower_%28Dianthus_chinensis%29_in_Jorhat%2C_Assam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Gitartha.bordoloi", "CC BY-SA 4.0"],
 "청경채":["7/7f/Brassica_rapa_Pak_Choi_Wei%C3%9F_%28white-stemmed_pak_choi%29_%28SaatPilot%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Steffen Bauer (www.saatpilot.de)", "CC BY 4.0"],
-"맥문동":["9/9a/Liriope_muscari_-_Fleurs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Denis.prévôt", "CC BY-SA 3.0"],
 "비비추":["4/47/Hosta_longipes_3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Qwert1234", "CC BY-SA 4.0"]}};
