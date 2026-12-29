@@ -115,6 +115,12 @@ extLinks:{
 // 사진: 위키미디어 공용(Wikimedia Commons). [파일 경로, 작가, 라이선스, 대표 사진이면 무리 이름]
 // 무리 이름이 붙은 사진은 그 종이 아니라 같은 무리의 다른 종을 찍은 대표 사진입니다. 개쑥부쟁이는 공개 사진을 찾지 못했습니다.
 photos:{
+"미나리":["9/93/%E6%B0%B4%E8%8A%B9_Oenanthe_javanica_-%E9%A6%99%E6%B8%AF%E8%A5%BF%E8%B2%A2%E7%8D%85%E5%AD%90%E6%9C%83%E8%87%AA%E7%84%B6%E6%95%99%E8%82%B2%E4%B8%AD%E5%BF%83_Saikung%2C_Hong_Kong-_%289229894764%29.jpg","阿橋 HQ","CC BY-SA 2.0"],
+"당근":["2/23/Daucus_carota_May_2008-1_edit.jpg","Alvesgaspar","CC BY-SA 3.0"],
+"방풍":["e/e7/Compound_umbel_of_Peucedanum_japonicum_in_Ishigaki%2C_Okinawa.jpg","M108t","CC BY 4.0"],
+"부추":["5/5b/Allium_tuberosum_kz03.jpg","Krzysztof Ziarnek, Kenraiz","CC BY-SA 4.0"],
+"산딸기":["c/cb/Rubus_crataegifolius_11.JPG","Qwert1234","CC BY-SA 3.0"],
+"산호랑나비":["c/c7/Papilio_machaon_-_ComputerHotline_%28by%29.jpg","Thomas Bresson","CC BY 2.0"],
 "제비꽃":["3/30/%E6%9D%B1%E5%8C%97%E5%A0%87%E8%8F%9C%28%E7%B4%AB%E8%8A%B1%E5%9C%B0%E4%B8%81%29_Viola_mandshurica_-%E9%A6%96%E7%88%BE%E9%9E%8D%E5%B1%B1%E5%85%AC%E5%9C%92_Seoul%2C_South_Korea-_%2833913974696%29.jpg","阿橋 HQ","CC BY-SA 2.0"],
 "앵초":["2/2e/Primula_sieboldii.jpg","Juni from Kyoto, Japan","CC BY 2.0"],
 "벌개미취":["a/a5/%EB%B2%8C%EA%B0%9C%EB%AF%B8%EC%B7%A8%EC%9D%98_%EA%BD%83.jpg","물푸레, 본명:김기훈","CC BY-SA 3.0"],
