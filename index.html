@@ -2233,7 +2233,7 @@ const skin=()=>{const k=skinK();document.documentElement.dataset.skin=k;document
 function route(){let h;try{h=decodeURIComponent(location.hash.slice(1))}catch(e){h=''}h=h.split(':');let v=h[0];const auth=S.user||S.guest,ok=v==='start'||v==='signup'||(v==='login'&&ON())||(TABS.includes(v)&&auth);
  if(!ok)v=auth?'home':'start';const app=TABS.includes(v);
  $('#vStart').hidden=v!=='start';
- if(v==='start'){$('#goIn').hidden=!auth;$('#goIn').textContent=S.user?`${S.user.nick}님, 홈으로 들어가기`:'홈으로 들어가기';$('#goSignup').hidden=!!S.user;$('#goGuest').hidden=!!auth;$('#goDemo').hidden=!!auth;$('#goLogin').hidden=!ON()||!!S.user}$('#vSignup').hidden=v!=='signup';$('#vLogin').hidden=v!=='login';$('#vHome').hidden=!app;
+ if(v==='start'){$('#goIn').hidden=!auth;$('#goIn').textContent=S.user?`${S.user.nick}님, 홈으로 들어가기`:'홈으로 들어가기';$('#goSignup').hidden=!!S.user;$('#goGuest').hidden=!!auth;$('#goDemo').hidden=!!S.user;$('#goLogin').hidden=!ON()||!!S.user}$('#vSignup').hidden=v!=='signup';$('#vLogin').hidden=v!=='login';$('#vHome').hidden=!app;
  if(app){if(LAST&&LAST!==v)PREV=LAST;LAST=v;document.querySelectorAll('[data-tab]').forEach(d=>d.hidden=d.dataset.tab!==v);
   document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.go===(v==='mysub'?'my':SUBT.includes(v)?'home':v);b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   $('#soonT').textContent=h[1]||'준비 중';
