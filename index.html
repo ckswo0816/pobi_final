@@ -943,7 +943,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <h2>시민의 화분으로 잇는 도시 녹지</h2>
 <p class='sub'>내 베란다 화분이 벌과 나비의 징검다리가 됩니다.</p>
 <ul class='vp'><li>내 공간에 맞는 식물 고르기</li><li>꽃이 끊기는 달 확인하기</li><li>주변 녹지와 이어지는지 지도로 보기</li></ul>
-<div class='stack' style='max-width:360px;margin:0 auto'><button id='goIn' hidden>홈으로 들어가기</button><button id='goSignup'>회원가입하고 시작하기</button><button class='ghost' id='goLogin' hidden>로그인</button><button class='ghost' id='goGuest'>가입 없이 둘러보기</button></div>
+<div class='stack' style='max-width:360px;margin:0 auto'><button id='goIn' hidden>홈으로 들어가기</button><button id='goSignup'>회원가입하고 시작하기</button><button class='ghost' id='goLogin' hidden>로그인</button><button class='ghost' id='goGuest'>가입 없이 둘러보기</button><button class='ghost' id='goDemo'>체험 계정으로 로그인 (리워드 10,000점)</button></div>
 <p class='sub' id='startNote' style='margin-top:16px'>수업용 데모입니다. 입력한 정보는 이 기기의 브라우저에만 저장돼요.</p>
 <p class='credit'>이 페이지에는 마비노기가 제공한 마비옛체 서체가 적용되어 있습니다.</p>
 </main>
@@ -1440,15 +1440,17 @@ school:"<rect x='-1.3' y='-1' width='2.6' height='10' fill='#404D33'/><path d='M
 const ICN=k=>(typeof POBI_ICONS!=='undefined'&&POBI_ICONS[k])||'';
 const img=(k,c='pxi',w)=>`<img class='${c}' src='${ICN(k)}' alt=''${w?` width='${w}' height='${w}'`:''}>`;
 const ico=k=>`<img class='pxi' src='${ICN({bee:'ic_mypin',park:'ic_park',river:'ic_river',school:'ic_school'}[k])}' alt='' style='display:inline-block;width:1.6em;height:1.6em;vertical-align:-.45em'>`;
+// 체험 계정: 서버에 연결하지 않고 이 기기에서만 돌아가는 예시 계정
+const DEMO=(()=>{try{return localStorage.getItem('pobi_demo')==='1'}catch(e){return false}})();if(DEMO&&typeof CL!=='undefined')CL.on=false;const LSK=DEMO?'pobi_demo_s':'pobi';
 let S={pots:[],logs:[],plogs:[],pos:null,pts:[],posts:null,env:{space:'베란다',sun:'양지',lvl:'쉬움'},att:[],todo:null,spent:[],sub:null,flags:{}};
-try{const r=localStorage.getItem("pobi");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+try{const r=localStorage.getItem(LSK);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 ['att','spent','plogs','logs'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});S.logs.forEach((l,i)=>{if(!l.id)l.id=Date.now()-i});if(!S.flags)S.flags={};
 if(S.pos&&S.pos.la==null)S.pos=null; // 예전 개념도 좌표(x,y)는 실제 지도 좌표가 아니라서 비움
 delete S.ch;
 // 서버 연결(pobi-cloud.js)이 있으면 회원 정보와 커뮤니티는 서버에서 불러옴
 const ON=()=>typeof CL!=='undefined'&&CL.on;
 if(ON()){S.user=null;S.posts=[]}
-const save=()=>{if(ON()&&S.user)return true;try{localStorage.setItem('pobi',JSON.stringify(S));return true}catch(e){return false}};
+const save=()=>{if(ON()&&S.user)return true;try{localStorage.setItem(LSK,JSON.stringify(S));return true}catch(e){return false}};
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
@@ -2231,7 +2233,7 @@ const skin=()=>{const k=skinK();document.documentElement.dataset.skin=k;document
 function route(){let h;try{h=decodeURIComponent(location.hash.slice(1))}catch(e){h=''}h=h.split(':');let v=h[0];const auth=S.user||S.guest,ok=v==='start'||v==='signup'||(v==='login'&&ON())||(TABS.includes(v)&&auth);
  if(!ok)v=auth?'home':'start';const app=TABS.includes(v);
  $('#vStart').hidden=v!=='start';
- if(v==='start'){$('#goIn').hidden=!auth;$('#goIn').textContent=S.user?`${S.user.nick}님, 홈으로 들어가기`:'홈으로 들어가기';$('#goSignup').hidden=!!S.user;$('#goGuest').hidden=!!auth;$('#goLogin').hidden=!ON()||!!S.user}$('#vSignup').hidden=v!=='signup';$('#vLogin').hidden=v!=='login';$('#vHome').hidden=!app;
+ if(v==='start'){$('#goIn').hidden=!auth;$('#goIn').textContent=S.user?`${S.user.nick}님, 홈으로 들어가기`:'홈으로 들어가기';$('#goSignup').hidden=!!S.user;$('#goGuest').hidden=!!auth;$('#goDemo').hidden=!!auth;$('#goLogin').hidden=!ON()||!!S.user}$('#vSignup').hidden=v!=='signup';$('#vLogin').hidden=v!=='login';$('#vHome').hidden=!app;
  if(app){if(LAST&&LAST!==v)PREV=LAST;LAST=v;document.querySelectorAll('[data-tab]').forEach(d=>d.hidden=d.dataset.tab!==v);
   document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.go===(v==='mysub'?'my':SUBT.includes(v)?'home':v);b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   $('#soonT').textContent=h[1]||'준비 중';
@@ -2239,7 +2241,7 @@ function route(){let h;try{h=decodeURIComponent(location.hash.slice(1))}catch(e)
   if(v!=='sub'&&SF.step){stepTo(0);renderSub()}
   if(!tutDone()&&!TUT){setTimeout(tutStart,300)}
   else if(!GREET&&!TUT){GREET=true;const n=todoLeft();setTimeout(()=>toast(n?`오늘 할 일 ${n}개 남음, 눌러서 확인`:'오늘 할 일을 모두 끝냈어요!',n?'todo':null,true),400)}}
- if($('#hi'))$('#hi').textContent=S.user?`${S.user.nick}님, 오늘도 화분 살펴볼까요?`:'둘러보는 중입니다. 가입하면 리워드가 쌓여요.';
+ if($('#hi'))$('#hi').textContent=DEMO?'체험 계정으로 둘러보는 중이에요. 기록은 이 기기에만 저장되고, 로그아웃하면 지워져요.':S.user?`${S.user.nick}님, 오늘도 화분 살펴볼까요?`:'둘러보는 중입니다. 가입하면 리워드가 쌓여요.';
  renderMy();
  $('#out').textContent=S.user?'로그아웃':'처음 화면으로';if(CUR!==location.hash)scrollTo(0,0);CUR=location.hash}
 const go=v=>{location.hash=v;route()};window.go=go;
@@ -2247,9 +2249,19 @@ addEventListener('hashchange',route);
 $('#goSignup').onclick=()=>go('signup');
 $('#goIn').onclick=()=>go('home');
 $('#goGuest').onclick=()=>{S.guest=true;save();go('home')};
+// 체험 계정: 예시 회원 정보, 구독, 화분, 리워드 10,000점을 넣고 서버 없이 시작
+function demoState(){const t=today(),pid=n=>(P.find(p=>p.n===n&&!p.old)||{}).id,flags={kit:1};
+ Object.values(GRADES).forEach(g=>g.forEach(x=>{if(x.min!=null&&x.min<=10000)flags['grade'+x.min]=1}));
+ return {user:{nick:'체험 사용자',email:'example@pobi.kr',dong:'서울특별시 예시구 예시동',loc:true,joined:t},guest:false,demo:true,
+  pots:[['구절초','꿀벌 정거장'],['배초향','나비 쉼터']].filter(([n])=>pid(n)).map(([n,name],i)=>({id:Date.now()+i,pid:pid(n),last:firstLast(pid(n)),name})),
+  logs:[],plogs:[],pos:null,pts:[{date:t,why:'체험 계정 리워드',p:10000}],posts:seed(),env:{space:'베란다',sun:'양지',lvl:'쉬움'},att:[],todo:null,spent:[],
+  sub:{start:t,first:addDay(t,3),cyc:3,term:3,pot:true,nut:false,can:false,price:planTotal(3,false,false),addr:'서울특별시 예시구 예시로 123',addr2:'101동 1001호',memo:'문 앞에 놓아 주세요',name:'체험 사용자',phone:'010-****-0000',paidM:0},
+  flags,skin:S.skin}}
+$('#goDemo').onclick=()=>{try{localStorage.setItem('pobi_demo_s',JSON.stringify(demoState()));localStorage.setItem('pobi_demo','1')}catch(e){toast('이 브라우저에서는 체험 계정을 열 수 없어요');return}location.hash='home';location.reload()};
+const demoOut=()=>{try{localStorage.removeItem('pobi_demo');localStorage.removeItem('pobi_demo_s')}catch(e){}location.hash='start';location.reload()};
 $('#backStart').onclick=()=>go('start');
 const fresh=()=>({pots:[],logs:[],plogs:[],pos:null,pts:[],posts:ON()?S.posts:seed(),env:{space:'베란다',sun:'양지',lvl:'쉬움'},att:[],todo:null,spent:[],sub:null,flags:{},skin:S.skin});
-$('#out').onclick=async()=>{if(ON()&&S.user){await SB.auth.signOut();return}S.user=null;S.guest=false;save();render();go('start')};
+$('#out').onclick=async()=>{if(DEMO){demoOut();return}if(ON()&&S.user){await SB.auth.signOut();return}S.user=null;S.guest=false;save();render();go('start')};
 /* ===== 개인정보 확인 (비밀번호 다시 입력) ===== */
 // 서버 없는 데모에서는 비밀번호를 해시로만 이 기기에 저장해 확인해요
 const pwHash=async p=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('pobi:'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'x'+p.length}};
